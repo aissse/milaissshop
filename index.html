@@ -175,6 +175,33 @@
   .cat-pill-mini{ flex:0 0 auto; height:34px; border-radius:100px; display:flex; align-items:center; gap:6px; padding:0 13px; background:var(--stone); border:1px solid var(--line); color:var(--on-stone, var(--ink)); font-weight:700; font-size:12px; cursor:pointer; white-space:nowrap; animation: cardFadeIn .4s ease both; transition:background .3s ease, border-color .3s ease; }
   .cat-pill-mini .icon{ font-size:14px; line-height:1; display:inline-flex; align-items:center; justify-content:center; position:relative; top:1px; }
   .cat-pill-mini.active{ background:var(--ink); color:var(--on-ink); border-color:var(--ink); }
+  /* ===== Новый год: яркая сверкающая кнопка категории ===== */
+  .cat-pill.ny, .cat-pill-mini.ny, .cat-pill.ny.active, .cat-pill-mini.ny.active{
+    position:relative; overflow:hidden; isolation:isolate; color:#fff; border-color:#F2C14E;
+    background:linear-gradient(115deg, #7A0C1E 0%, #C8102E 28%, #E9B43C 50%, #C8102E 72%, #0E5A38 100%);
+    background-size:280% 100%; animation:nyShift 7s linear infinite, nyGlow 2.4s ease-in-out infinite;
+  }
+  .cat-pill.ny .label, .cat-pill-mini.ny .label{ color:#fff; text-shadow:0 1px 2px rgba(80,0,10,.45); position:relative; z-index:2; }
+  .cat-pill.ny .icon, .cat-pill-mini.ny .icon, .cat-pill.ny.active .icon, .cat-pill-mini.ny.active .icon{ color:#FFF4D6 !important; position:relative; z-index:2; filter:drop-shadow(0 0 3px rgba(255,214,102,.8)); }
+  .cat-pill.ny .icon svg path.ny-star, .cat-pill-mini.ny .icon svg path.ny-star{ fill:#FFD54A !important; stroke:#FFD54A !important; transform-box:fill-box; transform-origin:center; animation:nyStar 1.8s ease-in-out infinite; }
+  /* блик, пробегающий по кнопке */
+  .cat-pill.ny::after, .cat-pill-mini.ny::after{ content:''; position:absolute; inset:0; z-index:1; pointer-events:none;
+    background:linear-gradient(105deg, transparent 35%, rgba(255,255,255,.6) 50%, transparent 65%); transform:translateX(-130%); animation:nyShine 3.4s ease-in-out infinite; }
+  /* мерцающие искры */
+  .cat-pill.ny::before, .cat-pill-mini.ny::before{ content:''; position:absolute; inset:0; z-index:1; pointer-events:none;
+    background:
+      radial-gradient(circle at 18% 28%, #fff 0 1px, transparent 1.6px),
+      radial-gradient(circle at 78% 22%, #FFE9A8 0 1.2px, transparent 1.8px),
+      radial-gradient(circle at 62% 78%, #fff 0 1px, transparent 1.6px),
+      radial-gradient(circle at 32% 80%, #FFE9A8 0 .9px, transparent 1.5px),
+      radial-gradient(circle at 90% 62%, #fff 0 .9px, transparent 1.5px);
+    animation:nyTwinkle 1.9s ease-in-out infinite alternate; }
+  @keyframes nyShift{ to{ background-position:280% 0; } }
+  @keyframes nyGlow{ 0%,100%{ box-shadow:0 0 0 1px rgba(242,193,78,.55), 0 3px 12px rgba(200,16,46,.30); } 50%{ box-shadow:0 0 0 1px rgba(242,193,78,.95), 0 4px 20px rgba(233,180,60,.55); } }
+  @keyframes nyShine{ 0%,55%{ transform:translateX(-130%); } 85%,100%{ transform:translateX(130%); } }
+  @keyframes nyTwinkle{ from{ opacity:.25; } to{ opacity:1; } }
+  @keyframes nyStar{ 0%,100%{ transform:scale(1) rotate(0deg); } 50%{ transform:scale(1.25) rotate(18deg); } }
+  @media (prefers-reduced-motion: reduce){ .cat-pill.ny, .cat-pill-mini.ny, .cat-pill.ny::before, .cat-pill.ny::after, .cat-pill-mini.ny::before, .cat-pill-mini.ny::after, .cat-pill.ny .icon svg path.ny-star, .cat-pill-mini.ny .icon svg path.ny-star{ animation:none !important; } }
 
   .bottomnav{ position:fixed; left:50%; transform:translateX(-50%); bottom:16px; max-width:440px; width:calc(100% - 40px); background:var(--navbg); border-radius:100px; display:flex; justify-content:space-around; padding:12px 10px; z-index:50; }
   .navitem.has-new::after{ content:''; position:absolute; top:3px; left:calc(50% + 6px); width:9px; height:9px; border-radius:50%; background:var(--accent-strong); box-shadow:0 0 0 2px var(--bg); }
@@ -2070,7 +2097,7 @@
 <script>
 /* ---------- auto cache-buster: reloads instantly if a newer version exists ---------- */
 (function(){
-  const CURRENT_VERSION = "20261128-217";
+  const CURRENT_VERSION = "20261129-218";
   try {
     fetch('./version.txt?t=' + Date.now(), { cache: 'no-store' })
       .then(r => r.ok ? r.text() : null)
@@ -3266,6 +3293,10 @@ const INSTOCK_CAT = 'В наличии';
 const PREORDER_CAT = 'Предзаказ';
 // иконки по присланным картинкам: коробка с галочкой — «В наличии», календарь с часами — «Предзаказ» (линией, в цвет темы, как остальные)
 const INSTOCK_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10.5V7.5L12 4 4 7.5v9L12 20l2-.9"/><path d="M4 7.5l8 3.5 8-3.5"/><path d="M12 11v9"/><path d="M8 5.8l8 3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M17 17.6l1 1 2-2.1"/></svg>';
+// новогодняя категория: ёлка со звездой (звезда мерцает золотом)
+const NY_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7l-4.6 6.2h2.8L6 18.6h12l-4.2-5.4h2.8z"/><path d="M12 18.6v3"/><path class="ny-star" fill="currentColor" stroke-width="1" d="M12 1.2l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z"/></svg>';
+const isNewYearCat = k => /нов(ый|ого|ому|ым)\s*год|new\s*year|yangi\s*yil|yeni\s*y[ıi]l|yeni\s*il/i.test(String(k || ''));
+const NY_TR = { ru:'Новый год', en:'New Year', uz:'Yangi yil', tr:'Yeni Yıl', az:'Yeni il' };
 const GLASSES_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12.5c0-1 .8-1.5 2-1.5h4.5c1.2 0 2 .6 2 1.6v.4c0 2-1.4 3.5-3.4 3.5H6c-2.3 0-4-1.6-4-4z"/><path d="M22 12.5c0-1-.8-1.5-2-1.5h-4.5c-1.2 0-2 .6-2 1.6v.4c0 2 1.4 3.5 3.4 3.5H18c2.3 0 4-1.6 4-4z"/><path d="M10.5 12.3c1-.6 2-.6 3 0"/><path d="M2.3 11.4L4 7.5M21.7 11.4L20 7.5"/></svg>';
 const PREORDER_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3.5"/><path d="M8 3v4M16 3v4M4 10h16"/><circle cx="17.5" cy="17.5" r="4"/><path d="M17.5 15.6v2l1.3 1"/></svg>';
 const SALE_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>';
@@ -3311,6 +3342,7 @@ function catIconFor(key, idx){
   if (key === SALE_CAT) return categoryIcons[key] || SALE_ICON;
   if (key === INSTOCK_CAT) return categoryIcons[key] || INSTOCK_ICON;
   if (key === PREORDER_CAT) return categoryIcons[key] || PREORDER_ICON;
+  if (isNewYearCat(key)) return NY_ICON;
   if (/аксессуар|aksessuar|aksesuar|accessor/i.test(String(key))) return GLASSES_ICON; // аккуратные очки линией, в стиле остальных иконок
   return categoryIcons[key] || DEFAULT_CAT_ICONS[idx % DEFAULT_CAT_ICONS.length];
 }
@@ -3330,7 +3362,7 @@ function renderCatPills(){
     const glyphStyle = iconColor ? `color:${iconColor};` : '';
     const icon = catIconFor(it.key, i);
     return `
-    <div class="cat-pill ${icon ? '' : 'text-only'} ${activeCategory===it.key?'active':''}" style="${borderStyle}" onclick="selectMainCategory('${it.key.replace(/'/g,"\\'")}')">
+    <div class="cat-pill ${icon ? '' : 'text-only'} ${activeCategory===it.key?'active':''}${isNewYearCat(it.key) ? ' ny' : ''}" style="${borderStyle}" onclick="selectMainCategory('${it.key.replace(/'/g,"\\'")}')">
       ${icon ? `<span class="icon" style="${glyphStyle}">${icon}</span>` : ''}
       <span class="label">${translateCategory(it.key)}</span>
     </div>
@@ -3669,7 +3701,7 @@ function renderShopAllCats(smooth){
     const glyphStyle = iconColor ? `color:${iconColor};` : '';
     const icon = catIconFor(cat, i);
     return `
-    <div class="cat-pill-mini ${shopAllCategory===cat?'active':''}" style="${borderStyle}" onclick="selectShopAllCat('${cat.replace(/'/g,"\\'")}')">
+    <div class="cat-pill-mini ${shopAllCategory===cat?'active':''}${isNewYearCat(cat) ? ' ny' : ''}" style="${borderStyle}" onclick="selectShopAllCat('${cat.replace(/'/g,"\\'")}')">
       ${icon ? `<span class="icon" style="${glyphStyle}">${icon}</span>` : ''}
       <span class="label">${translateCategory(cat)}</span>
     </div>
@@ -3773,7 +3805,9 @@ function translateCategory(cat){
   if (cat === INSTOCK_CAT && !(categoryTranslations[cat] && categoryTranslations[cat][lang])) return t('inStockWord');
   if (cat === PREORDER_CAT && !(categoryTranslations[cat] && categoryTranslations[cat][lang])) return t('preBadge');
   if (cat === 'До 500 000') return categoryTranslations['До 500 000'] && categoryTranslations['До 500 000'][lang] ? categoryTranslations['До 500 000'][lang] : cat;
-  return (categoryTranslations[cat] && categoryTranslations[cat][lang]) ? categoryTranslations[cat][lang] : cat;
+  if (categoryTranslations[cat] && categoryTranslations[cat][lang]) return categoryTranslations[cat][lang];
+  if (isNewYearCat(cat) && lang !== 'ru'){ const y = (String(cat).match(/\d{4}/) || [''])[0]; return NY_TR[lang] + (y ? ' ' + y : ''); }
+  return cat;
 }
 function drawerSelect(cat){
   toggleDrawer();

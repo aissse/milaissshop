@@ -1475,6 +1475,7 @@ function loadSettings(){
     categories = data.categories || ["Тренды","Oversize","Минимализм","Лимитки"];
     renderCategoryTags();
     renderCategorySelect();
+    autoTranslateCategories(categories);
     if (data.paymentCardInfo) document.getElementById('f_paymentInfo').value = data.paymentCardInfo;
     if (data.paymentPaymeInfo) document.getElementById('f_paymePhone').value = data.paymentPaymeInfo;
     /* Click убран */
@@ -1572,6 +1573,32 @@ function setCategoryInfo(cat, text){
   saveSetting('categoryInfo', categoryInfo);
 }
 
+// заполняет только пустые переводы; то, что вписано вручную, не трогает
+let _catTrBusy = false;
+const _catTrTried = new Set();
+async function autoTranslateCategories(list){
+  if (_catTrBusy) return;
+  const jobs = [], fresh = Object.assign({}, categoryTranslations);
+  (list || []).forEach(cat => {
+    AUTO_LANGS.forEach(l => {
+      const key = cat + '|' + l;
+      if ((fresh[cat] && fresh[cat][l]) || _catTrTried.has(key)) return;
+      _catTrTried.add(key);
+      jobs.push(() => translateText(cat, l).then(v => {
+        v = String(v || '').trim();
+        if (v){ fresh[cat] = Object.assign({}, fresh[cat] || {}, { [l]: v }); }
+      }).catch(() => {}));
+    });
+  });
+  if (!jobs.length) return;
+  _catTrBusy = true;
+  try{ await runQueue(jobs, 3); } finally { _catTrBusy = false; }
+  // переводы, вписанные вручную за это время, важнее автоперевода
+  Object.keys(fresh).forEach(cat => { fresh[cat] = Object.assign({}, fresh[cat], categoryTranslations[cat] || {}); });
+  categoryTranslations = fresh;
+  saveSetting('categoryTranslations', categoryTranslations);
+}
+
 function setCategoryTranslationLang(cat, lang, value){
   const obj = Object.assign({}, categoryTranslations[cat] || {});
   const v = value.trim();
@@ -1597,6 +1624,7 @@ function addCategory(){
   categories.push(val);
   saveSetting('categories', categories);
   input.value = '';
+  autoTranslateCategories([val]);
 }
 
 function removeCategory(i){
