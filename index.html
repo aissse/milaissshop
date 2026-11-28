@@ -323,8 +323,11 @@
 
   @media (min-width:768px){
     .detail-layout.top-layout{ display:grid; grid-template-columns:1.15fr .85fr; gap:36px; padding:8px 32px 32px; align-items:start; }
-    .detail-layout.top-layout .detail-media{ display:flex; gap:14px; margin:0; }
-    .detail-layout.top-layout .thumb-rail{ display:flex; flex-direction:column; gap:10px; width:76px; flex-shrink:0; }
+    .detail-layout.top-layout .detail-media{ display:grid; grid-template-columns:76px minmax(0,1fr); gap:14px; margin:0; align-items:start; }
+    /* миниатюры не длиннее главного фото: высоту строки задаёт фото, лишние миниатюры прокручиваются внутри */
+    .detail-layout.top-layout .thumb-rail{ display:flex; flex-direction:column; gap:10px; width:76px; height:0; min-height:100%; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none; align-self:stretch; padding:2px 0; box-sizing:border-box; }
+    .detail-layout.top-layout .thumb-rail::-webkit-scrollbar{ display:none; }
+    .detail-layout.top-layout .thumb-rail .thumb-item{ flex-shrink:0; }
     .detail-layout.top-layout .thumb-rail .thumb-item{ width:76px; aspect-ratio:1/1; border-radius:12px; border:2px solid transparent; background-size:cover; background-position:center; background-color:var(--stone); cursor:pointer; }
     .detail-layout.top-layout .thumb-rail .thumb-item.active{ border-color:var(--ink); }
     .detail-layout.top-layout .carousel-wrap{ flex:1; margin:0; }
@@ -2097,7 +2100,7 @@
 <script>
 /* ---------- auto cache-buster: reloads instantly if a newer version exists ---------- */
 (function(){
-  const CURRENT_VERSION = "20261129-219";
+  const CURRENT_VERSION = "20261129-220";
   try {
     fetch('./version.txt?t=' + Date.now(), { cache: 'no-store' })
       .then(r => r.ok ? r.text() : null)
@@ -5298,6 +5301,13 @@ function openProduct(id, preferredColor, preferredSize, preferredImage){
   function updateActivePhoto(photoIdx){
     document.querySelectorAll('#detailDots span').forEach((el,i) => el.classList.toggle('on', i===photoIdx));
     document.querySelectorAll('#thumbRail .thumb-item').forEach((el,i) => el.classList.toggle('active', i===photoIdx));
+    // активная миниатюра — в зоне видимости ленты (прокручиваем только ленту, страница не двигается)
+    const act = thumbRail.children[photoIdx];
+    if (act && thumbRail.clientHeight && thumbRail.scrollHeight > thumbRail.clientHeight){
+      const top = act.offsetTop - thumbRail.offsetTop, h = act.offsetHeight;
+      if (top < thumbRail.scrollTop || top + h > thumbRail.scrollTop + thumbRail.clientHeight)
+        thumbRail.scrollTo({ top: Math.max(0, top - (thumbRail.clientHeight - h) / 2), behavior: 'smooth' });
+    }
   }
 
   function scrollToPhoto(photoIdx){
