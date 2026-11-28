@@ -683,7 +683,7 @@ function openAdmin(){
   if (_adminOpened) return; _adminOpened = true;
   document.getElementById('lockScreen').style.display = 'none';
   document.getElementById('adminWrap').style.display = 'block';
-  loadProducts(); loadSettings(); loadReviews(); loadOrders(); loadSubscribers(); loadVisits(); loadAccounting(); loadRestock(); loadPromos(); hmInit();
+  loadProducts(); loadSettings(); loadRestock();
   PRODUCT_TYPES.forEach(t => addColorRow(`colorRows_${t.key}`, null, t.key));
 }
 function checkPassword(){
@@ -699,7 +699,20 @@ auth.onAuthStateChanged(u => {
 });
 function adminLogout(){ auth.signOut().then(() => location.reload()); }
 
+// данные вкладки загружаются при первом её открытии (каждая загрузка — чтения из лимита Firebase)
+const _lazyDone = {};
+function lazyLoadTab(name){
+  const run = (k, fn) => { if (_lazyDone[k]) return; _lazyDone[k] = true; try{ fn(); }catch(e){ console.warn('lazy', k, e); } };
+  if (['delivery', 'promo', 'accounting', 'analytics'].includes(name)) run('orders', loadOrders);
+  if (name === 'promo') run('promos', loadPromos);
+  if (name === 'accounting' || name === 'analytics') run('accounting', loadAccounting);
+  if (name === 'analytics') run('visits', loadVisits);
+  if (name === 'reviews') run('reviews', loadReviews);
+  if (name === 'subscribers') run('subscribers', loadSubscribers);
+  if (name === 'home') run('home', hmInit);
+}
 function switchTab(name){
+  lazyLoadTab(name);
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${name}`));
 }
@@ -2104,8 +2117,9 @@ function loadSubscribers(){
   });
 }
 
+const ORDERS_DAYS = 180;
 function loadOrders(){
-  db.collection('orders').onSnapshot(snap => {
+  db.collection('orders').where('createdAt', '>=', Date.now() - ORDERS_DAYS * 86400000).onSnapshot(snap => {
     allOrders = [];
     snap.forEach(doc => allOrders.push({ id: doc.id, ...doc.data() }));
     allOrders.sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
