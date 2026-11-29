@@ -1145,7 +1145,7 @@
   #heroPhoto{ display:none !important; }
 
   /* ===== 1. ОРБИТА ===== */
-  .nx-hero{ position:relative; max-width:1320px; margin:0 auto; padding:calc(76px + env(safe-area-inset-top)) 20px 26px; min-height:min(100vh, 900px); min-height:min(100svh, 900px); display:grid; grid-template-columns:1fr; gap:6px; overflow:hidden; }
+  .nx-hero{ position:relative; max-width:1320px; margin:0 auto; padding:calc(76px + env(safe-area-inset-top)) 20px 26px; min-height:min(100vh, 900px); min-height:min(100svh, 900px); display:grid; grid-template-columns:1fr; gap:6px; overflow-x:visible; overflow-y:clip; }
   .nx-hero-info{ position:relative; z-index:3; order:2; }
   .nx-idx{ font-size:11px; font-weight:800; letter-spacing:.14em; color:var(--muted); margin-bottom:8px; }
   .nx-title{ font-size:clamp(38px,10vw,58px); color:var(--ink); height:1.92em; overflow:hidden; position:relative; }
@@ -1210,7 +1210,13 @@
   .nx-look > *{ min-width:0; } /* колонки могут сжиматься — иначе подписи шагов раздвигают блок за экран телефона */
   .nx-look{ display:grid; grid-template-columns:1fr; gap:22px; border-top:1px solid var(--line); padding-top:34px; }
   @media (min-width:900px){ .nx-look{ grid-template-columns:1fr 340px; gap:0; } .nx-look-side{ border-left:1px solid var(--line); padding-left:26px; } }
-  .nx-stage{ position:relative; height:min(66vh, 560px); height:min(66svh, 560px); overflow:hidden; touch-action:pan-y; }
+  .nx-stage{ position:relative; height:min(66vh, 560px); height:min(66svh, 560px); overflow:visible; touch-action:pan-y; cursor:grab; user-select:none; -webkit-user-select:none; }
+  .nx-stage.drag{ cursor:grabbing; }
+  .nx-stage.drag .nx-fig{ transition:none; }
+  /* без «граней»: лукбук и орбита уходят до краёв экрана, а не обрезаются рамкой блока */
+  #home{ overflow-x:clip; background:var(--bg); } /* фон на всю ширину — товары орбиты за краями блока смешиваются с тем же фоном */
+  @media (max-width:899px){ .nx-stage{ margin-left:calc(50% - 50vw); margin-right:calc(50% - 50vw); } }
+  @media (min-width:900px){ .nx-stage{ clip-path:inset(-40px 0 -40px -100vw); } }
   .nx-fig{ position:absolute; bottom:0; left:50%; width:min(46%, 300px); height:92%; transition:transform .8s cubic-bezier(.65,0,.3,1), filter .8s ease, opacity .8s ease; cursor:pointer; }
   .nx-fig img{ width:100%; height:100%; object-fit:contain; object-position:bottom; }
   html:not([data-theme="dark"]) .nx-fig img.blend{ mix-blend-mode:multiply; }
@@ -2100,7 +2106,7 @@
 <script>
 /* ---------- auto cache-buster: reloads instantly if a newer version exists ---------- */
 (function(){
-  const CURRENT_VERSION = "20261129-220";
+  const CURRENT_VERSION = "20261129-221";
   try {
     fetch('./version.txt?t=' + Date.now(), { cache: 'no-store' })
       .then(r => r.ok ? r.text() : null)
@@ -7245,12 +7251,17 @@ window.openSizeGuide = openSizeGuide;
 addEventListener('keydown', e => { if (e.key === 'Escape'){ const m = document.getElementById('nxSizeGuide'); if (m) m.classList.remove('show'); } });
 
 /* ---------- 1. орбита ---------- */
+// орбита — бесконечное кольцо: pos растёт без конца, товар = pos по модулю их числа (после последнего снова идёт первый)
+const ORBIT_MAX = 10;
 let orb = [], pos = 0, target = 0, active = -1, raf = 0;
+const orbN = () => Math.max(1, orb.length);
+const orbWrap = i => ((Math.round(i) % orbN()) + orbN()) % orbN();      // индекс товара
+const orbDelta = (i, p) => { const n = orbN(); let d = (i - p) % n; if (d > n / 2) d -= n; if (d < -n / 2) d += n; return d; }; // кратчайшее смещение по кольцу
 function buildOrbit(){
   const ob = document.getElementById('nxOrbit'); if (ob) ob.classList.toggle('wait', !window.NXHOME_READY || !products.length);
   if (!window.NXHOME_READY) return; // пока не пришли настройки главной — орбиту не строим, иначе мелькают товары не из админки
   const H = window.NXHOME || {}, chosen = (H.orbit || []).map(id => products.find(p => p.id === id)).filter(Boolean);
-  const list = chosen.length ? chosen.slice(0, 7) : products.filter(inStockN).slice(0, 7);
+  const list = chosen.length ? chosen.slice(0, ORBIT_MAX) : products.filter(inStockN).slice(0, ORBIT_MAX);
   const sig = lang + '|' + list.map(p => p.id + (p.image || '') + (p.showcaseImage || '') + (p.name || '')).join('|');
   if (sig === buildOrbit._sig) return; buildOrbit._sig = sig;
   orb = list; const box = $('nxOrbit'); if (!box) return;
@@ -7266,23 +7277,27 @@ function layout(){
   const W = box.clientWidth, H = box.clientHeight, wide = innerWidth >= 900;
   const cx = W * (wide ? .46 : .5), cy = H * (wide ? .30 : .40), rx = W * (wide ? .56 : .9), ry = H * (wide ? .46 : .34);
   const ring = box.querySelector('ellipse'); if (ring){ ring.setAttribute('cx', cx); ring.setAttribute('cy', cy + ry * .55); ring.setAttribute('rx', rx); ring.setAttribute('ry', ry * .55); }
+  const step = orb.length > 1 ? Math.max(.5, Math.PI * 2 / orb.length) : .5; // товары равномерно по всему кругу
   box.querySelectorAll('.nx-item').forEach(el => {
-    const d = +el.dataset.i - pos, a = d * .5;                     // угол на орбите
+    const d = orbDelta(+el.dataset.i, pos), a = d * step;          // угол на орбите
     const depth = (Math.cos(a) + 1) / 2;                          // 1 — впереди, 0 — сзади
     const x = cx + Math.sin(a) * rx, y = cy + Math.cos(a) * ry * .55 + (1 - depth) * -ry * .25;
     const s = .32 + .68 * Math.pow(depth, 1.6), w = el.offsetWidth, h = el.offsetHeight;
     el.style.transform = `translate(${x - w/2}px, ${y - h*.55}px) scale(${s.toFixed(3)}) rotate(${(-d * 4).toFixed(2)}deg)`;
     el.style.zIndex = Math.round(depth * 50);
-    el.style.opacity = Math.abs(d) > 3.4 ? 0 : (.35 + .65 * depth).toFixed(3);
+    const back = Math.max(0, Math.min(1, (1.95 - Math.abs(a)) / .45));  // за кругом товар плавно исчезает и так же появляется с другой стороны
+    el.style.opacity = (back * (.35 + .65 * depth)).toFixed(3);
+    el.style.visibility = back > 0 ? 'visible' : 'hidden';
     el.style.filter = Math.abs(d) > .6 ? `blur(${Math.min(3, (Math.abs(d) - .6) * 1.1).toFixed(2)}px)` : 'none';
   });
-  const k = $('nxKnob'); if (k) k.style.left = (orb.length > 1 ? pos / (orb.length - 1) * 100 : 50) + '%';
+  const k = $('nxKnob'); if (k){ const n = orbN(), q = ((pos % n) + n) % n; k.style.left = (n > 1 ? Math.min(1, q / (n - 1)) * 100 : 50) + '%'; }
 }
 function animate(){
   cancelAnimationFrame(raf);
-  (function step(){ pos += (target - pos) * .14; if (Math.abs(target - pos) < .002) pos = target; layout(); const r = Math.round(pos); if (r !== active) setActive(r); if (pos !== target) raf = requestAnimationFrame(step); })();
+  (function step(){ const k = Math.abs(target - pos) > 2 ? .1 : .14; pos += (target - pos) * k; if (Math.abs(target - pos) < .002) pos = target; layout(); const r = orbWrap(pos); if (r !== active) setActive(r); if (pos !== target) raf = requestAnimationFrame(step); })();
 }
-function goTo(i){ target = Math.max(0, Math.min(orb.length - 1, i)); animate(); }
+function goTo(i){ if (!orb.length) return; target = Math.round(target) + orbDelta(i, Math.round(target)); animate(); } // к товару i коротким путём по кругу
+function goStep(k){ if (!orb.length) return; target = Math.round(target) + k; animate(); }                          // на k шагов вперёд/назад без возврата в начало
 function setActive(i){
   const p = orb[i]; if (!p) return; const first = active < 0; active = i;
   $('nxIdx').textContent = `${String(i + 1).padStart(2, '0')} / ${String(orb.length).padStart(2, '0')}`;
@@ -7301,19 +7316,25 @@ function setActive(i){
 function wireOrbit(){
   const box = $('nxOrbit'), track = $('nxTrack');
   let drag = null;
-  box.addEventListener('pointerdown', e => { drag = { x:e.clientX, p:pos, moved:false }; box.setPointerCapture(e.pointerId); box.classList.add('drag'); });
-  box.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 6) drag.moved = true; if (!drag.moved) return; pos = target = Math.max(-.4, Math.min(orb.length - .6, drag.p - dx / Math.max(120, box.clientWidth * .22))); cancelAnimationFrame(raf); layout(); const r = Math.round(pos); if (r !== active && r >= 0 && r < orb.length) setActive(r); });
+  const unit = () => Math.max(120, box.clientWidth * .22); // сколько пикселей — один товар
+  box.addEventListener('pointerdown', e => { drag = { x:e.clientX, p:pos, moved:false, lx:e.clientX, lt:performance.now(), v:0 }; box.setPointerCapture(e.pointerId); box.classList.add('drag'); });
+  box.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 6) drag.moved = true; if (!drag.moved) return;
+    const now = performance.now(), dt = Math.max(1, now - drag.lt); drag.v = drag.v * .6 + ((e.clientX - drag.lx) / dt) * .4; drag.lx = e.clientX; drag.lt = now; // скорость пальца, px/мс
+    pos = target = drag.p - dx / unit(); cancelAnimationFrame(raf); layout(); const r = orbWrap(pos); if (r !== active) setActive(r); });
   const end = e => { if (!drag) return; box.classList.remove('drag'); const was = drag; drag = null;
     if (!was.moved){ const el = document.elementFromPoint(e.clientX, e.clientY); const it = el && el.closest('.nx-item'); if (it){ const i = +it.dataset.i; if (i === active){ touch(); const pid = orb[i].id; it.classList.add('nx-pop'); setTimeout(() => { openProduct(pid); it.classList.remove('nx-pop'); }, 260); } else goTo(i); } return; }
-    goTo(Math.round(pos)); };
-  const cancel = () => { if (!drag) return; drag = null; box.classList.remove('drag'); goTo(Math.round(pos)); };
+    // резко крутанули — орбита по инерции пролетает несколько товаров (чем быстрее, тем дальше)
+    const fresh = performance.now() - was.lt < 120 ? was.v : 0;
+    const fling = Math.max(-orbN() * 2, Math.min(orbN() * 2, -fresh * 480 / unit()));
+    target = Math.round(pos + fling); animate(); };
+  const cancel = () => { if (!drag) return; drag = null; box.classList.remove('drag'); target = Math.round(pos); animate(); };
   box.addEventListener('pointerup', end); box.addEventListener('pointercancel', cancel);
   box.addEventListener('lostpointercapture', cancel); // страховка: если «отпускание» потерялось, орбита не зависает навсегда
-  const fromTrack = e => { const r = track.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * (orb.length - 1); };
+  const fromTrack = e => { const r = track.getBoundingClientRect(), n = orbN(), f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * (n - 1); const q = ((pos % n) + n) % n; return pos + (f - q); }; // ползунок линейный: двигаем от текущего круга
   let td = false;
   track.addEventListener('pointerdown', e => { td = true; track.setPointerCapture(e.pointerId); target = fromTrack(e); animate(); });
   track.addEventListener('pointermove', e => { if (td){ target = fromTrack(e); animate(); } });
-  const tEnd = () => { if (!td) return; td = false; goTo(Math.round(target)); };
+  const tEnd = () => { if (!td) return; td = false; target = Math.round(target); animate(); };
   track.addEventListener('pointerup', tEnd); track.addEventListener('pointercancel', tEnd); track.addEventListener('lostpointercapture', tEnd);
   $('nxSz').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (b && orb[active]) openProduct(orb[active].id, undefined, b.dataset.s); });
   $('nxMore').onclick = () => { // запоминаем товар в момент нажатия и останавливаем вращение — иначе орбита успевала повернуться и открывался соседний товар
@@ -7328,10 +7349,10 @@ function wireOrbit(){
     if (!orb.length || orb.length < 2 || drag || td || document.hidden || Date.now() < idleUntil) return;
     const home = document.getElementById('home'); if (!home || !home.classList.contains('active')) return;
     const r = box.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
-    goTo(active + 1 >= orb.length ? 0 : active + 1);
+    goStep(1); // после последнего — дальше по кругу первый, без прокрутки назад
   }, 1500);
   addEventListener('resize', layout);
-  addEventListener('keydown', e => { const tg = e.target; if (tg && (tg.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))) return; if (!document.getElementById('home').classList.contains('active')) return; const sgm = document.getElementById('nxSizeGuide'); if (sgm && sgm.classList.contains('show')) return; const r = $('nxHero').getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; if (e.key === 'ArrowRight') goTo(active + 1); if (e.key === 'ArrowLeft') goTo(active - 1); });
+  addEventListener('keydown', e => { const tg = e.target; if (tg && (tg.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))) return; if (!document.getElementById('home').classList.contains('active')) return; const sgm = document.getElementById('nxSizeGuide'); if (sgm && sgm.classList.contains('show')) return; const r = $('nxHero').getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; if (e.key === 'ArrowRight') goStep(1); if (e.key === 'ArrowLeft') goStep(-1); });
 }
 
 /* ---------- 2. категории ---------- */
@@ -7401,6 +7422,16 @@ function layoutPins(){
   });
 }
 addEventListener('resize', () => layoutPins());
+// раскладка образов для дробной позиции (во время перетаскивания пальцем/мышкой)
+function placeLooks(p){
+  const n = looks.length;
+  $('nxStage').querySelectorAll('.nx-fig').forEach(f => {
+    let d = (+f.dataset.i - p) % n; if (d > n / 2) d -= n; if (d < -n / 2) d += n;
+    const w = innerWidth < 640 ? 62 : 68, a = Math.abs(d);
+    f.style.transform = `translateX(calc(-50% + ${d * w}%)) scale(${(1 - .14 * Math.min(1, a)).toFixed(3)})`;
+    f.style.filter = a < .05 ? 'none' : `blur(${(6 * Math.min(1, a)).toFixed(1)}px)`; f.style.opacity = a > 2.2 ? 0 : (1 - .45 * Math.min(1, a)).toFixed(3); f.style.zIndex = 10 - Math.round(a);
+  });
+}
 function showLook(i, user){
   if (!looks.length) return; li = (i + looks.length) % looks.length;
   $('nxStage').querySelectorAll('.nx-fig').forEach(f => {
@@ -7438,12 +7469,24 @@ function wireLooks(){
   $('nxNext').onclick = () => showLook(li + 1, true);
   $('nxPause').onclick = () => { lookPaused = !lookPaused; $('nxPause').innerHTML = lookPaused ? '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>' : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>'; schedule(); };
   $('nxLookCta').onclick = () => nxOpenLookSheet(li);
-  let sx = null; const st = $('nxStage');
-  st.addEventListener('touchstart', e => { sx = e.touches[0].clientX; lookHold = true; }, { passive:true });
-  st.addEventListener('touchend', e => { lookHold = false; lookIdleUntil = Date.now() + 1500; if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) showLook(li + (dx < 0 ? 1 : -1), true); sx = null; });
-  st.addEventListener('touchcancel', () => { lookHold = false; sx = null; });
-  st.addEventListener('mousedown', () => { lookHold = true; });
-  addEventListener('mouseup', () => { if (lookHold){ lookHold = false; lookIdleUntil = Date.now() + 1500; } });
+  // образы можно крутить пальцем или мышкой: тянешь — двигаются за рукой, резко крутанул — пролетают несколько образов
+  const st = $('nxStage'); let ld = null;
+  const lUnit = () => Math.max(90, st.clientWidth * (innerWidth < 640 ? .5 : .36));
+  st.addEventListener('pointerdown', e => { if (e.button > 0 || looks.length < 2) return; ld = { x:e.clientX, y:e.clientY, moved:false, lx:e.clientX, lt:performance.now(), v:0, id:e.pointerId }; lookHold = true; });
+  st.addEventListener('pointermove', e => { if (!ld) return; const dx = e.clientX - ld.x;
+    if (!ld.moved){ if (Math.abs(e.clientY - ld.y) > Math.abs(dx) && Math.abs(e.clientY - ld.y) > 8){ ld = null; lookHold = false; return; } // листают страницу вниз
+      if (Math.abs(dx) < 8) return; ld.moved = true; try{ st.setPointerCapture(ld.id); }catch(_){} st.classList.add('drag'); }
+    const now = performance.now(), dt = Math.max(1, now - ld.lt); ld.v = ld.v * .6 + ((e.clientX - ld.lx) / dt) * .4; ld.lx = e.clientX; ld.lt = now;
+    placeLooks(li - dx / lUnit()); });
+  const lEnd = e => { if (!ld) return; const was = ld; ld = null; lookHold = false; lookIdleUntil = Date.now() + 1500; st.classList.remove('drag');
+    if (!was.moved) return; // простое нажатие — обработает клик по образу
+    st._noClick = Date.now() + 300;
+    const fresh = performance.now() - was.lt < 120 ? was.v : 0;
+    const p = li - (e.clientX - was.x) / lUnit() - fresh * 420 / lUnit();
+    const k = Math.max(-looks.length, Math.min(looks.length, Math.round(p - li)));
+    showLook(li + k, true); };
+  st.addEventListener('pointerup', lEnd); st.addEventListener('pointercancel', e => { if (ld){ const w = ld; ld = null; lookHold = false; st.classList.remove('drag'); if (w.moved) showLook(li, true); } });
+  st.addEventListener('click', e => { if (st._noClick && Date.now() < st._noClick){ e.stopPropagation(); e.preventDefault(); } }, true); // после перетаскивания не открываем образ
   const side = document.querySelector('.nx-look-side');
   if (side){
     side.addEventListener('mouseenter', () => { lookHold = true; });

@@ -211,7 +211,7 @@
 
       <div class="card">
         <h1>Орбита (первый экран)</h1>
-        <div class="hint">Отметьте до 7 товаров — в том порядке, в каком отмечаете. Если ничего не отмечено — берутся первые 7 в наличии.</div>
+        <div class="hint">Отметьте до 10 товаров — в том порядке, в каком отмечаете. Если ничего не отмечено — берутся первые 7 в наличии.</div>
         <div id="hmOrbit" class="hm-pick"></div>
       </div>
 
@@ -2979,7 +2979,7 @@ function hmRender(){
 let hmPending = false;
 function hmRenderSafe(){ const a = document.activeElement, tab = document.getElementById('tab-home'); if (a && tab && tab.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)){ if (!hmPending){ hmPending = true; a.addEventListener('blur', () => setTimeout(() => { hmPending = false; hmRender(); }, 0), { once:true }); } return; } hmRender(); }
 function hmToggleOrbitIdx(i, on){ const p = hmProducts[i]; if (p) hmToggleOrbit(p.id, on); }
-function hmToggleOrbit(id, on){ HM.orbit = HM.orbit.filter(x => x !== id && hmProducts.some(p => p.id === x)); if (on){ if (HM.orbit.length >= 7){ alert('Максимум 7 товаров'); } else HM.orbit.push(id); } hmRender(); }
+function hmToggleOrbit(id, on){ HM.orbit = HM.orbit.filter(x => x !== id && hmProducts.some(p => p.id === x)); if (on){ if (HM.orbit.length >= 10){ alert('Максимум 10 товаров'); } else HM.orbit.push(id); } hmRender(); }
 function hmAddLook(){ if (HM.looks.length >= 5) return alert('Максимум 5 образов'); HM.looks.push({ photo:'', pieces:[{},{},{}] }); hmRender(); }
 function hmDelLook(i){ if (confirm('Удалить образ?')){ HM.looks.splice(i, 1); hmPin = null; hmRender(); } }
 function hmSetPiece(li, k, id){ const l = HM.looks[li]; l.pieces = l.pieces || [{},{},{}]; l.pieces[k] = Object.assign({}, l.pieces[k], { id }); hmRender(); }
@@ -2995,7 +2995,7 @@ function hmStreetId(i, k, id){ const s = HM.street[i]; s.ids = s.ids || []; s.id
 function hmClean(src, ids){ // в базу — только нужные поля, точки — только числа 0…100
   src = src || HM; const urlOk = u => hmUrl(u) || '', has = id => typeof id === 'string' && (!ids || ids.has(id));
   return {
-    orbit: (src.orbit || []).filter(has).slice(0, 7),
+    orbit: (src.orbit || []).filter(has).slice(0, 10),
     looks: (src.looks || []).filter(l => l && typeof l === 'object').filter(l => hmUrl(l.photo) || (l.pieces || []).some(p => p && p.id)).slice(0, 5).map(l => { const photo = urlOk(l.photo); return { photo, pieces: (l.pieces || []).filter(p => p && has(p.id)).slice(0, 3).map(p => { const x = hmNum(p.x), y = hmNum(p.y); return (!photo || x == null || y == null) ? { id:p.id, x:null, y:null } : { id:p.id, x, y }; }) }; }), // без фото образа точек нет // точка — только целиком
     street: (src.street || []).slice(0, 3).map(s => (s = s && typeof s === 'object' ? s : {}, { photo: urlOk(s && s.photo), caption: String((s && s.caption) || '').slice(0, 80), ids: ((s && s.ids) || []).filter(has).slice(0, 2) })),
     fabric: (src.fabric || []).slice(0, 3).map(f => ({ photo: urlOk(f && f.photo) })),
