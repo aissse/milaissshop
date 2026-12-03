@@ -2106,7 +2106,7 @@
 <script>
 /* ---------- auto cache-buster: reloads instantly if a newer version exists ---------- */
 (function(){
-  const CURRENT_VERSION = "20261129-222";
+  const CURRENT_VERSION = "20261204-223";
   try {
     fetch('./version.txt?t=' + Date.now(), { cache: 'no-store' })
       .then(r => r.ok ? r.text() : null)
@@ -2129,7 +2129,10 @@ if (tg) { tg.ready(); tg.expand(); try{ if (tg.disableVerticalSwipes) tg.disable
 // Настройки бота, который присылает тебе уведомления о заказах.
 // Как получить — см. инструкцию после обновления файла.
 function escH(v){ return String(v==null?'':v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function safeUrl(u){ u=String(u||''); return /^https?:\/\//i.test(u) ? escH(u) : ''; }
+// ссылка только https/http и без символов, которыми можно «вырваться» из атрибута или CSS
+function safeUrl(u){ u=String(u||''); return /^https?:\/\/[^\s"'<>()\\`]+$/i.test(u) ? escH(u) : ''; }
+// безопасный HTML для текстов из админки и переводов: разрешены только <br> <b> <i> <strong> <em> <li> <ul>
+function safeRich(v){ return escH(String(v == null ? '' : v)).replace(/&lt;(\/?)(br|b|i|strong|em|li|ul)\s*\/?&gt;/gi, '<$1$2>'); }
 // Токены ботов на сайте больше НЕ хранятся — все сообщения в Telegram идут через воркер Cloudflare.
 const WORKER_URL = "https://milaisss-bot.24sb7kyvfp.workers.dev";
 const NOTIFY_BOT_ID = "8994741861"; // публичный ID бота @milaisss_bot (нужен для входа через Telegram)
@@ -3269,7 +3272,8 @@ function openLightbox(images, startIdx){
   if (lbImages.length === 0) return;
   setZoomAllowed(true);
   const wrap = document.getElementById('lightboxCarousel');
-  wrap.innerHTML = lbImages.map(url => `<div class="lb-slide" style="background-image:url('${url}')"></div>`).join('');
+  wrap.innerHTML = '';
+  lbImages.forEach(url => { const d = document.createElement('div'); d.className = 'lb-slide'; d.style.backgroundImage = 'url("' + String(url).replace(/["\\\n\r()]/g, c => encodeURIComponent(c)) + '")'; wrap.appendChild(d); });
   document.getElementById('lightbox').classList.add('open');
   requestAnimationFrame(() => { wrap.scrollLeft = (startIdx||0) * wrap.clientWidth; });
 
@@ -3568,8 +3572,8 @@ function renderPolicyAccordion(){
   });
   wrap.innerHTML = items.map((p,i) => `
     <div class="policy-item" id="policy-${i}">
-      <div class="policy-q" onclick="togglePolicy(${i})"><span>${p.q}</span><span class="chev">⌄</span></div>
-      <div class="policy-a">${p.a}</div>
+      <div class="policy-q" onclick="togglePolicy(${i})"><span>${safeRich(p.q)}</span><span class="chev">⌄</span></div>
+      <div class="policy-a">${safeRich(p.a)}</div>
     </div>
   `).join('');
 }
@@ -3581,8 +3585,9 @@ const TT_SVG = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82
 function renderSocialIcons(){
   const wrap = document.getElementById('socialIcons');
   let html = '';
-  if (socialLinks.instagram) html += `<a href="${socialLinks.instagram}" target="_blank">${IG_SVG}</a>`;
-  if (socialLinks.tiktok) html += `<a href="${socialLinks.tiktok}" target="_blank">${TT_SVG}</a>`;
+  const _ig = /^https:\/\//i.test(socialLinks.instagram || '') ? safeUrl(socialLinks.instagram) : '', _tt = /^https:\/\//i.test(socialLinks.tiktok || '') ? safeUrl(socialLinks.tiktok) : '';
+  if (_ig) html += `<a href="${_ig}" target="_blank" rel="noopener noreferrer">${IG_SVG}</a>`;
+  if (_tt) html += `<a href="${_tt}" target="_blank" rel="noopener noreferrer">${TT_SVG}</a>`;
   wrap.innerHTML = html || '<span class="hint">'+t('socialSoon')+'</span>';
 }
 
@@ -3597,8 +3602,8 @@ function renderFaq(){
   if (!hasPre) list = list.concat([1, 2, 3, 4].map(n => ({ q: t('faqQPre' + n), a: t('faqAPre' + n) })));
   wrap.innerHTML = list.map((f, i) => `
     <div class="faq-item" id="faq-${i}">
-      <div class="faq-q" onclick="toggleFaq(${i})"><span>${f.q}</span><span class="chev">⌄</span></div>
-      <div class="faq-a">${f.a}</div>
+      <div class="faq-q" onclick="toggleFaq(${i})"><span>${safeRich(f.q)}</span><span class="chev">⌄</span></div>
+      <div class="faq-a">${safeRich(f.a)}</div>
     </div>
   `).join('');
 }
@@ -3895,8 +3900,8 @@ function productCardHTML(p){
       ${productInStock(p) ? `<span class="stock-chip">${t('inStockWord')}</span>` : `<span class="stock-chip pre">${t('preBadge')}</span>`}
     </div>
     <div class="info">
-      <div class="name">${getTranslatedProductName(p)}</div>
-      <div class="sub">${p.sub || ''}</div>
+      <div class="name">${escH(getTranslatedProductName(p))}</div>
+      <div class="sub">${escH(p.sub || '')}</div>
       <div class="price">${priceHTML(p)}</div>
     </div>`;
 }
@@ -5154,6 +5159,7 @@ function syncCartWithProducts(){
     if (!p) return;
     const price = effPrice(p), old = Number(p.price || 0), disc = discOf(p);
     if (item.price !== price || item.oldPrice !== old || (item.discount || 0) !== disc){ item.price = price; item.oldPrice = old; item.discount = disc; changed = true; }
+    if (p.name && item.name !== p.name){ item.name = p.name; changed = true; } // сервер оплаты сверяет название с каталогом
   });
   // предзаказ, размер которого снова появился в наличии (хватает на всё количество) — становится обычной позицией
   cart.forEach(item => {
@@ -6265,7 +6271,8 @@ function decrementStockForOrder(orderItems, orderRef, orderData){
               const cur = Number(color.sizeStocks[it.size]) || 0;
               if (cur < qty) throw new Error('OUT_OF_STOCK');
               color.sizeStocks[it.size] = cur - qty;
-              color.stock = Object.values(color.sizeStocks).reduce((a,b) => a + (Number(b)||0), 0);
+              // остаток цвета (если он есть в базе) — сумма размеров, но не больше прежнего: правила базы разрешают только уменьшать
+              if ('stock' in color) color.stock = Math.max(0, Math.min(Number(color.stock) || 0, Object.values(color.sizeStocks).reduce((a,b) => a + (Number(b)||0), 0)));
             } else if (color.sizeStocks && Object.keys(color.sizeStocks).length){
               throw new Error('OUT_OF_STOCK'); // такого размера нет в таблице наличия
             } else {
@@ -6726,9 +6733,10 @@ function _renderStatusListInner(wrap, orders){
         const pr = products.find(x => x.id === it.productId);
         const img = it.image || (pr && pr.image) || '';
         const nm = pr ? getTranslatedProductName(pr) : it.name;
-        return `<div class="trk-item"><div class="trk-img" style="${img ? `background-image:url('${String(img).replace(/'/g,"%27")}')` : ''}">${img ? '' : '👟'}</div>
-          <div class="trk-info">${o.preorder === true && orderPreItems(o).includes(it) && orderIsMixed(o) ? `<span class="pre-badge">${escH(t('preBadge'))}</span>` : ''}<div class="trk-name">${nm}</div>
-          <div class="trk-chips"><span>${it.size}</span><span>${it.colorName}</span><span>× ${it.qty}</span><span class="pr">${fmt(it.price*it.qty)}</span></div></div></div>`;
+        const _img = safeUrl(img);
+        return `<div class="trk-item"><div class="trk-img" style="${_img ? `background-image:url('${_img}')` : ''}">${_img ? '' : '👟'}</div>
+          <div class="trk-info">${o.preorder === true && orderPreItems(o).includes(it) && orderIsMixed(o) ? `<span class="pre-badge">${escH(t('preBadge'))}</span>` : ''}<div class="trk-name">${escH(nm)}</div>
+          <div class="trk-chips"><span>${escH(it.size)}</span><span>${escH(it.colorName)}</span><span>× ${Number(it.qty) || 0}</span><span class="pr">${fmt(it.price*it.qty)}</span></div></div></div>`;
       }).join('')}
       ${o.status === 'Доставлен' ? (o.items||[]).map((it, ii) => reviewFormHTML(o, it, ii)).join('') : ''}
       <div class="trk-state"><span>${new Date(o.createdAt).toLocaleDateString('ru-RU')}</span><b>${translateStatus(o.status)}</b></div>

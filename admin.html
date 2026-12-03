@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+<style id="antiFrame">html{display:none}</style>
+<script>if (window.top === window.self) document.getElementById('antiFrame').remove(); else window.top.location = window.self.location;</script>
 <meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -2930,7 +2932,7 @@ function addExpense(){
 }
 function delExpense(id){ if (confirm('Удалить этот расход?')) db.collection('expenses').doc(id).delete(); }
 
-function csvCell(v){ return '"' + String(v == null ? '' : v).replace(/"/g,'""') + '"'; }
+function csvCell(v){ let s = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g,'""') + '"'; } // формулы из данных покупателя Excel не выполнит
 function downloadCsv(name, lines){
   const blob = new Blob(['﻿' + lines.map(l => l.map(csvCell).join(';')).join('\r\n')], { type:'text/csv;charset=utf-8' });
   const a = document.createElement('a');
