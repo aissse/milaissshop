@@ -271,6 +271,20 @@
   .buybar .restock-btn svg{ width:18px; height:18px; flex-shrink:0; }
   .buybar .preorder-btn{ flex:0 0 100%; display:none; flex-direction:column; align-items:center; justify-content:center; gap:2px; background:var(--accent-strong, var(--orange)); color:#fff; padding:12px 16px; }
   .buybar .preorder-btn.show{ display:flex; }
+  /* сверкание краёв кнопки предзаказа: по рамке пробегает светлая полоса + мягкое свечение */
+  .buybar .preorder-btn{ position:relative; isolation:isolate; }
+  .buybar .preorder-btn.pre-flash{ animation:preGlow 2s ease-out; }
+  .buybar .preorder-btn.pre-flash::before{ content:''; position:absolute; inset:-2px; border-radius:inherit; padding:2px; pointer-events:none; z-index:2;
+    background:conic-gradient(from var(--pre-a, 0deg), transparent 0 62%, rgba(255,255,255,.95) 72%, #FFE2A8 78%, transparent 88% 100%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude;
+    animation:preSweep 1.4s cubic-bezier(.45,.05,.25,1) 2; }
+  .buybar .preorder-btn.pre-flash::after{ content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:1;
+    background:linear-gradient(105deg, transparent 35%, rgba(255,255,255,.45) 50%, transparent 65%) no-repeat; background-size:250% 100%; background-position:160% 0; animation:preShine 1.1s ease-in-out .25s 2; }
+  @property --pre-a{ syntax:'<angle>'; inherits:false; initial-value:0deg; }
+  @keyframes preSweep{ to{ --pre-a:360deg; } }
+  @keyframes preShine{ from{ background-position:160% 0; } to{ background-position:-60% 0; } } /* блик бежит внутри кнопки, не вылезая за края */
+  @keyframes preGlow{ 0%{ box-shadow:0 0 0 0 rgba(255,170,60,0); } 25%{ box-shadow:0 0 0 4px rgba(255,170,60,.35), 0 8px 28px rgba(255,140,40,.45); } 100%{ box-shadow:0 0 0 0 rgba(255,170,60,0); } }
+  @media (prefers-reduced-motion: reduce){ .buybar .preorder-btn.pre-flash, .buybar .preorder-btn.pre-flash::before, .buybar .preorder-btn.pre-flash::after{ animation-duration:.01s; } }
   .buybar .buy-btn.pre-hide{ display:none; }
   .buybar .preorder-btn .pb-row{ display:flex; align-items:center; gap:8px; } .buybar .preorder-btn svg{ width:18px; height:18px; flex-shrink:0; }
   .buybar .preorder-btn small{ font-size:11px; font-weight:600; opacity:.85; }
@@ -1180,6 +1194,9 @@
   .nx-sz button{ height:38px; border-radius:8px; border:1px solid var(--line); background:transparent; color:var(--ink); font:600 12px 'Inter',sans-serif; cursor:pointer; transition:background .2s, color .2s, border-color .2s; }
   @media (hover:hover){ .nx-sz button:hover{ border-color:var(--ink); } }
   .nx-sz button:disabled{ color:var(--muted); border-style:dashed; cursor:not-allowed; text-decoration:line-through; }
+  /* размера нет в наличии — можно нажать и оформить предзаказ (оранжевая точка) */
+  .nx-sz button.pre{ color:var(--muted); border-style:dashed; position:relative; }
+  .nx-sz button.pre::after{ content:''; position:absolute; top:5px; right:5px; width:5px; height:5px; border-radius:50%; background:var(--accent-strong, var(--orange)); }
   @media (min-width:900px){
     .nx-hero{ grid-template-columns:minmax(300px,.9fr) 1.6fr; grid-template-rows:1fr auto; padding:calc(96px + env(safe-area-inset-top)) 48px 30px; align-items:center; }
     .nx-hero-info{ order:0; grid-column:1; grid-row:1; align-self:center; }
@@ -2106,7 +2123,7 @@
 <script>
 /* ---------- auto cache-buster: reloads instantly if a newer version exists ---------- */
 (function(){
-  const CURRENT_VERSION = "20261204-223";
+  const CURRENT_VERSION = "20261204-224";
   try {
     fetch('./version.txt?t=' + Date.now(), { cache: 'no-store' })
       .then(r => r.ok ? r.text() : null)
@@ -5266,7 +5283,7 @@ function openReviews(){
   showScreen('reviewsScreen');
 }
 
-function openProduct(id, preferredColor, preferredSize, preferredImage){
+function openProduct(id, preferredColor, preferredSize, preferredImage, opts){
   currentProduct = products.find(p => p.id === id);
   if (!currentProduct) return;
   renderPolicyAccordion();
@@ -5469,7 +5486,8 @@ function openProduct(id, preferredColor, preferredSize, preferredImage){
     const idx = colors.findIndex(c => c.name === preferredColor);
     if (idx > -1 && idx !== 0) selectColor(idx);
   }
-  if (preferredSize && sizeLabels.includes(preferredSize) && getColorSizeStock(selectedColorIdx, preferredSize) > 0){
+  // размер выбираем и когда его нет в наличии — тогда сразу виден предзаказ
+  if (preferredSize && sizeLabels.includes(preferredSize) && (getColorSizeStock(selectedColorIdx, preferredSize) > 0 || (opts && opts.focusPre))){
     selectedSize = preferredSize;
     renderSizeRow(selectedColorIdx);
     refreshStockUI(selectedColorIdx);
@@ -5486,6 +5504,24 @@ function openProduct(id, preferredColor, preferredSize, preferredImage){
     carousel.scrollLeft = _startIdx * carousel.clientWidth;
     updateActivePhoto(_startIdx);
   });
+  if (opts && opts.focusPre) setTimeout(focusPreorderBtn, 380);
+}
+// плавно доводим экран до кнопки «Предзаказ» и подсвечиваем её края (чтобы покупатель сразу её заметил)
+function focusPreorderBtn(){
+  const btn = document.getElementById('preorderBtn');
+  if (!btn || !btn.classList.contains('show')) return;
+  const r = btn.getBoundingClientRect();
+  const navH = (document.getElementById('bottomNav') || {}).offsetHeight || 0;
+  const to = Math.max(0, window.scrollY + r.top - (innerHeight - navH - r.height) * .55);
+  const from = window.scrollY, dist = to - from, dur = Math.min(1100, 450 + Math.abs(dist) * .45), t0 = performance.now();
+  const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; // мягкий старт и мягкая остановка
+  const flash = () => { btn.classList.remove('pre-flash'); void btn.offsetWidth; btn.classList.add('pre-flash'); setTimeout(() => btn.classList.remove('pre-flash'), 2200); };
+  if (Math.abs(dist) < 4 || matchMedia('(prefers-reduced-motion: reduce)').matches){ if (Math.abs(dist) >= 4) window.scrollTo(0, to); setTimeout(flash, 60); return; }
+  (function step(now){
+    const k = Math.min(1, (now - t0) / dur);
+    window.scrollTo(0, from + dist * ease(k));
+    if (k < 1) requestAnimationFrame(step); else setTimeout(flash, 90);
+  })(t0);
 }
 
 /* ссылка из сообщения «Доставлен»: milaisss.com/?review=ORDER_ID — открывает профиль и форму отзыва этого заказа */
@@ -7322,7 +7358,7 @@ function setActive(i){
   $('nxMeta').textContent = [c0.name && c0.name !== 'Стандарт' ? c0.name : '', p.sub || ''].filter(Boolean).join(' · ');
   $('nxPrice').innerHTML = (typeof discOf === 'function' && discOf(p)) ? `${fmt(effPrice(p))}<s>${fmt(p.price)}</s>` : fmt(p.price);
   const sz = sizesOfN(p);
-  $('nxSz').innerHTML = sz.map(s => { const n = colorsOfN(p).reduce((a, c) => a + (typeof getSizeStock === 'function' ? getSizeStock(p, c, s) : 1), 0); return `<button ${n > 0 ? '' : 'disabled'} data-s="${escN(s)}">${escN(s)}</button>`; }).join('');
+  $('nxSz').innerHTML = sz.map(s => { const n = colorsOfN(p).reduce((a, c) => a + (typeof getSizeStock === 'function' ? getSizeStock(p, c, s) : 1), 0); return `<button class="${n > 0 ? '' : 'pre'}" data-s="${escN(s)}" title="${n > 0 ? '' : escN(typeof t === 'function' ? t('preBadge') : '')}">${escN(s)}</button>`; }).join('');
   $('nxSizes').style.visibility = sz.length ? 'visible' : 'hidden';
   $('nxGuide').style.visibility = guideKind(p) ? 'visible' : 'hidden'; // для низа таблицы пока нет
 }
@@ -7349,7 +7385,7 @@ function wireOrbit(){
   track.addEventListener('pointermove', e => { if (td){ target = fromTrack(e); animate(); } });
   const tEnd = () => { if (!td) return; td = false; target = Math.round(target); animate(); };
   track.addEventListener('pointerup', tEnd); track.addEventListener('pointercancel', tEnd); track.addEventListener('lostpointercapture', tEnd);
-  $('nxSz').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (b && orb[active]) openProduct(orb[active].id, undefined, b.dataset.s); });
+  $('nxSz').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (b && orb[active]) openProduct(orb[active].id, undefined, b.dataset.s, undefined, { focusPre: b.classList.contains('pre') }); });
   $('nxMore').onclick = () => { // запоминаем товар в момент нажатия и останавливаем вращение — иначе орбита успевала повернуться и открывался соседний товар
     touch(); const i = active, p = orb[i]; if (!p) return;
     const it = document.querySelector(`.nx-item[data-i="${i}"]`); if (it) it.classList.add('nx-pop');
