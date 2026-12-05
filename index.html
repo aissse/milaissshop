@@ -1621,6 +1621,10 @@
   .gt-sel.on select{ background:var(--ink); color:var(--bg); -webkit-text-fill-color:var(--bg); border-color:var(--ink); } /* иначе общий стиль полей делал текст тёмным на тёмном */
   .gt-sel select option{ color:var(--ink); -webkit-text-fill-color:var(--ink); background:var(--bg); }
   .gt-sel.on::after{ border-color:var(--bg); }
+  .gt-sel select{ transition:background-color .35s cubic-bezier(.22,1,.36,1), color .35s cubic-bezier(.22,1,.36,1), border-color .35s ease; }
+  .gt-sel::after{ transition:border-color .35s ease; }
+  .gt-reset{ animation:gtIn .35s cubic-bezier(.22,1,.36,1); }
+  @keyframes gtIn{ from{ opacity:0; transform:translateX(-6px); } to{ opacity:1; transform:none; } }
   .gt-reset{ font:inherit; font-size:12px; font-weight:700; color:var(--muted); background:none; border:0; text-decoration:underline; cursor:pointer; padding:6px 4px; }
   .card .stock-chip.low{ color:#9A3412; } .card .stock-chip.low::before{ background:#EA580C; }
   html[data-theme="dark"] .card .stock-chip.low{ color:#FDBA74; }
@@ -2258,7 +2262,7 @@
 <script>
 /* ---------- auto cache-buster: reloads instantly if a newer version exists ---------- */
 (function(){
-  const CURRENT_VERSION = "20261205-228";
+  const CURRENT_VERSION = "20261205-229";
   try {
     fetch('./version.txt?t=' + Date.now(), { cache: 'no-store' })
       .then(r => r.ok ? r.text() : null)
@@ -3162,7 +3166,19 @@ function renderGridTools(){
   const html = `<label class="gt-sel${gridSort ? ' on' : ''}"><span class="sr-only">${escH(t('sortWord'))}</span><select onchange="setGridTool('sort', this.value)" aria-label="${escH(t('sortWord'))}">${opt('', gridSort, t('sortWord'))}${opt('pop', gridSort, t('sortPop'))}${opt('cheap', gridSort, t('sortCheap'))}${opt('exp', gridSort, t('sortExp'))}</select></label>`
     + (sizes.length > 1 ? `<label class="gt-sel${gridSize ? ' on' : ''}"><span class="sr-only">${escH(t('sizeLabel'))}</span><select onchange="setGridTool('size', this.value)" aria-label="${escH(t('sizeLabel'))}">${opt('', gridSize, t('sizeAny'))}${sizes.map(s => opt(s, gridSize, s)).join('')}</select></label>` : '')
     + ((gridSort || gridSize) ? `<button type="button" class="gt-reset" onclick="setGridTool('reset')">${escH(t('fltReset'))}</button>` : '');
-  ['gridTools', 'shopTools'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = products.length ? html : ''; });
+  const sig = lang + '|' + sizes.join(',') + '|' + products.length;
+  ['gridTools', 'shopTools'].forEach(id => { const el = document.getElementById(id); if (!el) return;
+    if (!products.length){ el.innerHTML = ''; el.dataset.sig = ''; return; }
+    const sels = el.querySelectorAll('.gt-sel');
+    if (el.dataset.sig === sig && sels.length){ // те же поля — меняем только состояние, чтобы цвет переходил плавно
+      const vals = [gridSort, gridSize];
+      sels.forEach((l, k) => { const sel = l.querySelector('select'); if (sel.value !== vals[k]) sel.value = vals[k]; l.classList.toggle('on', !!vals[k]); });
+      const rb = el.querySelector('.gt-reset'), need = !!(gridSort || gridSize);
+      if (need && !rb) el.insertAdjacentHTML('beforeend', `<button type="button" class="gt-reset" onclick="setGridTool('reset')">${escH(t('fltReset'))}</button>`);
+      else if (!need && rb) rb.remove();
+      return;
+    }
+    el.innerHTML = html; el.dataset.sig = sig; });
 }
 function setGridTool(kind, v){
   if (kind === 'sort') gridSort = v || '';
@@ -8192,6 +8208,22 @@ window.nxInit = function(){
     try{ renderAbroadSummary(); if (appliedPromo) renderPromoStatus(appliedPromo); }catch(e){} });
   wrap('goToCheckoutFlow', () => { const f = document.getElementById('promoField'); if (f && !appliedPromo) f.classList.remove('open'); payUi(); });
   wrap('applyLang', () => { renderGridTools(); renderSocialIcons(); payUi(); });
+  // смена фильтра, сортировки или категории — карточки плавно появляются, высота блока не прыгает
+  const reduce = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function animateGrid(id, oldH){
+    const g = document.getElementById(id); if (!g || !g.offsetParent || reduce() || !g.animate) return;
+    if (oldH){ g.style.minHeight = oldH + 'px'; g.animate([{ minHeight: oldH + 'px' }, { minHeight: '0px' }], { duration: 450, easing: 'cubic-bezier(.22,1,.36,1)' }); setTimeout(() => { g.style.minHeight = ''; }, 460); }
+    const vh = innerHeight;
+    [...g.children].forEach((c, i) => { const r = c.getBoundingClientRect(); if (r.top > vh + 50) return;
+      c.animate([{ opacity: 0, transform: 'translateY(14px) scale(.985)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: Math.min(i, 8) * 40, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }); });
+  }
+  const wrapAnim = (name, ids) => { const orig = window[name]; if (typeof orig !== 'function') return;
+    window[name] = function(){ const hs = ids.map(id => { const g = document.getElementById(id); return g ? g.offsetHeight : 0; });
+      const r = orig.apply(this, arguments); try{ ids.forEach((id, k) => animateGrid(id, hs[k])); }catch(e){} return r; }; };
+  wrapAnim('setGridTool', ['mainGrid', 'shopAllGrid']);
+  wrapAnim('selectMainCategory', ['mainGrid']);
+  wrapAnim('selectShopAllCat', ['shopAllGrid']);
+  wrapAnim('applyPriceFilter', ['shopAllGrid']);
   wrap('renderMainGrid', () => { renderGridTools(); const c = document.getElementById('checkoutFlow'); // цены/наличие обновились
     if (!c || !c.classList.contains('active')) return;
     if (c.classList.contains('pre-mode')){ const ag = document.getElementById('preAgree'), was = !!(ag && ag.checked); renderPreBox(); const ag2 = document.getElementById('preAgree'); if (ag2 && was) ag2.checked = true; } // галочку согласия сохраняем
