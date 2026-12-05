@@ -1611,7 +1611,9 @@
   .gt-sel{ position:relative; display:inline-flex; }
   .gt-sel select{ -webkit-appearance:none; appearance:none; font:inherit; font-size:12px; font-weight:700; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:8px 30px 8px 14px; cursor:pointer; max-width:62vw; }
   .gt-sel::after{ content:''; position:absolute; right:13px; top:50%; width:6px; height:6px; border-right:1.6px solid var(--ink); border-bottom:1.6px solid var(--ink); transform:translateY(-70%) rotate(45deg); pointer-events:none; }
-  .gt-sel.on select{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .gt-sel select{ -webkit-text-fill-color:var(--ink); opacity:1; }
+  .gt-sel.on select{ background:var(--ink); color:var(--bg); -webkit-text-fill-color:var(--bg); border-color:var(--ink); } /* иначе общий стиль полей делал текст тёмным на тёмном */
+  .gt-sel select option{ color:var(--ink); -webkit-text-fill-color:var(--ink); background:var(--bg); }
   .gt-sel.on::after{ border-color:var(--bg); }
   .gt-reset{ font:inherit; font-size:12px; font-weight:700; color:var(--muted); background:none; border:0; text-decoration:underline; cursor:pointer; padding:6px 4px; }
   .card .stock-chip.low{ color:#9A3412; } .card .stock-chip.low::before{ background:#EA580C; }
