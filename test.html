@@ -1201,7 +1201,14 @@
   .nx-sizes-h button{ background:none; border:0; color:var(--ink); font:inherit; letter-spacing:inherit; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
   .nx-sz{ display:grid; grid-template-columns:repeat(6, 1fr); gap:6px; }
   .nx-sz button{ height:38px; border-radius:8px; border:1px solid var(--line); background:transparent; color:var(--ink); font:600 12px 'Inter',sans-serif; cursor:pointer; transition:background .2s, color .2s, border-color .2s; }
-  @media (hover:hover){ .nx-sz button:hover{ border-color:var(--ink); } }
+  /* наведение на размер: плавно заливается бордо, буква — цветом фона */
+  .nx-sz button{ transition:background-color .35s cubic-bezier(.22,1,.36,1), color .35s cubic-bezier(.22,1,.36,1), border-color .35s cubic-bezier(.22,1,.36,1), transform .2s ease, box-shadow .35s ease; }
+  .nx-sz button::after{ transition:background-color .35s cubic-bezier(.22,1,.36,1); }
+  @media (hover:hover){ .nx-sz button:not(:disabled):hover{ background:var(--orange); border-color:var(--orange); color:var(--bg); box-shadow:0 6px 16px color-mix(in srgb, var(--orange) 30%, transparent); }
+    .nx-sz button.pre:not(:disabled):hover::after{ background:var(--bg); } }
+  .nx-sz button:not(:disabled):active{ background:var(--orange); border-color:var(--orange); color:var(--bg); transform:scale(.96); }
+  .nx-sz button.pre:not(:disabled):active::after{ background:var(--bg); }
+  @media (prefers-reduced-motion: reduce){ .nx-sz button{ transition:none; } }
   .nx-sz button:disabled{ color:var(--muted); border-style:dashed; cursor:not-allowed; text-decoration:line-through; }
   /* размера нет в наличии — можно нажать и оформить предзаказ (оранжевая точка) */
   .nx-sz button.pre{ position:relative; color:var(--ink); border-color:color-mix(in srgb, var(--accent-strong, #E07A2E) 55%, transparent); }
