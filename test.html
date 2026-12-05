@@ -1581,6 +1581,124 @@
   .sn-item{ display:flex; justify-content:space-between; align-items:center; gap:10px; padding:11px 12px; border:1px solid var(--line); border-radius:12px; margin-bottom:6px; cursor:pointer; background:var(--bg); font-size:14px; color:var(--ink); }
   .sn-item small{ color:var(--muted); font-size:12px; white-space:nowrap; }
 </style>
+<style id="smm3css">
+  .sr-only{ position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  /* языки — текстом, без картинок флагов */
+  .lang-code{ display:inline-block; min-width:20px; font-size:11px; font-weight:800; letter-spacing:.06em; line-height:1; color:var(--ink); }
+  .site-header:not(.solid) #langFlag .lang-code{ color:inherit; }
+  .lang-menu .lang-code{ min-width:24px; padding:3px 4px; border-radius:6px; background:var(--stone); text-align:center; font-size:10px; }
+
+  /* карточка товара: размер не выбран */
+  .stock-note.pick{ color:var(--muted); }
+  #sizeRow.need{ animation:szNeed .5s ease; }
+  #sizeRow.need .size-pill:not(.oos){ box-shadow:0 0 0 2px var(--orange); }
+  @keyframes szNeed{ 0%,100%{ transform:none; } 20%{ transform:translateX(-6px); } 40%{ transform:translateX(6px); } 60%{ transform:translateX(-4px); } 80%{ transform:translateX(3px); } }
+  @media (prefers-reduced-motion: reduce){ #sizeRow.need{ animation:none; } }
+  .share-circle{ margin-left:auto; margin-right:8px; padding:0; font:inherit; }
+  .rating .rshop{ color:var(--muted); }
+
+  /* значки доверия — и на телефоне */
+  .trust-badges{ display:flex; }
+
+  /* главная: заметная кнопка «Купить» */
+  .nx-buy{ display:inline-flex; align-items:center; gap:8px; margin-top:4px; padding:12px 22px; border:0; border-radius:999px; background:var(--ink); color:var(--bg); font:inherit; font-size:14px; font-weight:800; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.14); transition:transform .15s ease, opacity .2s ease; }
+  .nx-buy:active{ transform:scale(.97); }
+  @media (hover:hover){ .nx-buy:hover{ opacity:.88; } }
+
+  /* каталог: сортировка и размер */
+  .grid-tools{ display:flex; flex-wrap:wrap; gap:8px; padding:4px 20px 12px; align-items:center; }
+  .grid-tools:empty{ display:none; }
+  .gt-sel{ position:relative; display:inline-flex; }
+  .gt-sel select{ -webkit-appearance:none; appearance:none; font:inherit; font-size:12px; font-weight:700; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:8px 30px 8px 14px; cursor:pointer; max-width:62vw; }
+  .gt-sel::after{ content:''; position:absolute; right:13px; top:50%; width:6px; height:6px; border-right:1.6px solid var(--ink); border-bottom:1.6px solid var(--ink); transform:translateY(-70%) rotate(45deg); pointer-events:none; }
+  .gt-sel.on select{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .gt-sel.on::after{ border-color:var(--bg); }
+  .gt-reset{ font:inherit; font-size:12px; font-weight:700; color:var(--muted); background:none; border:0; text-decoration:underline; cursor:pointer; padding:6px 4px; }
+  .card .stock-chip.low{ color:#9A3412; } .card .stock-chip.low::before{ background:#EA580C; }
+  html[data-theme="dark"] .card .stock-chip.low{ color:#FDBA74; }
+
+  /* корзина */
+  .free-ship{ margin:6px 20px 12px; padding:12px 14px; border:1px solid var(--line); border-radius:14px; background:var(--surface); }
+  .free-ship .fs-txt{ font-size:13px; font-weight:600; color:var(--ink); margin-bottom:8px; }
+  .free-ship .fs-bar{ height:6px; border-radius:99px; background:var(--stone); overflow:hidden; }
+  .free-ship .fs-bar i{ display:block; height:100%; border-radius:inherit; background:var(--orange); transition:width .4s ease; }
+  .free-ship.ok .fs-bar i{ background:#2E9B57; }
+  .cart-item .ci-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .qty-ctl{ display:inline-flex; align-items:center; border:1px solid var(--line); border-radius:999px; overflow:hidden; }
+  .qty-ctl button{ width:32px; height:30px; border:0; background:transparent; color:var(--ink); font:inherit; font-size:16px; font-weight:700; cursor:pointer; }
+  .qty-ctl button:disabled{ opacity:.3; cursor:default; }
+  .qty-ctl span{ min-width:22px; text-align:center; font-size:13px; font-weight:700; }
+  .cart-empty{ display:flex; flex-direction:column; align-items:center; gap:10px; }
+  .cart-empty svg{ width:44px; height:44px; opacity:.5; }
+  .cart-empty .ce-btn{ width:auto; margin:8px 0 0; padding:14px 28px; }
+  .also-buy{ padding:4px 0 20px; }
+  .also-buy .ab-h{ padding:0 20px 10px; font-size:14px; font-weight:800; color:var(--ink); }
+  .also-buy .ab-row{ display:flex; gap:10px; overflow-x:auto; padding:0 20px 4px; scroll-snap-type:x mandatory; scroll-padding:0 20px; scrollbar-width:none; }
+  .also-buy .ab-row::-webkit-scrollbar{ display:none; }
+  .ab-card{ flex:0 0 132px; scroll-snap-align:start; display:flex; flex-direction:column; gap:4px; text-align:left; background:none; border:0; padding:0; font:inherit; color:var(--ink); cursor:pointer; }
+  .ab-card .ab-img{ display:flex; align-items:center; justify-content:center; font-size:30px; aspect-ratio:1/1; border-radius:14px; background-color:var(--stone); background-size:cover; background-position:center; }
+  .ab-card .ab-name{ font-size:12px; font-weight:600; line-height:1.3; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .ab-card .ab-price{ font-size:12px; font-weight:800; }
+
+  /* оформление: сводка заказа сверху, промокод свернут */
+  .co-summary{ display:flex; align-items:center; gap:12px; margin:0 20px 14px; padding:12px; border:1px solid var(--line); border-radius:16px; background:var(--surface); }
+  .co-summary:empty, #checkoutFlow.pre-mode .co-summary{ display:none; }
+  .co-summary .cs-thumbs{ display:flex; }
+  .co-summary .cs-img, .co-summary .cs-more{ width:40px; height:40px; border-radius:10px; margin-right:-10px; border:2px solid var(--bg); background-color:var(--stone); background-size:cover; background-position:center; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; }
+  .co-summary .cs-txt{ margin-left:14px; display:flex; flex-direction:column; }
+  .co-summary .cs-txt small{ font-size:11px; color:var(--muted); }
+  .co-summary .cs-txt b{ font-size:16px; }
+  #promoField .promo-toggle{ font:inherit; font-size:13px; font-weight:700; color:var(--ink); background:none; border:0; padding:4px 0; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+  #promoField:not(.open) .promo-body{ display:none; }
+  #promoField.open .promo-toggle{ display:none; }
+
+  /* шапка: на компьютере — избранное и профиль (нижнее меню там не показываем) */
+  .site-header .sh-desk{ display:none; }
+  @media (min-width:900px){
+    .site-header .sh-desk{ display:flex; }
+    body[data-screen="home"] #bottomNav{ display:none !important; } /* на главной есть шапка с избранным и профилем */
+    body[data-screen="home"] .app{ padding-bottom:calc(32px + env(safe-area-inset-bottom)); }
+  }
+
+  /* телефон: нижнее меню прячем в товаре, корзине и оформлении; кнопки покупки всегда видны внизу */
+  @media (max-width:767px){
+    body[data-screen="detail"] #bottomNav, body[data-screen="cart"] #bottomNav, body[data-screen="checkoutFlow"] #bottomNav{ display:none !important; }
+    body[data-screen="detail"] .app{ padding-bottom:calc(var(--bbh, 120px) + 12px); }
+    body[data-screen="cart"] .app, body[data-screen="checkoutFlow"] .app{ padding-bottom:calc(20px + env(safe-area-inset-bottom)); }
+    #detail .buybar{ position:fixed; left:0; right:0; bottom:0; z-index:60; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); gap:8px;
+      background:color-mix(in srgb, var(--bg) 90%, transparent); -webkit-backdrop-filter:blur(16px) saturate(1.4); backdrop-filter:blur(16px) saturate(1.4);
+      border-top:1px solid var(--line); box-shadow:0 -8px 24px rgba(0,0,0,.06); }
+    #detail .buybar .add-btn{ padding:14px 10px; }
+    #detail .buybar .restock-btn{ padding:11px 10px; }
+    #detail .buybar .restock-note{ font-size:11px; margin:0; }
+    /* предзаказ: [Сделать предзаказ] сверху, ниже в один ряд [Сообщить] и [В корзину · предзаказ]; пояснение — только после подписки */
+    #detail .buybar .restock-btn{ flex:1 1 0; font-size:12px; gap:6px; }
+    #detail .buybar .restock-btn:not(.done) ~ .restock-note{ display:none; }
+    #detail .buybar .preorder-btn{ padding:10px 14px; }
+    #detail.screen.active{ animation-name:nxFadeIn; } /* без сдвига: иначе нижняя панель на миг «прыгает» */
+  }
+  @keyframes nxFadeIn{ from{ opacity:0; } to{ opacity:1; } }
+
+  /* телефон: «Купить» в одну строку с ценой — иначе кнопку закрывает нижнее меню */
+  @media (max-width:767px){
+    .nx-hero-info{ display:grid; grid-template-columns:1fr auto; column-gap:12px; align-items:center; }
+    .nx-hero-info > *{ grid-column:1 / -1; }
+    .nx-hero-info > .nx-price{ grid-column:1; }
+    .nx-hero-info > #nxMore{ grid-column:2; grid-row:4; margin-top:0; padding:11px 18px; }
+  }
+  /* невысокие телефоны и Telegram: орбита ниже, чтобы цена и «Купить» были над нижним меню */
+  @media (max-width:767px) and (max-height:800px){ .nx-orbit{ height:40vh; height:40svh; } .nx-hero .nx-title{ font-size:min(11vw, 42px); } }
+  .site-header .sh-btn.has-new::after{ content:''; position:absolute; top:6px; right:6px; width:8px; height:8px; border-radius:50%; background:var(--accent-strong); box-shadow:0 0 0 2px var(--bg); }
+  /* «Улица» и «Качество»: пустые места под фото не показываем */
+  .nx-hide{ display:none !important; }
+  #nxFabSec .nx-fab{ grid-template-columns:repeat(var(--fab-n, 3), 1fr); }
+
+  /* подписка в Telegram */
+  .tg-disc{ display:inline-block; margin:2px 0 12px; padding:6px 12px; border-radius:999px; background:var(--orange); color:var(--on-orange, #fff); font-size:12px; font-weight:800; }
+  .tg-sub-btn{ display:inline-flex; align-items:center; gap:10px; padding:13px 24px; border-radius:999px; background:#229ED9; color:#fff !important; font-weight:800; font-size:14px; text-decoration:none; }
+  .tg-sub-btn svg{ width:18px; height:18px; }
+
+</style>
 </head>
 <body class="bg-facets">
 <div class="app-loader" id="appLoader">
@@ -1596,15 +1714,17 @@
       <div class="sh-actions">
         <button type="button" class="sh-btn" id="searchBtn" onclick="openSearch()" aria-label="Search" data-i18n-aria="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
         <div class="sh-btn sh-lang" id="langBtn" onclick="toggleLangMenu(event)" role="button" aria-label="Language">
-          <span id="langFlag" style="display:inline-flex; align-items:center;"><img src="https://flagcdn.com/w40/gb.png" style="width:20px; height:14px; object-fit:cover; border-radius:2px; display:block;" loading="lazy" decoding="async"></span><span style="font-size:10px; line-height:1; display:inline-flex; align-items:center;">⌄</span>
+          <span id="langFlag" style="display:inline-flex; align-items:center;"><span class="lang-code">RU</span></span><span style="font-size:10px; line-height:1; display:inline-flex; align-items:center;">⌄</span>
           <div class="lang-menu" id="langMenu" onclick="event.stopPropagation()">
-          <div onclick="setLang('ru')" style="display:flex; align-items:center; gap:8px;"><img src="https://flagcdn.com/w40/ru.png" style="width:20px; height:14px; object-fit:cover; border-radius:2px;" loading="lazy" decoding="async"> Русский</div>
-          <div onclick="setLang('uz')" style="display:flex; align-items:center; gap:8px;"><img src="https://flagcdn.com/w40/uz.png" style="width:20px; height:14px; object-fit:cover; border-radius:2px;" loading="lazy" decoding="async"> Oʻzbek</div>
-          <div onclick="setLang('tr')" style="display:flex; align-items:center; gap:8px;"><img src="https://flagcdn.com/w40/tr.png" style="width:20px; height:14px; object-fit:cover; border-radius:2px;" loading="lazy" decoding="async"> Türkçe</div>
-          <div onclick="setLang('az')" style="display:flex; align-items:center; gap:8px;"><img src="https://flagcdn.com/w40/az.png" style="width:20px; height:14px; object-fit:cover; border-radius:2px;" loading="lazy" decoding="async"> Azərbaycan</div>
-          <div onclick="setLang('en')" style="display:flex; align-items:center; gap:8px;"><img src="https://flagcdn.com/w40/gb.png" style="width:20px; height:14px; object-fit:cover; border-radius:2px;" loading="lazy" decoding="async"> English</div>
+          <div onclick="setLang('ru')" style="display:flex; align-items:center; gap:8px;"><span class="lang-code">RU</span> Русский</div>
+          <div onclick="setLang('uz')" style="display:flex; align-items:center; gap:8px;"><span class="lang-code">UZ</span> Oʻzbek</div>
+          <div onclick="setLang('tr')" style="display:flex; align-items:center; gap:8px;"><span class="lang-code">TR</span> Türkçe</div>
+          <div onclick="setLang('az')" style="display:flex; align-items:center; gap:8px;"><span class="lang-code">AZ</span> Azərbaycan</div>
+          <div onclick="setLang('en')" style="display:flex; align-items:center; gap:8px;"><span class="lang-code">EN</span> English</div>
         </div>
         </div>
+        <button type="button" class="sh-btn sh-desk" onclick="showScreen('favorites')" data-i18n-aria="navFav" aria-label="Favorites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.6-7.5 10-7.5 10z"/></svg></button>
+        <button type="button" class="sh-btn sh-desk" id="hdrProfile" onclick="showScreen('profile')" data-i18n-aria="navProfile" aria-label="Profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></button>
         <button type="button" class="sh-btn" id="cartBtn" onclick="showScreen('cart')" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cart-badge js-cart-count" id="cartCount">0</span></button>
         <button type="button" class="sh-btn" id="menuBtn" onclick="toggleDrawer()" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h16M4 15h16"/></svg></button>
       </div>
@@ -1627,10 +1747,10 @@
         <h1 class="nx-title nx-display" id="nxTitle"><span>milaisss</span></h1>
         <div class="nx-meta" id="nxMeta"></div>
         <div class="nx-price" id="nxPrice"></div>
-        <button class="nx-link" id="nxMore"><span data-nx="more">Подробнее</span> →</button>
+        <button class="nx-buy" id="nxMore"><span data-nx="more">Купить</span> <span aria-hidden="true">→</span></button>
       </div>
       <div class="nx-orbit" id="nxOrbit"><svg class="nx-ring"><ellipse/></svg></div>
-      <div class="nx-drag"><div class="nx-track" id="nxTrack"><span class="nx-knob" id="nxKnob"></span></div><div class="nx-drag-lbl"><span>01</span><span data-nx="drag">Потяни орбиту</span><span id="nxDragTo">07</span></div></div>
+      <div class="nx-drag"><div class="nx-track" id="nxTrack"><span class="nx-knob" id="nxKnob"></span></div><div class="nx-drag-lbl"><span>01</span><span data-nx="drag">Листай →</span><span id="nxDragTo">07</span></div></div>
       <div class="nx-sizes" id="nxSizes"><div class="nx-sizes-h"><span data-nx="size">Размер</span><button id="nxGuide" data-nx="guide">Таблица размеров</button></div><div class="nx-sz" id="nxSz"></div></div>
     </section>
 
@@ -1669,6 +1789,7 @@
       </div>
     </div>
     <div class="cat-pills-row" id="catPillsRow"></div>
+    <div class="grid-tools" id="gridTools"></div>
     <div class="grid" id="mainGrid"></div>
 
     <section class="nx-sec" id="nxStreetSec">
@@ -1706,7 +1827,7 @@
     <div class="faq-section" id="faqSection"></div>
 
     <section class="nx-band"><div class="nx-band-in"><div class="nx-reveal"><h2 data-nx="bandH">Простые вещи. Смелый стиль.</h2><p data-nx="bandP"></p>
-    <div class="newsletter-block">
+    <div class="newsletter-block" id="newsletterBlock">
       <h3 class="display" data-i18n="newsletterTitle">Будьте в курсе</h3>
       <p data-i18n="newsletterSub">Подпишись на новости о новых дропах и скидках</p>
       <div class="newsletter-row">
@@ -1747,6 +1868,7 @@
   <div class="screen" id="detail">
     <div class="detail-top">
       <div class="back-circle" onclick="goBack('home')"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></div>
+      <button type="button" class="back-circle share-circle" onclick="shareProduct()" data-i18n-aria="shareWord" aria-label="Share"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
       <div class="back-circle cart-circle" onclick="showScreen('cart')" role="button" aria-label="Cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cart-badge js-cart-count">0</span></div>
     </div>
     <div class="detail-layout" id="detailLayout">
@@ -1780,7 +1902,7 @@
           <div class="trust-badges" id="trustBadges">
             <div class="tb-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><span><b data-i18n="trustShippingTitle">Бесплатная доставка</b><span data-i18n="trustShippingSub">от 850 000 сум</span></span></div>
             <div class="tb-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span><b data-i18n="trustReturnTitle">Лёгкий возврат</b><span data-i18n="trustReturnSub">7 дней на возврат</span></span></div>
-            <div class="tb-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span><b data-i18n="trustSecureTitle">Безопасная оплата</b><span data-i18n="trustSecureSub">Uzum Bank, Click, Apple Pay, Google Pay</span></span></div>
+            <div class="tb-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span><b data-i18n="trustSecureTitle">Безопасная оплата</b><span data-i18n="trustSecureSub">Uzum Bank, Click</span></span></div>
           </div>
         </div>
         <div class="buybar" id="buyBar">
@@ -1820,6 +1942,7 @@
       <div></div>
     </div>
     <div class="cart-title"><h2 class="display" data-i18n="checkoutTitle">Оплата и доставка</h2></div>
+    <div id="coSummary" class="co-summary"></div>
     <div id="preBox" class="pre-box"></div>
 
     <div class="pay-field" style="margin-bottom:14px;">
@@ -1834,18 +1957,6 @@
             <img src="click-logo.svg" alt="Click" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='click.svg';}else{this.outerHTML='&lt;svg viewBox=&quot;0 0 120 40&quot; width=&quot;52&quot; height=&quot;22&quot; role=&quot;img&quot; aria-label=&quot;Click&quot;&gt;&lt;text x=&quot;60&quot; y=&quot;29&quot; text-anchor=&quot;middle&quot; font-family=&quot;Arial,sans-serif&quot; font-weight=&quot;800&quot; font-size=&quot;30&quot; letter-spacing=&quot;-1&quot; fill=&quot;#00AEEF&quot;&gt;click&lt;/text&gt;&lt;/svg&gt;';}">
           </span>
           <span class="pay-card-name">Click</span>
-        </div>
-        <div class="pay-card soon" data-wallet="apple" onclick="showSoonPopup()">
-          <span class="pay-card-logo">
-            <svg viewBox="0 0 165.5 106" width="46" height="20"><path fill="#000" d="M45.2 35.6c1.4-1.8 2.4-4.2 2.1-6.6-2.1.1-4.6 1.4-6.1 3.1-1.3 1.5-2.5 4-2.2 6.3 2.4.3 4.7-1 6.2-2.8M47.3 39c-3.4-.2-6.3 1.9-7.9 1.9-1.6 0-4.1-1.8-6.8-1.8-3.5.1-6.7 2-8.5 5.2-3.6 6.3-1 15.6 2.6 20.7 1.7 2.5 3.8 5.3 6.5 5.2 2.6-.1 3.6-1.7 6.7-1.7s4 1.7 6.8 1.6c2.8-.1 4.6-2.5 6.3-5.1 2-2.9 2.8-5.7 2.8-5.8-.1-.1-5.5-2.1-5.5-8.3-.1-5.2 4.2-7.7 4.4-7.8-2.3-3.6-6.1-4-7.4-4.1"/><path fill="#000" d="M76.7 31.9c7.4 0 12.5 5.1 12.5 12.4 0 7.4-5.2 12.5-12.7 12.5h-8.1v12.9h-5.9V31.9h14.2zm-8.3 20h6.7c5.1 0 8-2.8 8-7.5 0-4.8-2.9-7.5-8-7.5h-6.8v15zM90.7 62c0-4.8 3.7-7.8 10.3-8.2l7.6-.4v-2.1c0-3.1-2.1-4.9-5.5-4.9-3.3 0-5.3 1.6-5.8 4h-5.4c.3-5 4.6-8.7 11.4-8.7 6.7 0 11 3.5 11 9.1v19h-5.4v-4.5h-.1c-1.6 3.1-5.1 5-8.7 5-5.6 0-9.4-3.4-9.4-8.3zm17.9-2.5v-2.2l-6.8.4c-3.4.2-5.3 1.7-5.3 4.1 0 2.4 2 4 5 4 4 0 7.1-2.7 7.1-6.3zM119.3 80v-4.6c.4.1 1.4.1 1.8.1 2.6 0 4-1.1 4.9-3.9 0-.1.5-1.7.5-1.7l-10-27.6h6.1l7 22.5h.1l7-22.5h6l-10.3 29.1c-2.4 6.7-5.1 8.8-10.8 8.8-.4-.1-1.8-.1-2.3-.2z"/></svg>
-          </span>
-          <span class="pay-card-name">Apple Pay</span>
-        </div>
-        <div class="pay-card soon" data-wallet="google" onclick="showSoonPopup()">
-          <span class="pay-card-logo">
-            <svg viewBox="0 -11 70 70" width="48" height="28"><path fill-rule="evenodd" clip-rule="evenodd" d="M33.0603 31.5161V25.4741H36.1786C37.4564 25.4741 38.535 25.046 39.4142 24.2015L39.6252 23.9875C41.2313 22.2391 41.1258 19.5155 39.4142 17.898C38.5584 17.0416 37.3861 16.5778 36.1786 16.6016H31.1729V31.5161H33.0603ZM33.0605 23.6425V18.4332H36.2262C36.9063 18.4332 37.5512 18.6948 38.0319 19.1706C39.052 20.1696 39.0754 21.8347 38.0905 22.8694C37.6098 23.3809 36.9297 23.6663 36.2262 23.6425H33.0605ZM48.4293 22.1083C47.6204 21.359 46.5185 20.9784 45.1234 20.9784C43.3298 20.9784 41.9816 21.6444 41.0906 22.9646L42.7553 24.0231C43.3649 23.1192 44.1973 22.6673 45.2524 22.6673C45.9206 22.6673 46.5653 22.9171 47.0694 23.369C47.5618 23.7972 47.8432 24.4156 47.8432 25.0698V25.5098C47.1163 25.1055 46.2019 24.8914 45.0765 24.8914C43.7635 24.8914 42.7084 25.2006 41.923 25.831C41.1375 26.4613 40.739 27.2939 40.739 28.3524C40.7155 29.3158 41.1258 30.2316 41.8527 30.85C42.5912 31.5161 43.5291 31.8491 44.631 31.8491C45.9323 31.8491 46.9639 31.2663 47.7494 30.1007H47.8314V31.5161H49.6368V25.2244C49.6368 23.9042 49.2382 22.8576 48.4293 22.1083ZM43.3066 29.6369C42.9197 29.3514 42.6852 28.8876 42.6852 28.3881C42.6852 27.8291 42.9432 27.3652 43.4473 26.9965C43.9632 26.6278 44.6081 26.4375 45.3702 26.4375C46.4255 26.4256 47.2462 26.6635 47.8325 27.1392C47.8325 27.948 47.5159 28.6497 46.8945 29.2444C46.3317 29.8153 45.5696 30.1364 44.7723 30.1364C44.2446 30.1483 43.7287 29.9699 43.3066 29.6369ZM53.693 35.9999L60.0001 21.3114H57.9485L55.0295 28.6378H54.9943L52.0049 21.3114H49.9534L54.0916 30.8619L51.747 35.9999H53.693Z" fill="#3C4043"/><path d="M26.544 24.1659C26.544 23.5831 26.4971 23.0003 26.4034 22.4294H18.4434V25.7239H23.0037C22.8161 26.7825 22.2065 27.734 21.3155 28.3286V30.4695H24.0353C25.6296 28.9828 26.544 26.7825 26.544 24.1659Z" fill="#4285F4"/><path d="M18.4442 32.539C20.7185 32.539 22.6411 31.7778 24.0361 30.4695L21.3164 28.3287C20.5544 28.852 19.5814 29.1493 18.4442 29.1493C16.2403 29.1493 14.3763 27.6388 13.7081 25.6169H10.9062V27.8291C12.3365 30.7193 15.2555 32.539 18.4442 32.539Z" fill="#34A853"/><path d="M13.708 25.6169C13.3563 24.5584 13.3563 23.4048 13.708 22.3343V20.134H10.9058C9.69808 22.5484 9.69808 25.4029 10.9058 27.8172L13.708 25.6169Z" fill="#FBBC04"/><path d="M18.4442 18.8019C19.6517 18.7781 20.8123 19.242 21.6798 20.0864L24.0948 17.6363C22.559 16.1853 20.5427 15.3885 18.4442 15.4123C15.2555 15.4123 12.3365 17.2439 10.9062 20.134L13.7081 22.3462C14.3763 20.3124 16.2403 18.8019 18.4442 18.8019Z" fill="#EA4335"/></svg>
-          </span>
-          <span class="pay-card-name">Google Pay</span>
         </div>
       </div>
     </div>
@@ -1895,12 +2006,15 @@
     </div>
 
     <div class="pay-field" id="promoField" style="margin-bottom:16px;">
+      <button type="button" class="promo-toggle" onclick="openPromoField()"><span data-i18n="havePromo">Есть промокод?</span></button>
+      <div class="promo-body">
       <label class="block-label" data-i18n="promoLabel" style="margin-top:0;">Промокод</label>
       <div class="promo-row">
         <input type="text" id="promoInput" maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false" data-i18n-ph="promoPlaceholder" placeholder="Введите промокод" oninput="onPromoInput()" onkeydown="if(event.key==='Enter'){event.preventDefault();applyPromo();}">
         <button type="button" id="promoBtn" onclick="applyPromo()" data-i18n="promoApply">Применить</button>
       </div>
       <div id="promoStatus" class="promo-status"></div>
+      </div>
     </div>
 
     <button class="checkout-btn" onclick="confirmPayment()" id="confirmPaymentBtn" data-i18n="confirmTransferBtn">Перейти к оплате</button>
@@ -1928,17 +2042,18 @@
       </div>
       <button class="btn-apply-filter" onclick="applyPriceFilter()" data-i18n="fltApply">Применить</button>
     </div>
+    <div class="grid-tools" id="shopTools"></div>
     <div class="grid" id="shopAllGrid"></div>
   </div>
 
   <div class="screen" id="favorites">
-    <div class="topbar"><div style="width:38px; flex-shrink:0;"></div><div class="logo">mila<span class="slash">/</span>isss</div><div class="back-circle cart-circle" onclick="showScreen('cart')" role="button" aria-label="Cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cart-badge js-cart-count">0</span></div></div>
+    <div class="topbar"><div style="width:38px; flex-shrink:0;"></div><div class="logo" onclick="showScreen('home')" style="cursor:pointer;">mila<span class="slash">/</span>isss</div><div class="back-circle cart-circle" onclick="showScreen('cart')" role="button" aria-label="Cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cart-badge js-cart-count">0</span></div></div>
     <div class="cart-title"><h2 class="display" data-i18n="favTitle">Избранное</h2></div>
     <div class="grid" id="favGrid"></div>
   </div>
 
   <div class="screen" id="profile">
-    <div class="topbar"><div style="width:38px; flex-shrink:0;"></div><div class="logo">mila<span class="slash">/</span>isss</div><div class="back-circle cart-circle" onclick="showScreen('cart')" role="button" aria-label="Cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cart-badge js-cart-count">0</span></div></div>
+    <div class="topbar"><div style="width:38px; flex-shrink:0;"></div><div class="logo" onclick="showScreen('home')" style="cursor:pointer;">mila<span class="slash">/</span>isss</div><div class="back-circle cart-circle" onclick="showScreen('cart')" role="button" aria-label="Cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cart-badge js-cart-count">0</span></div></div>
     <div id="profileHeader"></div>
     <div id="tgLoginWrap" style="padding:0 20px 16px;"></div>
     <div class="cart-title orders-toggle" onclick="toggleSec(this)">
@@ -2687,7 +2802,7 @@ function fmt(n){ return Number(n||0).toLocaleString('ru-RU') + " " + (CUR[lang] 
 
 /* ---------- i18n ---------- */
 const FLAG_CODES = { ru:"ru", uz:"uz", tr:"tr", az:"az", en:"gb" };
-function flagImg(code){ return `<img src="https://flagcdn.com/w40/${FLAG_CODES[code]}.png" style="width:20px; height:14px; object-fit:cover; border-radius:2px; display:block;" loading="lazy" decoding="async">`; }
+function flagImg(code){ return `<span class="lang-code">${escH(String(code || 'ru').toUpperCase().slice(0, 3))}</span>`; } // без картинок с чужого сайта
 const STR = {
   ru: { search:"Найти", navHome:"Главная", navFav:"Избранное", navCart:"Корзина", navProfile:"Профиль",
         payReturnLink:"Оплата, возврат и безопасность платежей", offerLink:"Публичная оферта", removeWord:"Убрать", deliveryAgreed:"По согласованию", buyNow:"Заказать сразу", inCartWord:"В корзине", addToCart:"Добавить в корзину", cartTitle:"Корзина", favTitle:"Избранное", profileTitle:"Мои заказы",
@@ -2699,7 +2814,7 @@ const STR = {
         reviewsWord:"отзывов", pcsWord:"шт", socialHeader:"Мы в соцсетях", newsletterTitle:"Будьте в курсе", newsletterSub:"Подпишись на новости о новых дропах и скидках", faqHeader:"Частые вопросы",
         statusPaying:"Проверяется оплата", statusPacking:"Собирается", statusShipping:"В пути", statusDelivered:"Доставлен",
         faqQ1:"Как оформить заказ?", faqA1:"Добавьте товар в корзину, выберите способ оплаты и укажите ближайший пункт БТС для получения.", faqQ2:"Сколько идёт доставка?", faqA2:"Обычно 2–5 дней в зависимости от региона. Статус заказа виден в разделе «Профиль».", faqQ3:"Можно ли вернуть товар?", faqA3:"Да, если размер не подошёл — напишите в поддержку в течение 7 дней после получения.",
-        policyReturn:"Возврат", policyReturnText:"У вас есть 7 дней на возврат заказа. Расходы на обратную отправку — за счёт покупателя, товар должен быть в исходном состоянии.", policyDelivery:"Доставка", policyDeliveryText:"Обрабатываем заказ и отправляем как можно быстрее. Обычно 2-5 дней в зависимости от региона.", policyCare:"Уход за товаром", policyCareText:"Стирать в холодной воде, не сушить в машинке, не гладить напрямую по принту/вышивке.", sizeGuide:"Гид по размерам", trustShippingTitle:"Бесплатная доставка", trustShippingSub:"от 850 000 сум", trustReturnTitle:"Лёгкий возврат", trustReturnSub:"7 дней на возврат", trustSecureTitle:"Безопасная оплата", trustSecureSub:"Uzum Bank, Click, Apple Pay, Google Pay", checkoutTitle:"Оплата и доставка", paymentMethodLabel:"Способ оплаты", cardLabel:"Карта", cardSoonNote:"Оплата картой онлайн в разработке — скоро будет доступна", cardSoonToast:"Оплата картой пока в разработке", soonMethodToast:"Оплата в разработке — скоро будет доступна", phoneFieldLabel:"Ваш номер телефона", phoneFieldNote:"Нужен, чтобы курьер мог с вами связаться.", btsLabel:"Ближайший пункт БТС", btsPlaceholder:"Начните вводить город или улицу...",noteLabel:"Примечание к заказу",noteHint:"Не обязательно, но можно — например, пожелания по доставке",notePlaceholder:"Ваше примечание...", btsNoResults:"Ничего не найдено, попробуйте другой запрос", confirmTransferBtn:"Перейти к оплате", nextStepHint:"На следующем шаге — сервисы подтверждения оплаты.", confirmingText:"Оформляем заказ...", loginToSeeOrders:"Войти, чтобы видеть свои заказы на любом устройстве", loginByPhone:"По номеру", sizeWord:"Размер", orderSuccessTitle:"Покупка успешно совершена!", supportTitle:"Поддержка", supportPlaceholder:"Напишите сообщение...", supportEmpty:"Нет сообщений. Напишите нам, если есть вопросы 💬", btsSelected:"Выбрано", phoneLoginSoon:"Вход по номеру скоро появится — сейчас дорабатываем",  orderPlacedText:"Заказ оформлен! Следить за статусом заказа можно в профиле, во вкладке «Мои заказы». Продавец проверит оплату и подтвердит заказ. По всем вопросам пишите в поддержку.", openOrdersBtn:"Мои заказы", newOrderToast:"В профиле, в разделе «Мои заказы», появился новый заказ", gotItBtn:"Понятно", regTitle:"Регистрация", regSub:"Нужна, чтобы оформить заказ и получать уведомления о доставке", regSubSupport:"Зарегистрируйтесь, чтобы написать в поддержку — так мы сможем вам ответить", regFirstName:"Имя", regLastName:"Фамилия", regPhoneLabel:"Номер телефона", regAvatarLabel:"Выберите аватар", regSubmit:"Зарегистрироваться", regSaving:"Сохраняем...", regNoAvatars:"Аватары ещё не добавлены продавцом", offerA:"Оформляя заказ, вы принимаете условия",offerB:"публичной оферты",phoneErrLen:"Введите номер полностью: +998 XX XXX XX XX", regSaveFail:"Не удалось сохранить профиль, проверьте интернет" },
+        policyReturn:"Возврат", policyReturnText:"У вас есть 7 дней на возврат заказа. Расходы на обратную отправку — за счёт покупателя, товар должен быть в исходном состоянии.", policyDelivery:"Доставка", policyDeliveryText:"Обрабатываем заказ и отправляем как можно быстрее. Обычно 2-5 дней в зависимости от региона.", policyCare:"Уход за товаром", policyCareText:"Стирать в холодной воде, не сушить в машинке, не гладить напрямую по принту/вышивке.", sizeGuide:"Гид по размерам", trustShippingTitle:"Бесплатная доставка", trustShippingSub:"от 850 000 сум", trustReturnTitle:"Лёгкий возврат", trustReturnSub:"7 дней на возврат", trustSecureTitle:"Безопасная оплата", trustSecureSub:"Uzum Bank, Click", checkoutTitle:"Оплата и доставка", paymentMethodLabel:"Способ оплаты", cardLabel:"Карта", cardSoonNote:"Оплата картой онлайн в разработке — скоро будет доступна", cardSoonToast:"Оплата картой пока в разработке", soonMethodToast:"Оплата в разработке — скоро будет доступна", phoneFieldLabel:"Ваш номер телефона", phoneFieldNote:"Нужен, чтобы курьер мог с вами связаться.", btsLabel:"Ближайший пункт БТС", btsPlaceholder:"Начните вводить город или улицу...",noteLabel:"Примечание к заказу",noteHint:"Не обязательно, но можно — например, пожелания по доставке",notePlaceholder:"Ваше примечание...", btsNoResults:"Ничего не найдено, попробуйте другой запрос", confirmTransferBtn:"Перейти к оплате", nextStepHint:"На следующем шаге — сервисы подтверждения оплаты.", confirmingText:"Оформляем заказ...", loginToSeeOrders:"Войти, чтобы видеть свои заказы на любом устройстве", loginByPhone:"По номеру", sizeWord:"Размер", orderSuccessTitle:"Покупка успешно совершена!", supportTitle:"Поддержка", supportPlaceholder:"Напишите сообщение...", supportEmpty:"Нет сообщений. Напишите нам, если есть вопросы 💬", btsSelected:"Выбрано", phoneLoginSoon:"Вход по номеру скоро появится — сейчас дорабатываем",  orderPlacedText:"Заказ оформлен! Следить за статусом заказа можно в профиле, во вкладке «Мои заказы». Продавец проверит оплату и подтвердит заказ. По всем вопросам пишите в поддержку.", openOrdersBtn:"Мои заказы", newOrderToast:"В профиле, в разделе «Мои заказы», появился новый заказ", gotItBtn:"Понятно", regTitle:"Регистрация", regSub:"Нужна, чтобы оформить заказ и получать уведомления о доставке", regSubSupport:"Зарегистрируйтесь, чтобы написать в поддержку — так мы сможем вам ответить", regFirstName:"Имя", regLastName:"Фамилия", regPhoneLabel:"Номер телефона", regAvatarLabel:"Выберите аватар", regSubmit:"Зарегистрироваться", regSaving:"Сохраняем...", regNoAvatars:"Аватары ещё не добавлены продавцом", offerA:"Оформляя заказ, вы принимаете условия",offerB:"публичной оферты",phoneErrLen:"Введите номер полностью: +998 XX XXX XX XX", regSaveFail:"Не удалось сохранить профиль, проверьте интернет" },
   uz: { search:"Qidirish", navHome:"Bosh sahifa", navFav:"Sevimlilar", navCart:"Savat", navProfile:"Profil",
         payReturnLink:"To‘lov, qaytarish va xavfsizlik", offerLink:"Ommaviy oferta", removeWord:"Olib tashlash", deliveryAgreed:"Kelishuv bo‘yicha", buyNow:"Hoziroq buyurtma", inCartWord:"Savatda", addToCart:"Savatga qo‘shish", cartTitle:"Savat", favTitle:"Sevimlilar", profileTitle:"Buyurtmalarim",
         sizeLabel:"O‘lcham", descLabel:"Tavsif", colorLabelWord:"Rang", allCat:"Barchasi", outOfStock:"Mahsulot tugagan",
@@ -2710,7 +2825,7 @@ const STR = {
         reviewsWord:"sharh", pcsWord:"dona", socialHeader:"Ijtimoiy tarmoqlarda", newsletterTitle:"Yangiliklardan xabardor bo‘ling", newsletterSub:"Yangi kolleksiyalar va chegirmalar haqida bilib turing", faqHeader:"Ko‘p beriladigan savollar",
         statusPaying:"To‘lov tekshirilmoqda", statusPacking:"Yig‘ilmoqda", statusShipping:"Yo‘lda", statusDelivered:"Yetkazib berildi",
         faqQ1:"Buyurtmani qanday rasmiylashtirish mumkin?", faqA1:"Mahsulotni savatga qo‘shing, to‘lov usulini tanlang va yaqin BTS punktini ko‘rsating.", faqQ2:"Yetkazib berish qancha davom etadi?", faqA2:"Odatda hududga qarab 2–5 kun. Buyurtma holatini «Profil» bo‘limida ko‘rish mumkin.", faqQ3:"Mahsulotni qaytarish mumkinmi?", faqA3:"Ha, o‘lcham mos kelmasa — olgandan keyin 7 kun ichida qo‘llab-quvvatlashga yozing.",
-        policyReturn:"Qaytarish", policyReturnText:"Buyurtmani qaytarish uchun 7 kun vaqtingiz bor. Qaytarish xarajatlari xaridorga tegishli, mahsulot dastlabki holatida bo‘lishi kerak.", policyDelivery:"Yetkazib berish", policyDeliveryText:"Buyurtmani imkon qadar tez qayta ishlaymiz va yuboramiz. Odatda hududga qarab 2-5 kun.", policyCare:"Mahsulotga g‘amxo‘rlik", policyCareText:"Sovuq suvda yuving, mashinada quritmang, rasm/kashta ustiga to‘g‘ridan-to‘g‘ri dazmollamang.", sizeGuide:"O'lcham gidi", trustShippingTitle:"Bepul yetkazib berish", trustShippingSub:"850 000 so'mdan", trustReturnTitle:"Oson qaytarish", trustReturnSub:"7 kun ichida qaytarish", trustSecureTitle:"Xavfsiz to'lov", trustSecureSub:"Uzum Bank, Click, Apple Pay, Google Pay", checkoutTitle:"To'lov va yetkazib berish", paymentMethodLabel:"To'lov usuli", cardLabel:"Karta", cardSoonNote:"Karta orqali onlayn to'lov ishlab chiqilmoqda — tez orada mavjud bo'ladi", cardSoonToast:"Karta orqali to'lov hali ishlab chiqilmoqda", soonMethodToast:"To'lov ishlab chiqilmoqda — tez orada mavjud bo'ladi", phoneFieldLabel:"Telefon raqamingiz", phoneFieldNote:"Kuryer siz bilan bog'lanishi uchun kerak.", btsLabel:"Eng yaqin BTS punkti", btsPlaceholder:"Shahar yoki ko'chani kiriting...",noteLabel:"Buyurtmaga izoh",noteHint:"Majburiy emas, lekin yozishingiz mumkin — masalan, yetkazib berish bo‘yicha istaklar",notePlaceholder:"Izohingiz...", btsNoResults:"Hech narsa topilmadi, boshqa so'rov kiriting", confirmTransferBtn:"To‘lovga o‘tish", nextStepHint:"Keyingi bosqichda — to'lovni tasdiqlash xizmatlari.", confirmingText:"Buyurtma rasmiylashtirilmoqda...", loginToSeeOrders:"Har qanday qurilmada buyurtmalaringizni ko'rish uchun kiring", loginByPhone:"Raqam orqali", sizeWord:"O'lcham", orderSuccessTitle:"Xarid muvaffaqiyatli amalga oshirildi!", supportTitle:"Yordam", supportPlaceholder:"Xabar yozing...", supportEmpty:"Xabarlar yo'q. Savollaringiz bo'lsa yozing 💬", btsSelected:"Tanlandi", phoneLoginSoon:"Raqam orqali kirish tez orada — hozir ishlab chiqilmoqda",  orderPlacedText:"Buyurtma rasmiylashtirildi! Buyurtma holatini profildagi «Buyurtmalarim» bo‘limida kuzatishingiz mumkin. Sotuvchi to‘lovni tekshirib, buyurtmani tasdiqlaydi. Savollar bo‘yicha yordam xizmatiga yozing.", openOrdersBtn:"Buyurtmalarim", newOrderToast:"Profildagi «Buyurtmalarim» bo‘limida yangi buyurtma paydo bo‘ldi", gotItBtn:"Tushunarli", regTitle:"Roʻyxatdan oʻtish", regSub:"Buyurtma berish va yetkazib berish haqida xabarnomalar olish uchun kerak", regSubSupport:"Qoʻllab-quvvatlashga yozish uchun roʻyxatdan oʻting — shunda sizga javob bera olamiz", regFirstName:"Ism", regLastName:"Familiya", regPhoneLabel:"Telefon raqami", regAvatarLabel:"Avatar tanlang", regSubmit:"Roʻyxatdan oʻtish", regSaving:"Saqlanmoqda...", regNoAvatars:"Avatarlar hali sotuvchi tomonidan qoʻshilmagan", offerA:"Buyurtma berish orqali siz quyidagi shartlarni qabul qilasiz:",offerB:"ommaviy oferta",phoneErrLen:"Raqamni to‘liq kiriting: +998 XX XXX XX XX", regSaveFail:"Profilni saqlab boʻlmadi, internetni tekshiring" },
+        policyReturn:"Qaytarish", policyReturnText:"Buyurtmani qaytarish uchun 7 kun vaqtingiz bor. Qaytarish xarajatlari xaridorga tegishli, mahsulot dastlabki holatida bo‘lishi kerak.", policyDelivery:"Yetkazib berish", policyDeliveryText:"Buyurtmani imkon qadar tez qayta ishlaymiz va yuboramiz. Odatda hududga qarab 2-5 kun.", policyCare:"Mahsulotga g‘amxo‘rlik", policyCareText:"Sovuq suvda yuving, mashinada quritmang, rasm/kashta ustiga to‘g‘ridan-to‘g‘ri dazmollamang.", sizeGuide:"O'lcham gidi", trustShippingTitle:"Bepul yetkazib berish", trustShippingSub:"850 000 so'mdan", trustReturnTitle:"Oson qaytarish", trustReturnSub:"7 kun ichida qaytarish", trustSecureTitle:"Xavfsiz to'lov", trustSecureSub:"Uzum Bank, Click", checkoutTitle:"To'lov va yetkazib berish", paymentMethodLabel:"To'lov usuli", cardLabel:"Karta", cardSoonNote:"Karta orqali onlayn to'lov ishlab chiqilmoqda — tez orada mavjud bo'ladi", cardSoonToast:"Karta orqali to'lov hali ishlab chiqilmoqda", soonMethodToast:"To'lov ishlab chiqilmoqda — tez orada mavjud bo'ladi", phoneFieldLabel:"Telefon raqamingiz", phoneFieldNote:"Kuryer siz bilan bog'lanishi uchun kerak.", btsLabel:"Eng yaqin BTS punkti", btsPlaceholder:"Shahar yoki ko'chani kiriting...",noteLabel:"Buyurtmaga izoh",noteHint:"Majburiy emas, lekin yozishingiz mumkin — masalan, yetkazib berish bo‘yicha istaklar",notePlaceholder:"Izohingiz...", btsNoResults:"Hech narsa topilmadi, boshqa so'rov kiriting", confirmTransferBtn:"To‘lovga o‘tish", nextStepHint:"Keyingi bosqichda — to'lovni tasdiqlash xizmatlari.", confirmingText:"Buyurtma rasmiylashtirilmoqda...", loginToSeeOrders:"Har qanday qurilmada buyurtmalaringizni ko'rish uchun kiring", loginByPhone:"Raqam orqali", sizeWord:"O'lcham", orderSuccessTitle:"Xarid muvaffaqiyatli amalga oshirildi!", supportTitle:"Yordam", supportPlaceholder:"Xabar yozing...", supportEmpty:"Xabarlar yo'q. Savollaringiz bo'lsa yozing 💬", btsSelected:"Tanlandi", phoneLoginSoon:"Raqam orqali kirish tez orada — hozir ishlab chiqilmoqda",  orderPlacedText:"Buyurtma rasmiylashtirildi! Buyurtma holatini profildagi «Buyurtmalarim» bo‘limida kuzatishingiz mumkin. Sotuvchi to‘lovni tekshirib, buyurtmani tasdiqlaydi. Savollar bo‘yicha yordam xizmatiga yozing.", openOrdersBtn:"Buyurtmalarim", newOrderToast:"Profildagi «Buyurtmalarim» bo‘limida yangi buyurtma paydo bo‘ldi", gotItBtn:"Tushunarli", regTitle:"Roʻyxatdan oʻtish", regSub:"Buyurtma berish va yetkazib berish haqida xabarnomalar olish uchun kerak", regSubSupport:"Qoʻllab-quvvatlashga yozish uchun roʻyxatdan oʻting — shunda sizga javob bera olamiz", regFirstName:"Ism", regLastName:"Familiya", regPhoneLabel:"Telefon raqami", regAvatarLabel:"Avatar tanlang", regSubmit:"Roʻyxatdan oʻtish", regSaving:"Saqlanmoqda...", regNoAvatars:"Avatarlar hali sotuvchi tomonidan qoʻshilmagan", offerA:"Buyurtma berish orqali siz quyidagi shartlarni qabul qilasiz:",offerB:"ommaviy oferta",phoneErrLen:"Raqamni to‘liq kiriting: +998 XX XXX XX XX", regSaveFail:"Profilni saqlab boʻlmadi, internetni tekshiring" },
   tr: { search:"Ara", navHome:"Anasayfa", navFav:"Favoriler", navCart:"Sepet", navProfile:"Profil",
         payReturnLink:"Ödeme, iade ve güvenlik", offerLink:"Genel satış teklifi (ofert)", removeWord:"Kaldır", deliveryAgreed:"Anlaşmaya göre", buyNow:"Hemen sipariş ver", inCartWord:"Sepette", addToCart:"Sepete ekle", cartTitle:"Sepet", favTitle:"Favoriler", profileTitle:"Siparişlerim",
         sizeLabel:"Beden", descLabel:"Açıklama", colorLabelWord:"Renk", allCat:"Tümü", outOfStock:"Ürün tükendi",
@@ -2721,7 +2836,7 @@ const STR = {
         reviewsWord:"değerlendirme", pcsWord:"adet", socialHeader:"Bizi takip edin", newsletterTitle:"Haberdar olun", newsletterSub:"Yeni koleksiyonlar ve indirimlerden haberdar olun", faqHeader:"Sık sorulan sorular",
         statusPaying:"Ödeme kontrol ediliyor", statusPacking:"Hazırlanıyor", statusShipping:"Yolda", statusDelivered:"Teslim edildi",
         faqQ1:"Nasıl sipariş verilir?", faqA1:"Ürünü sepete ekleyin, ödeme yöntemini seçin ve en yakın BTS noktasını belirtin.", faqQ2:"Teslimat ne kadar sürer?", faqA2:"Genellikle bölgeye göre 2-5 gün. Sipariş durumu «Profil» bölümünde görünür.", faqQ3:"Ürün iade edilebilir mi?", faqA3:"Evet, beden uymazsa — teslim alındıktan sonra 7 gün içinde desteğe yazın.",
-        policyReturn:"İade", policyReturnText:"Siparişi iade etmek için 7 gününüz var. İade kargo masrafları alıcıya aittir, ürün orijinal durumda olmalıdır.", policyDelivery:"Teslimat", policyDeliveryText:"Siparişi mümkün olan en kısa sürede hazırlayıp gönderiyoruz. Genellikle bölgeye göre 2-5 gün.", policyCare:"Ürün bakımı", policyCareText:"Soğuk suda yıkayın, makinede kurutmayın, baskı/nakış üzerine doğrudan ütü yapmayın.", sizeGuide:"Beden rehberi", trustShippingTitle:"Ücretsiz kargo", trustShippingSub:"850.000 so'mdan itibaren", trustReturnTitle:"Kolay iade", trustReturnSub:"7 gün iade hakkı", trustSecureTitle:"Güvenli ödeme", trustSecureSub:"Uzum Bank, Click, Apple Pay, Google Pay", checkoutTitle:"Ödeme ve teslimat", paymentMethodLabel:"Ödeme yöntemi", cardLabel:"Kart", cardSoonNote:"Kartla online ödeme geliştiriliyor — yakında kullanılabilir olacak", cardSoonToast:"Kartla ödeme henüz geliştirme aşamasında", soonMethodToast:"Ödeme geliştirme aşamasında — yakında kullanılabilir olacak", phoneFieldLabel:"Telefon numaranız", phoneFieldNote:"Kuryerin sizinle iletişime geçebilmesi için gerekli.", btsLabel:"En yakın BTS noktası", btsPlaceholder:"Şehir veya sokak yazmaya başlayın...",noteLabel:"Sipariş notu",noteHint:"Zorunlu değil, ama yazabilirsiniz — örneğin teslimat isteği",notePlaceholder:"Notunuz...", btsNoResults:"Sonuç bulunamadı, başka bir arama deneyin", confirmTransferBtn:"Ödemeye geç", nextStepHint:"Bir sonraki adımda — ödeme onay hizmetleri.", confirmingText:"Sipariş oluşturuluyor...", loginToSeeOrders:"Siparişlerinizi her cihazda görmek için giriş yapın", loginByPhone:"Numarayla", sizeWord:"Beden", orderSuccessTitle:"Satın alma başarıyla tamamlandı!", supportTitle:"Destek", supportPlaceholder:"Bir mesaj yazın...", supportEmpty:"Mesaj yok. Sorularınız varsa yazın 💬", btsSelected:"Seçildi", phoneLoginSoon:"Numarayla giriş yakında — şu an geliştiriliyor",  orderPlacedText:"Sipariş oluşturuldu! Sipariş durumunu profilde «Siparişlerim» sekmesinden takip edebilirsiniz. Satıcı ödemeyi kontrol edip siparişi onaylayacak. Sorularınız için destek ekibine yazın.", openOrdersBtn:"Siparişlerim", newOrderToast:"Profilde «Siparişlerim» bölümünde yeni sipariş göründü", gotItBtn:"Anladım", regTitle:"Kayıt", regSub:"Sipariş vermek ve teslimat bildirimleri almak için gereklidir", regSubSupport:"Desteğe yazmak için kayıt olun — böylece size yanıt verebiliriz", regFirstName:"Ad", regLastName:"Soyad", regPhoneLabel:"Telefon numarası", regAvatarLabel:"Avatar seçin", regSubmit:"Kayıt ol", regSaving:"Kaydediliyor...", regNoAvatars:"Avatarlar henüz satıcı tarafından eklenmedi", offerA:"Sipariş vererek şunu kabul etmiş olursunuz:",offerB:"genel satış teklifi (ofert)",phoneErrLen:"Numarayı eksiksiz girin: +998 XX XXX XX XX", regSaveFail:"Profil kaydedilemedi, internet bağlantınızı kontrol edin" },
+        policyReturn:"İade", policyReturnText:"Siparişi iade etmek için 7 gününüz var. İade kargo masrafları alıcıya aittir, ürün orijinal durumda olmalıdır.", policyDelivery:"Teslimat", policyDeliveryText:"Siparişi mümkün olan en kısa sürede hazırlayıp gönderiyoruz. Genellikle bölgeye göre 2-5 gün.", policyCare:"Ürün bakımı", policyCareText:"Soğuk suda yıkayın, makinede kurutmayın, baskı/nakış üzerine doğrudan ütü yapmayın.", sizeGuide:"Beden rehberi", trustShippingTitle:"Ücretsiz kargo", trustShippingSub:"850.000 so'mdan itibaren", trustReturnTitle:"Kolay iade", trustReturnSub:"7 gün iade hakkı", trustSecureTitle:"Güvenli ödeme", trustSecureSub:"Uzum Bank, Click", checkoutTitle:"Ödeme ve teslimat", paymentMethodLabel:"Ödeme yöntemi", cardLabel:"Kart", cardSoonNote:"Kartla online ödeme geliştiriliyor — yakında kullanılabilir olacak", cardSoonToast:"Kartla ödeme henüz geliştirme aşamasında", soonMethodToast:"Ödeme geliştirme aşamasında — yakında kullanılabilir olacak", phoneFieldLabel:"Telefon numaranız", phoneFieldNote:"Kuryerin sizinle iletişime geçebilmesi için gerekli.", btsLabel:"En yakın BTS noktası", btsPlaceholder:"Şehir veya sokak yazmaya başlayın...",noteLabel:"Sipariş notu",noteHint:"Zorunlu değil, ama yazabilirsiniz — örneğin teslimat isteği",notePlaceholder:"Notunuz...", btsNoResults:"Sonuç bulunamadı, başka bir arama deneyin", confirmTransferBtn:"Ödemeye geç", nextStepHint:"Bir sonraki adımda — ödeme onay hizmetleri.", confirmingText:"Sipariş oluşturuluyor...", loginToSeeOrders:"Siparişlerinizi her cihazda görmek için giriş yapın", loginByPhone:"Numarayla", sizeWord:"Beden", orderSuccessTitle:"Satın alma başarıyla tamamlandı!", supportTitle:"Destek", supportPlaceholder:"Bir mesaj yazın...", supportEmpty:"Mesaj yok. Sorularınız varsa yazın 💬", btsSelected:"Seçildi", phoneLoginSoon:"Numarayla giriş yakında — şu an geliştiriliyor",  orderPlacedText:"Sipariş oluşturuldu! Sipariş durumunu profilde «Siparişlerim» sekmesinden takip edebilirsiniz. Satıcı ödemeyi kontrol edip siparişi onaylayacak. Sorularınız için destek ekibine yazın.", openOrdersBtn:"Siparişlerim", newOrderToast:"Profilde «Siparişlerim» bölümünde yeni sipariş göründü", gotItBtn:"Anladım", regTitle:"Kayıt", regSub:"Sipariş vermek ve teslimat bildirimleri almak için gereklidir", regSubSupport:"Desteğe yazmak için kayıt olun — böylece size yanıt verebiliriz", regFirstName:"Ad", regLastName:"Soyad", regPhoneLabel:"Telefon numarası", regAvatarLabel:"Avatar seçin", regSubmit:"Kayıt ol", regSaving:"Kaydediliyor...", regNoAvatars:"Avatarlar henüz satıcı tarafından eklenmedi", offerA:"Sipariş vererek şunu kabul etmiş olursunuz:",offerB:"genel satış teklifi (ofert)",phoneErrLen:"Numarayı eksiksiz girin: +998 XX XXX XX XX", regSaveFail:"Profil kaydedilemedi, internet bağlantınızı kontrol edin" },
   az: { search:"Axtar", navHome:"Əsas", navFav:"Seçilmiş", navCart:"Səbət", navProfile:"Profil",
         payReturnLink:"Ödəniş, geri qaytarma və təhlükəsizlik", offerLink:"Ümumi satış təklifi (oferta)", removeWord:"Sil", deliveryAgreed:"Razılaşma ilə", buyNow:"Dərhal sifariş et", inCartWord:"Səbətdə", addToCart:"Səbətə əlavə et", cartTitle:"Səbət", favTitle:"Seçilmiş", profileTitle:"Sifarişlərim",
         sizeLabel:"Ölçü", descLabel:"Təsvir", colorLabelWord:"Rəng", allCat:"Hamısı", outOfStock:"Məhsul bitib",
@@ -2732,7 +2847,7 @@ const STR = {
         reviewsWord:"rəy", pcsWord:"ədəd", socialHeader:"Bizi izləyin", newsletterTitle:"Xəbərdar olun", newsletterSub:"Yeni kolleksiyalar və endirimlərdən xəbərdar olun", faqHeader:"Tez-tez verilən suallar",
         statusPaying:"Ödəniş yoxlanılır", statusPacking:"Hazırlanır", statusShipping:"Yoldadır", statusDelivered:"Çatdırıldı",
         faqQ1:"Sifarişi necə vermək olar?", faqA1:"Məhsulu səbətə əlavə edin, ödəniş üsulunu seçin və ən yaxın BTS məntəqəsini göstərin.", faqQ2:"Çatdırılma nə qədər çəkir?", faqA2:"Adətən bölgəyə görə 2-5 gün. Sifariş statusu «Profil» bölməsində görünür.", faqQ3:"Məhsulu qaytarmaq olarmı?", faqA3:"Bəli, ölçü uyğun gəlmirsə — aldıqdan sonra 7 gün ərzində dəstəyə yazın.",
-        policyReturn:"Qaytarma", policyReturnText:"Sifarişi qaytarmaq üçün 7 gününüz var. Geri göndərmə xərcləri alıcıya aiddir, məhsul ilkin vəziyyətdə olmalıdır.", policyDelivery:"Çatdırılma", policyDeliveryText:"Sifarişi mümkün qədər tez hazırlayıb göndəririk. Adətən bölgəyə görə 2-5 gün.", policyCare:"Məhsula qulluq", policyCareText:"Soyuq suda yuyun, maşında qurutmayın, çap/naxış üzərinə birbaşa ütü etməyin.", sizeGuide:"Ölçü bələdçisi", trustShippingTitle:"Pulsuz çatdırılma", trustShippingSub:"850 000 so'mdan", trustReturnTitle:"Asan qaytarma", trustReturnSub:"7 gün qaytarma hüququ", trustSecureTitle:"Təhlükəsiz ödəniş", trustSecureSub:"Uzum Bank, Click, Apple Pay, Google Pay", checkoutTitle:"Ödəniş və çatdırılma", paymentMethodLabel:"Ödəniş üsulu", cardLabel:"Kart", cardSoonNote:"Kartla onlayn ödəniş hazırlanır — tezliklə mövcud olacaq", cardSoonToast:"Kartla ödəniş hələ hazırlanma mərhələsindədir", soonMethodToast:"Ödəniş hazırlanır — tezliklə mövcud olacaq", phoneFieldLabel:"Telefon nömrəniz", phoneFieldNote:"Kuryerin sizinlə əlaqə saxlaması üçün lazımdır.", btsLabel:"Ən yaxın BTS məntəqəsi", btsPlaceholder:"Şəhər və ya küçə yazmağa başlayın...",noteLabel:"Sifariş qeydi",noteHint:"Məcburi deyil, amma yaza bilərsiniz — məsələn, çatdırılma istəyi",notePlaceholder:"Qeydiniz...", btsNoResults:"Heç nə tapılmadı, başqa sorğu sınayın", confirmTransferBtn:"Ödənişə keç", nextStepHint:"Növbəti addımda — ödənişi təsdiqləyən xidmətlər.", confirmingText:"Sifariş rəsmiləşdirilir...", loginToSeeOrders:"İstənilən cihazda sifarişlərinizi görmək üçün daxil olun", loginByPhone:"Nömrə ilə", sizeWord:"Ölçü", orderSuccessTitle:"Satın alma uğurla tamamlandı!", supportTitle:"Dəstək", supportPlaceholder:"Mesaj yazın...", supportEmpty:"Mesaj yoxdur. Sualınız varsa yazın 💬", btsSelected:"Seçildi", phoneLoginSoon:"Nömrə ilə giriş tezliklə — hazırda hazırlanır",  orderPlacedText:"Sifariş rəsmiləşdirildi! Sifarişin statusunu profildə «Sifarişlərim» bölməsində izləyə bilərsiniz. Satıcı ödənişi yoxlayıb sifarişi təsdiqləyəcək. Suallar üçün dəstək xidmətinə yazın.", openOrdersBtn:"Sifarişlərim", newOrderToast:"Profildə «Sifarişlərim» bölməsində yeni sifariş göründü", gotItBtn:"Anladım", regTitle:"Qeydiyyat", regSub:"Sifariş vermək və çatdırılma bildirişləri almaq üçün lazımdır", regSubSupport:"Dəstəyə yazmaq üçün qeydiyyatdan keçin — belə sizə cavab verə bilərik", regFirstName:"Ad", regLastName:"Soyad", regPhoneLabel:"Telefon nömrəsi", regAvatarLabel:"Avatar seçin", regSubmit:"Qeydiyyatdan keç", regSaving:"Saxlanılır...", regNoAvatars:"Avatarlar hələ satıcı tərəfindən əlavə edilməyib", offerA:"Sifariş verməklə siz bunları qəbul edirsiniz:",offerB:"ümumi satış təklifi (oferta)",phoneErrLen:"Nömrəni tam daxil edin: +998 XX XXX XX XX", regSaveFail:"Profil saxlanılmadı, interneti yoxlayın" },
+        policyReturn:"Qaytarma", policyReturnText:"Sifarişi qaytarmaq üçün 7 gününüz var. Geri göndərmə xərcləri alıcıya aiddir, məhsul ilkin vəziyyətdə olmalıdır.", policyDelivery:"Çatdırılma", policyDeliveryText:"Sifarişi mümkün qədər tez hazırlayıb göndəririk. Adətən bölgəyə görə 2-5 gün.", policyCare:"Məhsula qulluq", policyCareText:"Soyuq suda yuyun, maşında qurutmayın, çap/naxış üzərinə birbaşa ütü etməyin.", sizeGuide:"Ölçü bələdçisi", trustShippingTitle:"Pulsuz çatdırılma", trustShippingSub:"850 000 so'mdan", trustReturnTitle:"Asan qaytarma", trustReturnSub:"7 gün qaytarma hüququ", trustSecureTitle:"Təhlükəsiz ödəniş", trustSecureSub:"Uzum Bank, Click", checkoutTitle:"Ödəniş və çatdırılma", paymentMethodLabel:"Ödəniş üsulu", cardLabel:"Kart", cardSoonNote:"Kartla onlayn ödəniş hazırlanır — tezliklə mövcud olacaq", cardSoonToast:"Kartla ödəniş hələ hazırlanma mərhələsindədir", soonMethodToast:"Ödəniş hazırlanır — tezliklə mövcud olacaq", phoneFieldLabel:"Telefon nömrəniz", phoneFieldNote:"Kuryerin sizinlə əlaqə saxlaması üçün lazımdır.", btsLabel:"Ən yaxın BTS məntəqəsi", btsPlaceholder:"Şəhər və ya küçə yazmağa başlayın...",noteLabel:"Sifariş qeydi",noteHint:"Məcburi deyil, amma yaza bilərsiniz — məsələn, çatdırılma istəyi",notePlaceholder:"Qeydiniz...", btsNoResults:"Heç nə tapılmadı, başqa sorğu sınayın", confirmTransferBtn:"Ödənişə keç", nextStepHint:"Növbəti addımda — ödənişi təsdiqləyən xidmətlər.", confirmingText:"Sifariş rəsmiləşdirilir...", loginToSeeOrders:"İstənilən cihazda sifarişlərinizi görmək üçün daxil olun", loginByPhone:"Nömrə ilə", sizeWord:"Ölçü", orderSuccessTitle:"Satın alma uğurla tamamlandı!", supportTitle:"Dəstək", supportPlaceholder:"Mesaj yazın...", supportEmpty:"Mesaj yoxdur. Sualınız varsa yazın 💬", btsSelected:"Seçildi", phoneLoginSoon:"Nömrə ilə giriş tezliklə — hazırda hazırlanır",  orderPlacedText:"Sifariş rəsmiləşdirildi! Sifarişin statusunu profildə «Sifarişlərim» bölməsində izləyə bilərsiniz. Satıcı ödənişi yoxlayıb sifarişi təsdiqləyəcək. Suallar üçün dəstək xidmətinə yazın.", openOrdersBtn:"Sifarişlərim", newOrderToast:"Profildə «Sifarişlərim» bölməsində yeni sifariş göründü", gotItBtn:"Anladım", regTitle:"Qeydiyyat", regSub:"Sifariş vermək və çatdırılma bildirişləri almaq üçün lazımdır", regSubSupport:"Dəstəyə yazmaq üçün qeydiyyatdan keçin — belə sizə cavab verə bilərik", regFirstName:"Ad", regLastName:"Soyad", regPhoneLabel:"Telefon nömrəsi", regAvatarLabel:"Avatar seçin", regSubmit:"Qeydiyyatdan keç", regSaving:"Saxlanılır...", regNoAvatars:"Avatarlar hələ satıcı tərəfindən əlavə edilməyib", offerA:"Sifariş verməklə siz bunları qəbul edirsiniz:",offerB:"ümumi satış təklifi (oferta)",phoneErrLen:"Nömrəni tam daxil edin: +998 XX XXX XX XX", regSaveFail:"Profil saxlanılmadı, interneti yoxlayın" },
   en: { search:"Search", navHome:"Home", navFav:"Favorites", navCart:"Cart", navProfile:"Profile",
         payReturnLink:"Payment, returns and security", offerLink:"Public offer", removeWord:"Remove", deliveryAgreed:"By agreement", buyNow:"Order now", inCartWord:"In cart", addToCart:"Add to cart", cartTitle:"Cart", favTitle:"Favorites", profileTitle:"My orders",
         sizeLabel:"Size", descLabel:"Description", colorLabelWord:"Color", allCat:"All", outOfStock:"Out of stock",
@@ -2743,7 +2858,7 @@ const STR = {
         reviewsWord:"reviews", pcsWord:"pcs", socialHeader:"Follow us", newsletterTitle:"Stay updated", newsletterSub:"Subscribe for news on new drops and discounts", faqHeader:"Frequently asked questions",
         statusPaying:"Payment being verified", statusPacking:"Packing", statusShipping:"On the way", statusDelivered:"Delivered",
         faqQ1:"How do I place an order?", faqA1:"Add an item to your cart, choose a payment method and select the nearest BTS pickup point.", faqQ2:"How long does delivery take?", faqA2:"Usually 2-5 days depending on the region. Order status is visible in the Profile section.", faqQ3:"Can I return an item?", faqA3:"Yes, if the size does not fit - contact support within 7 days of receiving it.",
-        policyReturn:"Returns", policyReturnText:"You have 7 days to return your order. Return shipping costs are covered by the buyer, and the item must be in its original condition.", policyDelivery:"Delivery", policyDeliveryText:"We process and ship orders as fast as possible. Usually 2-5 days depending on the region.", policyCare:"Care instructions", policyCareText:"Wash in cold water, do not tumble dry, do not iron directly on prints/embroidery.", sizeGuide:"Size guide", trustShippingTitle:"Free shipping", trustShippingSub:"on orders over 850,000 UZS", trustReturnTitle:"Easy returns", trustReturnSub:"7-day return policy", trustSecureTitle:"Secure payment", trustSecureSub:"Uzum Bank, Click, Apple Pay, Google Pay", checkoutTitle:"Payment & delivery", paymentMethodLabel:"Payment method", cardLabel:"Card", cardSoonNote:"Online card payment is in development — coming soon", cardSoonToast:"Card payment is still in development", soonMethodToast:"Payment is in development — coming soon", phoneFieldLabel:"Your phone number", phoneFieldNote:"Needed so the courier can reach you.", btsLabel:"Nearest BTS pickup point", btsPlaceholder:"Start typing a city or street...",noteLabel:"Order note",noteHint:"Not required, but you can — e.g. delivery wishes",notePlaceholder:"Your note...", btsNoResults:"Nothing found, try a different search", confirmTransferBtn:"Proceed to payment", nextStepHint:"Next step — payment confirmation services.", confirmingText:"Placing your order...", loginToSeeOrders:"Log in to see your orders on any device", loginByPhone:"By phone", sizeWord:"Size", orderSuccessTitle:"Purchase completed successfully!", supportTitle:"Support", supportPlaceholder:"Write a message...", supportEmpty:"No messages yet. Write to us if you have questions 💬", btsSelected:"Selected", phoneLoginSoon:"Phone login is coming soon — in development",  orderPlacedText:"Your order has been placed! You can track its status in your profile under “My orders”. The seller will verify the payment and confirm the order. For any questions, contact support.", openOrdersBtn:"My orders", newOrderToast:"A new order appeared in Profile → My orders", gotItBtn:"Got it", regTitle:"Sign up", regSub:"Needed to place orders and get delivery updates", regSubSupport:"Sign up to message support — so we can reply to you", regFirstName:"First name", regLastName:"Last name", regPhoneLabel:"Phone number", regAvatarLabel:"Choose an avatar", regSubmit:"Sign up", regSaving:"Saving...", regNoAvatars:"The seller hasn't added avatars yet", offerA:"By placing an order you accept the",offerB:"public offer",phoneErrLen:"Enter the full number: +998 XX XXX XX XX", regSaveFail:"Couldn't save your profile, check your connection" }
+        policyReturn:"Returns", policyReturnText:"You have 7 days to return your order. Return shipping costs are covered by the buyer, and the item must be in its original condition.", policyDelivery:"Delivery", policyDeliveryText:"We process and ship orders as fast as possible. Usually 2-5 days depending on the region.", policyCare:"Care instructions", policyCareText:"Wash in cold water, do not tumble dry, do not iron directly on prints/embroidery.", sizeGuide:"Size guide", trustShippingTitle:"Free shipping", trustShippingSub:"on orders over 850,000 UZS", trustReturnTitle:"Easy returns", trustReturnSub:"7-day return policy", trustSecureTitle:"Secure payment", trustSecureSub:"Uzum Bank, Click", checkoutTitle:"Payment & delivery", paymentMethodLabel:"Payment method", cardLabel:"Card", cardSoonNote:"Online card payment is in development — coming soon", cardSoonToast:"Card payment is still in development", soonMethodToast:"Payment is in development — coming soon", phoneFieldLabel:"Your phone number", phoneFieldNote:"Needed so the courier can reach you.", btsLabel:"Nearest BTS pickup point", btsPlaceholder:"Start typing a city or street...",noteLabel:"Order note",noteHint:"Not required, but you can — e.g. delivery wishes",notePlaceholder:"Your note...", btsNoResults:"Nothing found, try a different search", confirmTransferBtn:"Proceed to payment", nextStepHint:"Next step — payment confirmation services.", confirmingText:"Placing your order...", loginToSeeOrders:"Log in to see your orders on any device", loginByPhone:"By phone", sizeWord:"Size", orderSuccessTitle:"Purchase completed successfully!", supportTitle:"Support", supportPlaceholder:"Write a message...", supportEmpty:"No messages yet. Write to us if you have questions 💬", btsSelected:"Selected", phoneLoginSoon:"Phone login is coming soon — in development",  orderPlacedText:"Your order has been placed! You can track its status in your profile under “My orders”. The seller will verify the payment and confirm the order. For any questions, contact support.", openOrdersBtn:"My orders", newOrderToast:"A new order appeared in Profile → My orders", gotItBtn:"Got it", regTitle:"Sign up", regSub:"Needed to place orders and get delivery updates", regSubSupport:"Sign up to message support — so we can reply to you", regFirstName:"First name", regLastName:"Last name", regPhoneLabel:"Phone number", regAvatarLabel:"Choose an avatar", regSubmit:"Sign up", regSaving:"Saving...", regNoAvatars:"The seller hasn't added avatars yet", offerA:"By placing an order you accept the",offerB:"public offer",phoneErrLen:"Enter the full number: +998 XX XXX XX XX", regSaveFail:"Couldn't save your profile, check your connection" }
 };
 const STR_EXTRA = {
   ru: { secStatus:"Мои заказы", secReviews:"Мои отзывы", noMyReviews:"Вы ещё не оставляли отзывов", revModeration:"На проверке", trkAccepted:"Принято", trkOnWay:"В пути", trkPickup:"В ПВЗ", trkDelivered:"Доставлен", noOrdersYet:"Пока нет заказов", discountWord:"Скидка", catSale:"Скидки", settingsTitle:"Настройки", settingsMenu:"Настройки", themeLabel:"Тема оформления", themeLight:"Светлая", themeDark:"Тёмная" },
@@ -2966,6 +3081,189 @@ const STR_PRE2 = {
   en:{ preNoteNoSize:'On pre-order, arrives in 20–25 days', preLegend:'— pre-order, 20–25 days', sizePreNote:'Size {s} — on pre-order, arrives in 20–25 days', preSubAmt:'30% deposit — {sum}, the rest on arrival' }
 };
 Object.keys(STR_PRE2).forEach(l => Object.assign(STR[l], STR_PRE2[l]));
+const STR_SMM3 = {
+  ru:{ needSize:'Сначала выберите размер', pickSizeNote:'Выберите размер', freeShipLeft:'Добавьте ещё {sum} — доставка бесплатно', freeShipOk:'Доставка по Узбекистану — бесплатно', deliveryFree:'Бесплатно',
+       alsoBuy:'С этим берут', payBtnSum:'Оплатить', coItems:'Ваш заказ', havePromo:'Есть промокод?', emptyCta:'Смотреть новинки', shareWord:'Поделиться', linkCopied:'Ссылка скопирована',
+       sortWord:'Сортировка', sortDef:'По умолчанию', sortPop:'Популярные', sortCheap:'Сначала дешевле', sortExp:'Сначала дороже', sizeAny:'Любой размер', fltReset:'Сбросить',
+       leftN:'Осталось {n}', shopRevWord:'отзывов о магазине', tgSubTitle:'Мы в Telegram', tgSubText:'Новые дропы, закрытые скидки и розыгрыши — первыми.', tgSubDisc:'−{n}% на первый заказ для подписчиков', tgSubBtn:'Подписаться' },
+  uz:{ needSize:'Avval o‘lchamni tanlang', pickSizeNote:'O‘lchamni tanlang', freeShipLeft:'Yana {sum} qo‘shing — yetkazib berish bepul', freeShipOk:'O‘zbekiston bo‘ylab yetkazib berish — bepul', deliveryFree:'Bepul',
+       alsoBuy:'Bu bilan olishadi', payBtnSum:'To‘lash', coItems:'Buyurtmangiz', havePromo:'Promokod bormi?', emptyCta:'Yangiliklarni ko‘rish', shareWord:'Ulashish', linkCopied:'Havola nusxalandi',
+       sortWord:'Saralash', sortDef:'Standart', sortPop:'Ommabop', sortCheap:'Avval arzonlari', sortExp:'Avval qimmatlari', sizeAny:'Istalgan o‘lcham', fltReset:'Tozalash',
+       leftN:'{n} ta qoldi', shopRevWord:'do‘kon haqida sharh', tgSubTitle:'Biz Telegramda', tgSubText:'Yangi droplar, yopiq chegirmalar va sovg‘alar — birinchi bo‘lib.', tgSubDisc:'Obunachilarga birinchi buyurtmaga −{n}%', tgSubBtn:'Obuna bo‘lish' },
+  tr:{ needSize:'Önce beden seçin', pickSizeNote:'Beden seçin', freeShipLeft:'{sum} daha ekleyin — kargo ücretsiz', freeShipOk:'Özbekistan içi kargo ücretsiz', deliveryFree:'Ücretsiz',
+       alsoBuy:'Bununla alınanlar', payBtnSum:'Öde', coItems:'Siparişiniz', havePromo:'Promosyon kodunuz var mı?', emptyCta:'Yenilere göz at', shareWord:'Paylaş', linkCopied:'Bağlantı kopyalandı',
+       sortWord:'Sırala', sortDef:'Varsayılan', sortPop:'Popüler', sortCheap:'Önce ucuz', sortExp:'Önce pahalı', sizeAny:'Tüm bedenler', fltReset:'Sıfırla',
+       leftN:'Son {n}', shopRevWord:'mağaza yorumu', tgSubTitle:'Telegram’dayız', tgSubText:'Yeni droplar, özel indirimler ve çekilişler — ilk sende.', tgSubDisc:'Abonelere ilk siparişte −%{n}', tgSubBtn:'Katıl' },
+  az:{ needSize:'Əvvəlcə ölçü seçin', pickSizeNote:'Ölçü seçin', freeShipLeft:'Daha {sum} əlavə edin — çatdırılma pulsuz', freeShipOk:'Özbəkistan üzrə çatdırılma pulsuz', deliveryFree:'Pulsuz',
+       alsoBuy:'Bununla alırlar', payBtnSum:'Ödə', coItems:'Sifarişiniz', havePromo:'Promokodunuz var?', emptyCta:'Yeniliklərə bax', shareWord:'Paylaş', linkCopied:'Keçid kopyalandı',
+       sortWord:'Sıralama', sortDef:'Standart', sortPop:'Populyar', sortCheap:'Əvvəl ucuz', sortExp:'Əvvəl baha', sizeAny:'İstənilən ölçü', fltReset:'Sıfırla',
+       leftN:'{n} qaldı', shopRevWord:'mağaza rəyi', tgSubTitle:'Biz Telegramdayıq', tgSubText:'Yeni droplar, qapalı endirimlər və hədiyyələr — ilk sənə.', tgSubDisc:'Abunəçilərə ilk sifarişə −{n}%', tgSubBtn:'Abunə ol' },
+  en:{ needSize:'Please choose a size first', pickSizeNote:'Choose a size', freeShipLeft:'Add {sum} more for free delivery', freeShipOk:'Free delivery within Uzbekistan', deliveryFree:'Free',
+       alsoBuy:'Goes well with', payBtnSum:'Pay', coItems:'Your order', havePromo:'Have a promo code?', emptyCta:'See what’s new', shareWord:'Share', linkCopied:'Link copied',
+       sortWord:'Sort', sortDef:'Default', sortPop:'Popular', sortCheap:'Price: low to high', sortExp:'Price: high to low', sizeAny:'Any size', fltReset:'Reset',
+       leftN:'Only {n} left', shopRevWord:'store reviews', tgSubTitle:'We’re on Telegram', tgSubText:'New drops, private sales and giveaways — first.', tgSubDisc:'−{n}% off your first order for subscribers', tgSubBtn:'Join' }
+};
+Object.keys(STR_SMM3).forEach(l => Object.assign(STR[l], STR_SMM3[l]));
+const FREE_SHIP_FROM = 850000; // бесплатная доставка от этой суммы (только подсказка покупателю — оплату не меняет)
+// частые названия категорий — пока в админке не заполнен перевод
+const CAT_DICT = {
+  'тренды':{ uz:'Trendlar', tr:'Trendler', az:'Trendlər', en:'Trending' },
+  'минимализм':{ uz:'Minimalizm', tr:'Minimalizm', az:'Minimalizm', en:'Minimalism' },
+  'худи':{ uz:'Xudi', tr:'Kapüşonlu', az:'Hudi', en:'Hoodies' },
+  'футболки':{ uz:'Futbolkalar', tr:'Tişörtler', az:'Futbolkalar', en:'T-shirts' },
+  'брюки':{ uz:'Shimlar', tr:'Pantolonlar', az:'Şalvarlar', en:'Trousers' },
+  'джинсы':{ uz:'Jinsilar', tr:'Kot pantolonlar', az:'Cinslər', en:'Jeans' },
+  'шорты':{ uz:'Shortilar', tr:'Şortlar', az:'Şortlar', en:'Shorts' },
+  'обувь':{ uz:'Poyabzal', tr:'Ayakkabı', az:'Ayaqqabı', en:'Shoes' },
+  'кроссовки':{ uz:'Krossovkalar', tr:'Spor ayakkabılar', az:'Krossovkalar', en:'Sneakers' },
+  'куртки':{ uz:'Kurtkalar', tr:'Ceketler', az:'Gödəkçələr', en:'Jackets' },
+  'свитшоты':{ uz:'Svitshotlar', tr:'Sweatshirtler', az:'Svitşotlar', en:'Sweatshirts' },
+  'аксессуары':{ uz:'Aksessuarlar', tr:'Aksesuarlar', az:'Aksesuarlar', en:'Accessories' },
+  'кепки':{ uz:'Kepkalar', tr:'Şapkalar', az:'Kepkalar', en:'Caps' },
+  'новинки':{ uz:'Yangiliklar', tr:'Yeniler', az:'Yeniliklər', en:'New in' },
+  'хиты':{ uz:'Xitlar', tr:'Çok satanlar', az:'Hitlər', en:'Best sellers' },
+  'популярное':{ uz:'Ommabop', tr:'Popüler', az:'Populyar', en:'Popular' },
+  'базовое':{ uz:'Bazaviy', tr:'Temel parçalar', az:'Baza', en:'Basics' },
+  'спорт':{ uz:'Sport', tr:'Spor', az:'İdman', en:'Sport' },
+  'уличный стиль':{ uz:'Koʻcha uslubi', tr:'Sokak stili', az:'Küçə üslubu', en:'Streetwear' },
+  'оверсайз':{ uz:'Oversayz', tr:'Oversize', az:'Oversayz', en:'Oversize' }
+};
+/* ---------- каталог: сортировка и фильтр по размеру ---------- */
+var gridSort = '', gridSize = '';
+const SIZE_ORDER = ['XXS','XS','S','M','L','XL','XXL','2XL','XXXL','3XL','4XL','5XL'];
+function ownSizesOf(p){ return ((p && p.sizes && p.sizes.length) ? p.sizes : []).map(s => (s && typeof s === 'object') ? s.size : s).filter(s => s != null && s !== '').map(String); }
+function sizeRank(s){ const u = String(s).toUpperCase().trim(); const i = SIZE_ORDER.indexOf(u); if (i > -1) return i; const n = parseFloat(u.replace(',', '.')); return isNaN(n) ? 1000 : 100 + n; }
+function allGridSizes(){
+  const set = new Set(); products.forEach(p => ownSizesOf(p).forEach(s => set.add(s)));
+  return [...set].sort((a, b) => sizeRank(a) - sizeRank(b) || String(a).localeCompare(String(b)));
+}
+function applyGridTools(list){
+  if (gridSize){ // сначала вещи, где этот размер есть в наличии, затем — под заказ
+    const has = p => ((p.colors && p.colors.length) ? p.colors : [null]).some(c => getSizeStock(p, c, gridSize) > 0);
+    list = list.filter(p => ownSizesOf(p).includes(gridSize));
+    list = list.filter(has).concat(list.filter(p => !has(p)));
+  }
+  if (gridSort === 'cheap') list = list.slice().sort((a, b) => effPrice(a) - effPrice(b));
+  else if (gridSort === 'exp') list = list.slice().sort((a, b) => effPrice(b) - effPrice(a));
+  else if (gridSort === 'pop') list = list.slice().sort((a, b) => (Number(b.orderCount) || 0) - (Number(a.orderCount) || 0));
+  return list;
+}
+function renderGridTools(){
+  const sizes = allGridSizes();
+  if (gridSize && !sizes.includes(gridSize)) gridSize = '';
+  const opt = (v, cur, label) => `<option value="${escH(v)}"${v === cur ? ' selected' : ''}>${escH(label)}</option>`;
+  const html = `<label class="gt-sel${gridSort ? ' on' : ''}"><span class="sr-only">${escH(t('sortWord'))}</span><select onchange="setGridTool('sort', this.value)" aria-label="${escH(t('sortWord'))}">${opt('', gridSort, t('sortWord'))}${opt('pop', gridSort, t('sortPop'))}${opt('cheap', gridSort, t('sortCheap'))}${opt('exp', gridSort, t('sortExp'))}</select></label>`
+    + (sizes.length > 1 ? `<label class="gt-sel${gridSize ? ' on' : ''}"><span class="sr-only">${escH(t('sizeLabel'))}</span><select onchange="setGridTool('size', this.value)" aria-label="${escH(t('sizeLabel'))}">${opt('', gridSize, t('sizeAny'))}${sizes.map(s => opt(s, gridSize, s)).join('')}</select></label>` : '')
+    + ((gridSort || gridSize) ? `<button type="button" class="gt-reset" onclick="setGridTool('reset')">${escH(t('fltReset'))}</button>` : '');
+  ['gridTools', 'shopTools'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = products.length ? html : ''; });
+}
+function setGridTool(kind, v){
+  if (kind === 'sort') gridSort = v || '';
+  else if (kind === 'size') gridSize = v || '';
+  else { gridSort = ''; gridSize = ''; }
+  renderGridTools();
+  renderMainGrid();
+  if (document.getElementById('shopAll').classList.contains('active')) renderShopAllGrid();
+}
+// сколько всего штук в наличии (все цвета и размеры) — для плашки «Осталось N»
+function productStockTotal(p){
+  const own = ownSizesOf(p);
+  const colors = (p && p.colors && p.colors.length) ? p.colors : [null];
+  let n = 0;
+  colors.forEach(c => {
+    if (c && c.sizeStocks && Object.keys(c.sizeStocks).length){ (own.length ? own : Object.keys(c.sizeStocks)).forEach(sz => { n += Math.max(0, Number(c.sizeStocks[sz]) || 0); }); }
+    else n += Math.max(0, Number(getSizeStock(p, c, undefined)) || 0);
+  });
+  return n;
+}
+/* ---------- корзина: бесплатная доставка, количество, «С этим берут» ---------- */
+function freeShipHTML(total){
+  if (!(total > 0)) return '';
+  const left = FREE_SHIP_FROM - total;
+  const pct = Math.max(4, Math.min(100, Math.round(total / FREE_SHIP_FROM * 100)));
+  return `<div class="free-ship${left <= 0 ? ' ok' : ''}"><div class="fs-txt">${left <= 0 ? '🚚 ' + escH(t('freeShipOk')) : escH(t('freeShipLeft')).replace('{sum}', '<b>' + fmt(left) + '</b>')}</div><div class="fs-bar"><i style="width:${pct}%"></i></div></div>`;
+}
+function cartQty(idx, d){
+  const it = cart[idx]; if (!it) return;
+  const q = (Number(it.qty) || 1) + d;
+  if (q < 1) return;
+  if (d > 0){
+    if (it.pre){ if (q > PRE_MAX_QTY){ showToast(t('preMaxQty').replace('{n}', PRE_MAX_QTY)); return; } }
+    else {
+      const k = cartStockBucket(it);
+      const used = cart.filter(x => !x.pre && cartStockBucket(x) === k).reduce((a, x) => a + (Number(x.qty) || 0), 0); // общий остаток делят позиции одной вещи
+      if (used + d > cartItemStock(it)){ showToast(t('noMoreStock')); return; }
+    }
+  }
+  it.qty = q;
+  updateCartBadge(); renderCart();
+}
+function alsoBuyHTML(){
+  if (!cart.length || !products.length) return '';
+  const inCart = new Set(cart.map(c => c.productId));
+  const cats = new Set(cart.map(c => { const p = products.find(x => x.id === c.productId); return p ? String(p.category || '').trim().toLowerCase() : ''; }));
+  const pool = products.filter(p => !inCart.has(p.id) && productInStock(p));
+  const other = pool.filter(p => !cats.has(String(p.category || '').trim().toLowerCase()));
+  const list = other.concat(pool.filter(p => !other.includes(p))).slice(0, 6);
+  if (!list.length) return '';
+  return `<div class="also-buy"><div class="ab-h">${escH(t('alsoBuy'))}</div><div class="ab-row">${list.map(p => {
+    const img = p.image ? `style="background-image:url('${String(p.image).replace(/'/g, '%27').replace(/"/g, '%22')}')"` : '';
+    return `<button type="button" class="ab-card" onclick="openProduct('${String(p.id).replace(/[^A-Za-z0-9_-]/g, '')}')"><span class="ab-img" ${img}>${p.image ? '' : escH(p.emoji || '👟')}</span><span class="ab-name">${escH(getTranslatedProductName(p))}</span><span class="ab-price">${fmt(effPrice(p))}</span></button>`;
+  }).join('')}</div></div>`;
+}
+/* ---------- оформление: сводка заказа и сумма на кнопке ---------- */
+function openPromoField(){
+  const f = document.getElementById('promoField'); if (!f) return;
+  f.classList.add('open');
+  const i = document.getElementById('promoInput'); if (i) setTimeout(() => { try{ i.focus(); }catch(e){} }, 30);
+}
+function renderCoSummary(){
+  const box = document.getElementById('coSummary'); if (!box) return;
+  if (!cart.length || cartHasPre()){ box.innerHTML = ''; return; }
+  const n = cart.reduce((a, c) => a + (Number(c.qty) || 0), 0);
+  const thumbs = cart.slice(0, 4).map(c => `<span class="cs-img" ${c.image ? `style="background-image:url('${String(c.image).replace(/'/g, '%27').replace(/"/g, '%22')}')"` : ''}>${c.image ? '' : escH(c.emoji || '👟')}</span>`).join('');
+  box.innerHTML = `<div class="cs-thumbs">${thumbs}${cart.length > 4 ? `<span class="cs-more">+${cart.length - 4}</span>` : ''}</div><div class="cs-txt"><small>${escH(t('coItems'))} · ${n} ${escH(t('pcsWord'))}</small><b>${fmt(orderGoodsAfterPromo() + abroadFee())}</b></div>`;
+}
+// сумма на кнопке = та же сумма, что уйдёт в оплату (товары − промокод + доставка за рубеж)
+function updatePayBtn(){
+  const btn = document.getElementById('confirmPaymentBtn'); if (!btn) return;
+  const scr = document.getElementById('checkoutFlow');
+  if (scr && scr.classList.contains('pre-mode')) return; // при предзаказе сумму пишет renderPreBox
+  if (!cart.length){ btn.textContent = t('confirmTransferBtn'); return; }
+  syncCartWithProducts(); // актуальные цены — как в finalizeOrder
+  btn.textContent = `${t('payBtnSum')} · ${fmt(orderGoodsAfterPromo() + abroadFee())}`;
+}
+/* ---------- поделиться товаром ---------- */
+function shareProduct(){
+  if (!currentProduct) return;
+  const url = location.origin + location.pathname + '?product=' + encodeURIComponent(currentProduct.id);
+  const title = getTranslatedProductName(currentProduct);
+  const copy = () => {
+    const done = () => showToast(t('linkCopied'));
+    try{ navigator.clipboard.writeText(url).then(done, () => prompt('', url)); }catch(e){ prompt('', url); }
+  };
+  if (navigator.share){ navigator.share({ title, text: title + ' — ' + fmt(effPrice(currentProduct)), url }).catch(e => { if (!e || e.name !== 'AbortError') copy(); }); }
+  else copy();
+}
+/* ---------- Telegram вместо почтовой подписки ---------- */
+const TG_SVG = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2l-11 6.9-4.7-1.5c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3z"/></svg>`;
+function tgChannelUrl(){
+  const u = String((socialLinks && socialLinks.telegram) || '').trim();
+  return /^https:\/\/(t\.me|telegram\.me)\/[A-Za-z0-9_+\/-]+$/i.test(u) ? u : '';
+}
+function renderNewsletterBlock(){
+  const box = document.getElementById('newsletterBlock'); if (!box) return;
+  const url = tgChannelUrl();
+  if (!url){ // ссылки на канал нет — оставляем подписку по почте
+    if (box.dataset.tg){ delete box.dataset.tg; box.innerHTML = box._orig || box.innerHTML; try{ applyLang && box.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.getAttribute('data-i18n'))); }catch(e){} }
+    return;
+  }
+  if (!box._orig) box._orig = box.innerHTML;
+  const disc = Math.round(Number(socialLinks.tgDiscount) || 0);
+  box.dataset.tg = '1';
+  box.innerHTML = `<h3 class="display">${escH(t('tgSubTitle'))}</h3><p>${escH(t('tgSubText'))}</p>${disc > 0 && disc < 100 ? `<div class="tg-disc">${escH(t('tgSubDisc').replace('{n}', disc))}</div>` : ''}<a class="tg-sub-btn" href="${escH(url)}" target="_blank" rel="noopener noreferrer">${TG_SVG}<span>${escH(t('tgSubBtn'))}</span></a>`;
+}
+
 const STR_QA = {
   ru:{ sizeOut:'Размер {s} закончился', nothingFound:'Ничего не найдено — попробуйте другой фильтр' },
   uz:{ sizeOut:'{s} oʻlcham tugagan', nothingFound:'Hech narsa topilmadi — boshqa filtrni sinab koʻring' },
@@ -3626,6 +3924,9 @@ function renderSocialIcons(){
   const _ig = /^https:\/\//i.test(socialLinks.instagram || '') ? safeUrl(socialLinks.instagram) : '', _tt = /^https:\/\//i.test(socialLinks.tiktok || '') ? safeUrl(socialLinks.tiktok) : '';
   if (_ig) html += `<a href="${_ig}" target="_blank" rel="noopener noreferrer">${IG_SVG}</a>`;
   if (_tt) html += `<a href="${_tt}" target="_blank" rel="noopener noreferrer">${TT_SVG}</a>`;
+  const _tg = tgChannelUrl();
+  if (_tg) html += `<a href="${_tg}" target="_blank" rel="noopener noreferrer" aria-label="Telegram">${TG_SVG}</a>`;
+  try{ renderNewsletterBlock(); }catch(e){}
   wrap.innerHTML = html || '<span class="hint">'+t('socialSoon')+'</span>';
 }
 
@@ -3665,7 +3966,7 @@ function filteredProducts(){
   else if (activeCategory === INSTOCK_CAT) list = list.filter(productInStock);
   else if (activeCategory === PREORDER_CAT) list = list.filter(p => !productInStock(p));
   else if (activeCategory !== 'Все') list = list.filter(p => (p.category||'').trim().toLowerCase() === activeCategory.trim().toLowerCase());
-  return list;
+  return applyGridTools(list);
 }
 
 let searchQuery = '';
@@ -3779,10 +4080,11 @@ function renderShopAllGrid(){
   else if (shopAllCategory !== 'Все') list = list.filter(p => (p.category||'').trim().toLowerCase() === shopAllCategory.trim().toLowerCase());
   if (priceMin !== null) list = list.filter(p => effPrice(p) >= priceMin);
   if (priceMax !== null) list = list.filter(p => effPrice(p) <= priceMax);
+  list = applyGridTools(list);
 
   const wrap = document.getElementById('shopAllGrid');
   wrap.innerHTML = '';
-  if (list.length === 0){ wrap.innerHTML = `<div class="empty-state">${t((priceMin !== null || priceMax !== null || shopAllCategory !== 'Все') ? 'nothingFound' : 'noProductsYet')}</div>`; return; }
+  if (list.length === 0){ wrap.innerHTML = `<div class="empty-state">${t((priceMin !== null || priceMax !== null || shopAllCategory !== 'Все' || gridSize) ? 'nothingFound' : 'noProductsYet')}</div>`; return; }
   list.forEach(p => {
     const card = document.createElement('div');
     card.className = 'card';
@@ -3859,6 +4161,7 @@ function translateCategory(cat){
   if (cat === 'До 500 000') return categoryTranslations['До 500 000'] && categoryTranslations['До 500 000'][lang] ? categoryTranslations['До 500 000'][lang] : cat;
   if (categoryTranslations[cat] && categoryTranslations[cat][lang]) return categoryTranslations[cat][lang];
   if (isNewYearCat(cat) && lang !== 'ru'){ const y = (String(cat).match(/\d{4}/) || [''])[0]; return NY_TR[lang] + (y ? ' ' + y : ''); }
+  const _d = lang !== 'ru' && CAT_DICT[String(cat).trim().toLowerCase()]; if (_d && _d[lang]) return _d[lang]; // частые названия — если перевод в админке ещё не заполнен
   return cat;
 }
 function drawerSelect(cat){
@@ -3935,7 +4238,7 @@ function productCardHTML(p){
   return `
     <div class="imgwrap${oosClass}" data-oos-label="${t('outOfStock')}" ${imgStyle}>${p.image ? '' : (p.emoji || '👟')}
       ${discBadge(p)}<div class="heart-btn" data-fav="${p.id}">${heartIcon(isFavorite(p.id))}</div>
-      ${productInStock(p) ? `<span class="stock-chip">${t('inStockWord')}</span>` : `<span class="stock-chip pre">${t('preBadge')}</span>`}
+      ${(() => { if (!productInStock(p)) return `<span class="stock-chip pre">${t('preBadge')}</span>`; const n = productStockTotal(p); return (n > 0 && n <= 3) ? `<span class="stock-chip low">${escH(t('leftN').replace('{n}', n))}</span>` : ''; })()}
     </div>
     <div class="info">
       <div class="name">${escH(getTranslatedProductName(p))}</div>
@@ -3947,7 +4250,7 @@ function productCardHTML(p){
 function fillGridEl(gridEl, list){
   gridEl.className = 'grid' + (gridView === 'list' ? ' list-view' : '');
   gridEl.innerHTML = '';
-  if (list.length === 0){ gridEl.innerHTML = `<div class="empty-state">${t('noProductsYet')}</div>`; return; }
+  if (list.length === 0){ gridEl.innerHTML = `<div class="empty-state">${t(gridSize && products.length ? 'nothingFound' : 'noProductsYet')}</div>`; return; }
   list.forEach((p) => {
     const card = document.createElement('div');
     card.className = 'card';
@@ -4266,11 +4569,12 @@ function showScreen(name, fromPop){
   moveNavGlass(true);
   if (name === 'cart') renderCart();
   if (name === 'favorites') renderFavGrid();
-  if (name === 'profile'){ renderOrders(); renderMyReviews(); const _pn = document.querySelector('#bottomNav .navitem[data-screen="profile"]'); if (_pn) _pn.classList.remove('has-new'); }
+  if (name === 'profile'){ renderOrders(); renderMyReviews(); const _pn = document.querySelector('#bottomNav .navitem[data-screen="profile"]'); if (_pn) _pn.classList.remove('has-new'); const _hp = document.getElementById('hdrProfile'); if (_hp) _hp.classList.remove('has-new'); }
   document.getElementById('supportFab').style.display = (name === 'profile') ? 'flex' : 'none';
   closeSupportMenu();
   document.querySelectorAll('.sf-opt').forEach(o => o.classList.toggle('on', name === 'profile'));
   document.body.classList.toggle('on-home', name === 'home');
+  document.body.dataset.screen = name; // нижнее меню прячем в карточке товара, корзине и оформлении
   if (name !== 'home') closeSearch(true);
   window.scrollTo(0,0);
   updateHeaderState();
@@ -5265,6 +5569,14 @@ function updateReviewsSummary(){
   const rated = approved.filter(r => typeof r.rating === 'number');
   const ratingLine = document.getElementById('ratingLine');
   ratingLine.style.display = approved.length ? '' : 'none';
+  if (!approved.length){
+    const shop = reviews.filter(r => r.approved && typeof r.rating === 'number' && r.rating >= 1 && r.rating <= 5);
+    if (shop.length){
+      ratingLine.style.display = '';
+      ratingLine.innerHTML = `★ ${(shop.reduce((s, r) => s + r.rating, 0) / shop.length).toFixed(1)} · <span class="rlink rshop" onclick="showScreen('home'); setTimeout(() => { const r = document.getElementById('ratingSummary'); if (r && window.nxScrollTo) nxScrollTo(r); }, 80)">${shop.length} ${escH(t('shopRevWord'))}</span><span id="reviewsLink" hidden></span>`;
+      return;
+    }
+  }
   if (rated.length === 0){
     ratingLine.innerHTML = `${t('noRating')} · <span class="rlink" id="reviewsLink" onclick="openReviews()">${approved.length} ${t('reviewsWord')}</span>`;
   } else {
@@ -5322,8 +5634,8 @@ function openProduct(id, preferredColor, preferredSize, preferredImage, opts){
     return getSizeStock(currentProduct, colors[colorIdx], sizeLabel);
   }
   function pickInitialSize(colorIdx){
-    const inStock = sizeLabels.find(l => getColorSizeStock(colorIdx, l) > 0);
-    return inStock !== undefined ? inStock : (sizeLabels[0] || '');
+    // размер выбирает сам покупатель (меньше ошибок и возвратов); один размер у товара — выбираем его сразу
+    return ownSizeLabels.length === 1 ? ownSizeLabels[0] : '';
   }
   selectedSize = pickInitialSize(0);
 
@@ -5437,6 +5749,15 @@ function openProduct(id, preferredColor, preferredSize, preferredImage, opts){
   const addBtn = document.getElementById('addBtn');
 
   function refreshStockUI(idx){
+    if (!selectedSize){ // размер ещё не выбран — подсказываем, кнопки активны (при нажатии попросим выбрать размер)
+      stockNote.textContent = t('pickSizeNote');
+      stockNote.className = 'stock-note pick';
+      addBtn.disabled = false; addBtn.textContent = t('addToCart');
+      const _bb0 = document.getElementById('buyNowBtn'); if (_bb0) _bb0.disabled = false;
+      refreshInCart();
+      updateRestockBtn();
+      return;
+    }
     const colorStock = getColorSizeStock(idx, selectedSize);
     if (colorStock <= 0){
       if (!currentProduct.hidden){ // можно оформить предзаказ — пишем спокойно, без красного «закончился»
@@ -5470,10 +5791,13 @@ function openProduct(id, preferredColor, preferredSize, preferredImage, opts){
       const oos = stockForSize <= 0;
       el.className = 'size-pill' + (label === selectedSize ? ' active' : '') + (oos ? ' oos' : '');
       el.textContent = label;
+      el.setAttribute('role', 'radio'); el.tabIndex = 0; el.setAttribute('aria-checked', label === selectedSize ? 'true' : 'false');
+      el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); el.click(); } };
       el.onclick = () => {
         selectedSize = label;
-        document.querySelectorAll('.size-pill').forEach(x=>x.classList.remove('active'));
-        el.classList.add('active');
+        document.querySelectorAll('.size-pill').forEach(x=>{ x.classList.remove('active'); x.setAttribute('aria-checked', 'false'); });
+        el.classList.add('active'); el.setAttribute('aria-checked', 'true');
+        const _sr = document.getElementById('sizeRow'); if (_sr) _sr.classList.remove('need');
         refreshStockUI(selectedColorIdx);
       };
       sizeRow.appendChild(el);
@@ -5485,7 +5809,7 @@ function openProduct(id, preferredColor, preferredSize, preferredImage, opts){
     document.querySelectorAll('.color-dot').forEach((el,i) => el.classList.toggle('active', i===idx));
     document.getElementById('colorLabel').textContent = getTranslatedColorName(colors[idx]);
     if (!fromSwipe) showColorPhotos(idx, true);
-    if (getColorSizeStock(idx, selectedSize) <= 0) selectedSize = pickInitialSize(idx);
+    // выбранный размер не меняем сами: если в этом цвете его нет — покажем предзаказ
     renderSizeRow(idx);
     refreshStockUI(idx);
   }
@@ -5519,7 +5843,7 @@ function openProduct(id, preferredColor, preferredSize, preferredImage, opts){
     if (ci > -1 && ci !== selectedColorIdx){ selectColor(ci); if (opts) opts.focusPre = false; }
   }
   // размер выбираем и когда его нет в наличии — тогда сразу виден предзаказ
-  if (preferredSize && sizeLabels.includes(preferredSize) && (getColorSizeStock(selectedColorIdx, preferredSize) > 0 || (opts && opts.focusPre))){
+  if (preferredSize && sizeLabels.includes(preferredSize) && (getColorSizeStock(selectedColorIdx, preferredSize) > 0 || (opts && opts.focusPre) || preferredColor)){
     selectedSize = preferredSize;
     renderSizeRow(selectedColorIdx);
     refreshStockUI(selectedColorIdx);
@@ -5649,7 +5973,8 @@ function updateRestockBtn(){
   const btn = document.getElementById('restockBtn'), note = document.getElementById('restockNote');
   if (!btn || !note) return;
   const chosen = currentProduct && currentColors[selectedColorIdx];
-  const out = !!chosen && pageSizeStock(chosen, selectedSize) <= 0;
+  const needPick = !selectedSize && currentOwnSizes.length > 0; // размер не выбран — ни предзаказа, ни подписки
+  const out = !!chosen && !needPick && pageSizeStock(chosen, selectedSize) <= 0;
   btn.classList.toggle('show', out);
   const pb = document.getElementById('preorderBtn');
   const canPre = out && !currentProduct.hidden;
@@ -5787,8 +6112,18 @@ function refreshInCart(){
   n.classList.toggle('show', q > 0);
   n.innerHTML = q > 0 ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>${t('inCartWord')}: <b>${q}</b> ${t('pcsWord')}` : '';
 }
+function needSizeFirst(){
+  if (!currentProduct || selectedSize || !currentOwnSizes.length) return false;
+  showToast(t('needSize'));
+  const row = document.getElementById('sizeRow');
+  if (row){ row.classList.remove('need'); void row.offsetWidth; row.classList.add('need');
+    try{ row.scrollIntoView({ block:'center', behavior:'smooth' }); }catch(e){} }
+  if (tg) try{ tg.HapticFeedback.notificationOccurred('warning'); }catch(e){}
+  return true;
+}
 function buyNow(){
   if (!currentProduct) return;
+  if (needSizeFirst()) return;
   const chosen = currentColors[selectedColorIdx]; if (!chosen) return;
   if (getSizeStock(currentProduct, chosen, selectedSize) <= 0) return;
   const has = cart.some(c => !c.pre && c.productId === currentProduct.id && c.size === selectedSize && c.colorName === chosen.name);
@@ -5797,6 +6132,7 @@ function buyNow(){
 }
 function addToCart(silent){
   if (!currentProduct) return;
+  if (needSizeFirst()) return;
   const chosen = currentColors[selectedColorIdx];
   if (!chosen) return;
   // размера нет в наличии — кладём в корзину как предзаказ
@@ -5834,7 +6170,7 @@ function removeFromCart(idx){ cart.splice(idx, 1); updateCartBadge(); renderCart
 function renderCart(){
   const content = document.getElementById('cartContent');
   if (cart.length === 0){
-    content.innerHTML = `<div class="cart-empty">${t('empty')}</div>`;
+    content.innerHTML = `<div class="cart-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><div>${t('empty')}</div><button type="button" class="checkout-btn ce-btn" onclick="showScreen('home')">${escH(t('emptyCta'))}</button></div>`;
     return;
   }
   syncCartWithProducts();
@@ -5860,8 +6196,9 @@ function renderCart(){
         <div class="meta">
           ${item.pre ? `<span class="pre-badge">${escH(t('preBadge'))} · ${escH(t('preDays'))}</span>` : ''}
           <div class="name">${displayName}</div>
-          <div class="opts">${t('sizeWord')} ${item.size} · ${item.colorName} · ${item.qty} ${t('pcsWord')}</div>
-          <div class="price">${oldP > item.price ? `<span class="old">${fmt(oldP * item.qty)}</span>` : ''}${fmt(item.price * item.qty)}</div>
+          <div class="opts">${t('sizeWord')} ${escH(String(item.size == null ? '' : item.size))} · ${escH(String(item.colorName == null ? '' : item.colorName))}</div>
+          <div class="ci-row"><div class="price">${oldP > item.price ? `<span class="old">${fmt(oldP * item.qty)}</span>` : ''}${fmt(item.price * item.qty)}</div>
+          <div class="qty-ctl"><button type="button" onclick="cartQty(${idx},-1)" ${item.qty <= 1 ? 'disabled' : ''} aria-label="−1">−</button><span>${item.qty}</span><button type="button" onclick="cartQty(${idx},1)" aria-label="+1">+</button></div></div>
           ${badNote}
         </div>
         <div class="remove" onclick="removeFromCart(${idx})">${t('removeWord')}</div>
@@ -5870,11 +6207,12 @@ function renderCart(){
 
   const _ct = cartTotals();
   content.innerHTML = `
+    ${freeShipHTML(_ct.total)}
     <div class="cart-list">${itemsHtml}</div>
     <div class="cart-summary">
       <div class="sum-row"><span>${t('goodsLabel')}</span><span>${fmt(totalOld)}</span></div>
       ${totalOld > total ? `<div class="sum-row"><span>${t('discountWord')}${(allDisc && discSet.size === 1) ? ' −' + [...discSet][0] + '%' : ''}</span><span>−${fmt(totalOld - total)}</span></div>` : ''}
-      <div class="sum-row"><span>${t('deliveryLabel')}</span><span>${t('deliveryAgreed')}</span></div>
+      <div class="sum-row"><span>${t('deliveryLabel')}</span><span>${_ct.total >= FREE_SHIP_FROM ? t('deliveryFree') : t('deliveryAgreed')}</span></div>
       <div class="sum-row total"><span>${t('totalLabel')}</span><span>${fmt(total)}</span></div>
       ${_ct.preSum > 0 ? `<div class="sum-row pre-now"><span>${escH(t(_ct.mixed ? 'preNowMix' : 'preNow'))}</span><span>${fmt(_ct.now)}</span></div>
       <div class="sum-row"><span>${escH(t(_ct.mixed ? 'preLaterMix' : 'preLater'))}</span><span>${fmt(_ct.later)}</span></div>` : ''}
@@ -5883,6 +6221,7 @@ function renderCart(){
     ${cartBad ? `<div class="cart-oos-banner">${t('cartFixItems')}</div>` : ''}
     <button class="checkout-btn" ${cartBad ? 'disabled data-blocked="1"' : ''} onclick="goToCheckoutFlow()">${t('checkoutBtn')}</button>
     <div class="hint">${t('nextStepHint')}</div>
+    ${alsoBuyHTML()}
   `;
 }
 
@@ -6326,14 +6665,6 @@ setInterval(() => {
     });
   }catch(e){}
 })();
-// Apple Pay — только на устройствах Apple (iOS/Mac), Google Pay — на Android и остальных
-(function(){
-  const ua = navigator.userAgent || '';
-  const apple = /iPhone|iPad|iPod|Macintosh|Mac OS X/i.test(ua) && !/Android/i.test(ua);
-  document.querySelectorAll('.pay-card[data-wallet]').forEach(el => {
-    el.style.display = ((el.dataset.wallet === 'apple') === apple) ? '' : 'none';
-  });
-})();
 
 // списание остатка и запись заказа — одна транзакция: либо и то и другое, либо ничего
 // (раньше при сбое записи заказа товар списывался «в никуда» — вернуть его покупателю не дают правила)
@@ -6755,6 +7086,7 @@ function showSuccessAnimation(onDone, doneKey, loadKey){
 
 function afterOrderNotice(){
   const nav = document.querySelector('#bottomNav .navitem[data-screen="profile"]'); if (nav) nav.classList.add('has-new');
+  const _hp = document.getElementById('hdrProfile'); if (_hp) _hp.classList.add('has-new');
   document.getElementById('paymentModal').classList.add('open');
 }
 function closePaymentModal(goProfile){
@@ -7124,31 +7456,31 @@ authReady.then(() => { afterAuth(); logVisit(); });
 /* ================= новая главная (орбита, категории, образы, уличные фото, качество) ================= */
 (function(){
 const NX = {
-  ru:{ nav1:'Каталог', nav2:'Новинки', nav3:'Образы', nav4:'Вопросы', nav5:'Отзывы', drag:'Потяни орбиту', size:'Размер', guide:'Таблица размеров', more:'Подробнее', catsE:'Категории', catsH:'Начни с фита.', all:'Смотреть все', styles:'моделей',
+  ru:{ nav1:'Каталог', nav2:'Новинки', nav3:'Образы', nav4:'Вопросы', nav5:'Отзывы', drag:'Листай →', size:'Размер', guide:'Таблица размеров', more:'Купить', catsE:'Категории', catsH:'Начни с фита.', all:'Смотреть все', styles:'моделей',
        lookE:'Лукбук', lookH:'Собери образ.', lookS:'Готовые образы с головы до ног. Нажми на вещь — откроется карточка.', inLook:'В этом образе', pcs:'вещи', lookCta:'Смотреть вещи образа', lsTotal:'Итого', lsCheckout:'Оформить заказ', lsPick:'Выберите размер', lsNone:'Нет в наличии', lsSel:'Выбрано', lsLook:'Образ', lookNote:'Фото моделей добавим из админки — пока образы собраны из товаров.',
        gridE:'Каталог', gridH:'Вещь на любой фит.', streetE:'Улица', streetH:'Носят смело.', streetS:'Как наши вещи выглядят на улице. Отметь @milaisss — и твоё фото может оказаться здесь.', streetPh:'Здесь будут фото покупателей', shopIt:'Смотреть вещи',
        c1:'Вечерняя парковка', c2:'Лестница, полдень', fabE:'Качество', fabH:'Сделано на совесть.', fabS:'Каждая вещь — плотная ткань, которую чувствуешь в руках, и швы, которые переживут сотню стирок.', fabPh:'Крупное фото ткани',
        f1:'Плотный футер', f1p:'Мягкий начёс внутри, плотная петля снаружи, манжеты держат форму после стирок.', f2:'Двойной капюшон', f2p:'Два слоя ткани и плоские шнурки — капюшон не теряет форму.', f3:'Плотный хлопок', f3p:'Свободный крой, спущенное плечо, ворот в рубчик с двойной строчкой.',
        bandH:'Простые вещи. Смелый стиль.', bandP:'Новые дропы, закрытые скидки и первыми — новости магазина.', bandPh:'Фото кампании', fShop:'Магазин', fHelp:'Помощь', fAbout:'milaisss', fFollow:'Мы в сети', fNew:'Новинки', fCart:'Корзина', fFav:'Избранное', fOrders:'Мои заказы', fFaq:'Вопросы', fSupport:'Поддержка', fOffer:'Оферта', fRet:'Возврат 7 дней', fShip:'Бесплатная доставка от 850 000 сум' },
-  uz:{ nav1:'Katalog', nav2:'Yangiliklar', nav3:'Obrazlar', nav4:'Savollar', nav5:'Sharhlar', drag:'Orbitani torting', size:'Oʻlcham', guide:'Oʻlchamlar jadvali', more:'Batafsil', catsE:'Kategoriyalar', catsH:'Fitdan boshlang.', all:'Hammasi', styles:'model',
+  uz:{ nav1:'Katalog', nav2:'Yangiliklar', nav3:'Obrazlar', nav4:'Savollar', nav5:'Sharhlar', drag:'Varaqlang →', size:'Oʻlcham', guide:'Oʻlchamlar jadvali', more:'Sotib olish', catsE:'Kategoriyalar', catsH:'Fitdan boshlang.', all:'Hammasi', styles:'model',
        lookE:'Lukbuk', lookH:'Obraz yig‘ing.', lookS:'Boshdan-oyoq tayyor obrazlar. Kiyimni bosing — kartochka ochiladi.', inLook:'Bu obrazda', pcs:'ta', lookCta:'Obraz kiyimlarini ko‘rish', lsTotal:'Jami', lsCheckout:'Buyurtma berish', lsPick:'O‘lchamni tanlang', lsNone:'Mavjud emas', lsSel:'Tanlandi', lsLook:'Obraz', lookNote:'Model fotolarini admin paneldan qo‘shamiz — hozircha obrazlar mahsulotlardan yig‘ilgan.',
        gridE:'Katalog', gridH:'Har qanday fitga kiyim.', streetE:'Koʻcha', streetH:'Dadil kiyishadi.', streetS:'Kiyimlarimiz ko‘chada qanday ko‘rinadi. @milaisss deb belgilang — rasmingiz shu yerda chiqishi mumkin.', streetPh:'Bu yerda xaridorlar fotolari bo‘ladi', shopIt:'Kiyimlarni ko‘rish',
        c1:'Kechki avtoturargoh', c2:'Zinapoya, tush', fabE:'Sifat', fabH:'Vijdonan tikilgan.', fabS:'Har bir kiyim — qo‘lda seziladigan zich mato va yuzlab yuvishga chidaydigan choklar.', fabPh:'Matoning yirik fotosi',
        f1:'Zich futer', f1p:'Ichi yumshoq, tashqi tomoni zich, manjetlar yuvishdan keyin ham shaklini saqlaydi.', f2:'Ikki qavatli kapyushon', f2p:'Ikki qavat mato va yassi bog‘ichlar — kapyushon shaklini yo‘qotmaydi.', f3:'Zich paxta', f3p:'Erkin bichim, tushirilgan yelka, qo‘sh chokli yoqa.',
        bandH:'Oddiy kiyim. Dadil uslub.', bandP:'Yangi droplar, yopiq chegirmalar va do‘kon yangiliklari birinchi bo‘lib.', bandPh:'Kampaniya fotosi', fShop:'Do‘kon', fHelp:'Yordam', fAbout:'milaisss', fFollow:'Tarmoqlarda', fNew:'Yangiliklar', fCart:'Savat', fFav:'Sevimlilar', fOrders:'Buyurtmalarim', fFaq:'Savollar', fSupport:'Qo‘llab-quvvatlash', fOffer:'Oferta', fRet:'Qaytarish 7 kun', fShip:'850 000 so‘mdan bepul yetkazish' },
-  tr:{ nav1:'Katalog', nav2:'Yeniler', nav3:'Kombinler', nav4:'SSS', nav5:'Yorumlar', drag:'Yörüngeyi çek', size:'Beden', guide:'Beden tablosu', more:'Detaylar', catsE:'Kategoriler', catsH:'Kalıpla başla.', all:'Tümü', styles:'model',
+  tr:{ nav1:'Katalog', nav2:'Yeniler', nav3:'Kombinler', nav4:'SSS', nav5:'Yorumlar', drag:'Kaydır →', size:'Beden', guide:'Beden tablosu', more:'Satın al', catsE:'Kategoriler', catsH:'Kalıpla başla.', all:'Tümü', styles:'model',
        lookE:'Lookbook', lookH:'Kombini tamamla.', lookS:'Baştan aşağı hazır kombinler. Bir parçaya dokun — kartı açılır.', inLook:'Bu kombinde', pcs:'parça', lookCta:'Kombindeki parçalar', lsTotal:'Toplam', lsCheckout:'Siparişi tamamla', lsPick:'Beden seçin', lsNone:'Stokta yok', lsSel:'Seçildi', lsLook:'Kombin', lookNote:'Model fotoğraflarını panelden ekleyeceğiz — şimdilik kombinler ürünlerden oluşuyor.',
        gridE:'Katalog', gridH:'Her tarza bir parça.', streetE:'Sokak', streetH:'Cesurca giyiliyor.', streetS:'Ürünlerimiz sokakta nasıl duruyor. @milaisss etiketle — fotoğrafın burada olabilir.', streetPh:'Burada müşteri fotoğrafları olacak', shopIt:'Parçaları gör',
        c1:'Gece otoparkı', c2:'Merdiven, öğlen', fabE:'Kalite', fabH:'Özenle yapıldı.', fabS:'Her parça elinde hissettiğin kalın bir kumaş ve yüzlerce yıkamaya dayanan dikişler.', fabPh:'Kumaşın yakın çekimi',
        f1:'Kalın sweat kumaş', f1p:'İçi yumuşak şardonlu, dışı sık örgü; manşetler yıkamadan sonra formunu korur.', f2:'Çift kat kapüşon', f2p:'İki kat kumaş ve yassı ipler — kapüşon formunu kaybetmez.', f3:'Kalın pamuk', f3p:'Rahat kesim, düşük omuz, çift dikişli ribana yaka.',
        bandH:'Sade parçalar. Cesur stil.', bandP:'Yeni droplar, özel indirimler ve mağaza haberleri ilk sende.', bandPh:'Kampanya fotoğrafı', fShop:'Mağaza', fHelp:'Yardım', fAbout:'milaisss', fFollow:'Bizi takip et', fNew:'Yeniler', fCart:'Sepet', fFav:'Favoriler', fOrders:'Siparişlerim', fFaq:'SSS', fSupport:'Destek', fOffer:'Sözleşme', fRet:'7 gün iade', fShip:'850 000 sum üzeri ücretsiz kargo' },
-  az:{ nav1:'Kataloq', nav2:'Yeniliklər', nav3:'Obrazlar', nav4:'Suallar', nav5:'Rəylər', drag:'Orbiti çək', size:'Ölçü', guide:'Ölçü cədvəli', more:'Ətraflı', catsE:'Kateqoriyalar', catsH:'Fitdən başla.', all:'Hamısı', styles:'model',
+  az:{ nav1:'Kataloq', nav2:'Yeniliklər', nav3:'Obrazlar', nav4:'Suallar', nav5:'Rəylər', drag:'Sürüşdür →', size:'Ölçü', guide:'Ölçü cədvəli', more:'Satın al', catsE:'Kateqoriyalar', catsH:'Fitdən başla.', all:'Hamısı', styles:'model',
        lookE:'Lukbuk', lookH:'Obrazı topla.', lookS:'Başdan ayağa hazır obrazlar. Geyimə toxun — kartı açılacaq.', inLook:'Bu obrazda', pcs:'ədəd', lookCta:'Obrazın geyimlərinə bax', lsTotal:'Cəmi', lsCheckout:'Sifarişi rəsmiləşdir', lsPick:'Ölçü seçin', lsNone:'Mövcud deyil', lsSel:'Seçildi', lsLook:'Obraz', lookNote:'Model şəkillərini admin paneldən əlavə edəcəyik — hələlik obrazlar məhsullardan yığılıb.',
        gridE:'Kataloq', gridH:'Hər fitə bir geyim.', streetE:'Küçə', streetH:'Cəsarətlə geyinirlər.', streetS:'Geyimlərimiz küçədə necə görünür. @milaisss qeyd et — şəklin burada ola bilər.', streetPh:'Burada alıcıların şəkilləri olacaq', shopIt:'Geyimlərə bax',
        c1:'Axşam dayanacağı', c2:'Pilləkən, günorta', fabE:'Keyfiyyət', fabH:'Vicdanla tikilib.', fabS:'Hər geyim — əldə hiss olunan sıx parça və yüzlərlə yuyulmaya dözən tikişlər.', fabPh:'Parçanın yaxın planı',
        f1:'Sıx futer', f1p:'İçi yumşaq, çölü sıx toxuma, manjetlər yuyulmadan sonra formasını saxlayır.', f2:'İkiqat kapüşon', f2p:'İki qat parça və yastı bağlar — kapüşon formasını itirmir.', f3:'Sıx pambıq', f3p:'Sərbəst biçim, düşük çiyin, ikiqat tikişli yaxa.',
        bandH:'Sadə geyimlər. Cəsur üslub.', bandP:'Yeni droplar, qapalı endirimlər və mağaza xəbərləri ilk sənə.', bandPh:'Kampaniya şəkli', fShop:'Mağaza', fHelp:'Kömək', fAbout:'milaisss', fFollow:'Sosial şəbəkələr', fNew:'Yeniliklər', fCart:'Səbət', fFav:'Seçilmişlər', fOrders:'Sifarişlərim', fFaq:'Suallar', fSupport:'Dəstək', fOffer:'Oferta', fRet:'7 gün qaytarma', fShip:'850 000 sumdan pulsuz çatdırılma' },
-  en:{ nav1:'Shop', nav2:'New in', nav3:'Lookbook', nav4:'FAQ', nav5:'Reviews', drag:'Drag the orbit', size:'Size', guide:'Size guide', more:'View details', catsE:'Shop by category', catsH:'Start with the fit.', all:'View all', styles:'styles',
+  en:{ nav1:'Shop', nav2:'New in', nav3:'Lookbook', nav4:'FAQ', nav5:'Reviews', drag:'Swipe →', size:'Size', guide:'Size guide', more:'Shop now', catsE:'Shop by category', catsH:'Start with the fit.', all:'View all', styles:'styles',
        lookE:'The lookbook', lookH:'Shop the look.', lookS:'Looks styled head to toe. Tap a piece to open it.', inLook:'In this look', pcs:'pieces', lookCta:'Shop the pieces', lsTotal:'Total', lsCheckout:'Checkout', lsPick:'Choose a size', lsNone:'Out of stock', lsSel:'Selected', lsLook:'Look', lookNote:'Model photos will come from the admin panel — for now looks are built from products.',
        gridE:'The catalog', gridH:'A piece for every fit.', streetE:'Street file', streetH:'Worn loud.', streetS:'How our pieces look on the street. Tag @milaisss to be featured.', streetPh:'Customer photos will appear here', shopIt:'Shop the pieces',
        c1:'Night garage', c2:'Stairwell, noon', fabE:'Made to last', fabH:'Built heavy.', fabS:'Every piece starts with fabric you can feel, finished to survive a hundred washes.', fabPh:'Fabric close-up',
@@ -7785,6 +8117,15 @@ function buildPhotos(){
     const cap = i > 0 && shots[i] && shots[i].parentElement.querySelector(':scope > .nx-cap span'); if (cap) cap.textContent = (st && st.caption) || T(cap.dataset.nx); }); // у большого фото подписи нет
   const fab = document.querySelectorAll('#nxFabSec .nx-shot'); (H.fabric || []).forEach((f, i) => put(fab[i], f.photo));
   put(document.querySelector('.nx-band .nx-shot'), (H.band || {}).photo);
+  // пустые места под фото не показываем: нет ни одного фото «Улицы» — блок скрыт целиком
+  const hasImg = el => !!(el && el.querySelector('img.nx-real'));
+  let streetN = 0;
+  shots.forEach((el, i) => { const box = i > 0 ? el.parentElement : el; const on = hasImg(el); if (on) streetN++; if (box) box.classList.toggle('nx-hide', !on); });
+  const ss = document.getElementById('nxStreetSec'); if (ss) ss.classList.toggle('nx-hide', !streetN);
+  const sm = document.querySelector('#nxStreetSec .nx-small'); if (sm) sm.classList.toggle('nx-hide', ![...sm.querySelectorAll('.nx-shot')].some(hasImg));
+  let fabN = 0; fab.forEach(el => { const on = hasImg(el); if (on) fabN++; el.classList.toggle('nx-hide', !on); });
+  const fw = document.querySelector('#nxFabSec .nx-fab'); if (fw){ fw.classList.toggle('nx-hide', !fabN); fw.style.setProperty('--fab-n', Math.max(1, fabN)); }
+  const bs = document.querySelector('.nx-band .nx-shot'); if (bs) bs.classList.toggle('nx-hide', !hasImg(bs));
 }
 window.nxRender = function(force){ // перестраиваем только когда изменились товары, категории или язык
   try{
@@ -7830,6 +8171,34 @@ window.nxInit = function(){
     }, e => { console.warn('home', e); homeReady(); }); }catch(e){ homeReady(); }
   nxInit();
 })();
+</script>
+<script>
+/* правки по советам SMM: сводка и сумма на оформлении, сортировка каталога, нижняя панель покупки на телефоне */
+(function(){
+  const wrap = (name, after) => { const orig = window[name]; if (typeof orig !== 'function') return; window[name] = function(){ const r = orig.apply(this, arguments); try{ after.apply(this, arguments); }catch(e){ console.warn(name, e); } return r; }; };
+  const payUi = () => { syncCartWithProducts(); renderCoSummary(); updatePayBtn(); };
+  wrap('setPreMode', payUi);
+  // сумма на кнопке пересчитывается при любом изменении промокода, доставки за рубеж и при каждом входе на экран оформления
+  wrap('renderAbroadSummary', updatePayBtn);
+  wrap('showPromoStatus', () => { payUi(); if (appliedPromo){ const f = document.getElementById('promoField'); if (f) f.classList.add('open'); } });
+  wrap('showScreen', n => { if (n !== 'checkoutFlow') return;
+    setPreMode(cartHasPre()); // корзину могли изменить через «назад» — пересчитываем всё на экране
+    try{ renderAbroadSummary(); if (appliedPromo) renderPromoStatus(appliedPromo); }catch(e){} });
+  wrap('goToCheckoutFlow', () => { const f = document.getElementById('promoField'); if (f && !appliedPromo) f.classList.remove('open'); payUi(); });
+  wrap('applyLang', () => { renderGridTools(); renderSocialIcons(); payUi(); });
+  wrap('renderMainGrid', () => { renderGridTools(); const c = document.getElementById('checkoutFlow'); // цены/наличие обновились
+    if (!c || !c.classList.contains('active')) return;
+    if (c.classList.contains('pre-mode')){ const ag = document.getElementById('preAgree'), was = !!(ag && ag.checked); renderPreBox(); const ag2 = document.getElementById('preAgree'); if (ag2 && was) ag2.checked = true; } // галочку согласия сохраняем
+    payUi(); });
+  renderGridTools();
+  // высота нижней панели покупки на телефоне — чтобы низ страницы не прятался под ней
+  const bar = document.getElementById('buyBar');
+  if (bar && 'ResizeObserver' in window){
+    new ResizeObserver(() => { document.documentElement.style.setProperty('--bbh', bar.offsetHeight + 'px'); }).observe(bar);
+  }
+  document.body.dataset.screen = (document.querySelector('.screen.active') || {}).id || 'home';
+})();
+
 </script>
 </body>
 </html>

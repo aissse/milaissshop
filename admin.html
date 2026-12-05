@@ -547,6 +547,11 @@
         <input type="url" id="f_instagram" placeholder="https://instagram.com/..." onchange="saveSocialLink('instagram', this.value)">
         <label>TikTok (ссылка)</label>
         <input type="url" id="f_tiktok" placeholder="https://tiktok.com/@..." onchange="saveSocialLink('tiktok', this.value)">
+        <label>Telegram-канал (ссылка)</label>
+        <input type="url" id="f_tgChannel" placeholder="https://t.me/milaisss" onchange="saveSocialLink('telegram', this.value.trim())">
+        <label>Скидка подписчикам Telegram, % (необязательно)</label>
+        <input type="number" id="f_tgDiscount" min="0" max="50" placeholder="10" onchange="saveSocialLink('tgDiscount', Math.max(0, Math.min(50, Math.round(Number(this.value) || 0))))">
+        <div class="hint" style="margin-bottom:12px;">Есть ссылка на канал — на главной вместо подписки по почте будет кнопка «Подписаться» в Telegram. Если указана скидка, там же будет «−10% на первый заказ для подписчиков»: создай такой промокод во вкладке «Промокоды» и опубликуй его в канале.</div>
         <div class="hint">Иконки появятся внизу главной страницы магазина.</div>
         </div>
       </div>
@@ -1506,6 +1511,8 @@ function loadSettings(){
     document.getElementById('f_tgSupport').value = '@' + (data.telegramSupport || 'milaisss_Support');
     if (socialLinks.instagram) document.getElementById('f_instagram').value = socialLinks.instagram;
     if (socialLinks.tiktok) document.getElementById('f_tiktok').value = socialLinks.tiktok;
+    if (socialLinks.telegram) document.getElementById('f_tgChannel').value = socialLinks.telegram;
+    if (socialLinks.tgDiscount) document.getElementById('f_tgDiscount').value = socialLinks.tgDiscount;
     btsBranches = data.btsBranches || [];
     abroadShippingCfg = (data.abroadShipping && typeof data.abroadShipping === 'object') ? data.abroadShipping : {};
     if (document.activeElement !== document.getElementById('ab_open')) document.getElementById('ab_open').checked = data.abroadOpen === true;
