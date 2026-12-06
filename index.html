@@ -2262,7 +2262,7 @@
 <script>
 /* ---------- auto cache-buster: reloads instantly if a newer version exists ---------- */
 (function(){
-  const CURRENT_VERSION = "20261205-229";
+  const CURRENT_VERSION = "20261206-230";
   try {
     fetch('./version.txt?t=' + Date.now(), { cache: 'no-store' })
       .then(r => r.ok ? r.text() : null)
@@ -3093,23 +3093,23 @@ const STR_PRE2 = {
 };
 Object.keys(STR_PRE2).forEach(l => Object.assign(STR[l], STR_PRE2[l]));
 const STR_SMM3 = {
-  ru:{ needSize:'Сначала выберите размер', pickSizeNote:'Выберите размер', freeShipLeft:'Добавьте ещё {sum} — доставка бесплатно', freeShipOk:'Доставка по Узбекистану — бесплатно', deliveryFree:'Бесплатно',
+  ru:{ linkGone:'Этот товар больше недоступен', needSize:'Сначала выберите размер', pickSizeNote:'Выберите размер', freeShipLeft:'Добавьте ещё {sum} — доставка бесплатно', freeShipOk:'Доставка по Узбекистану — бесплатно', deliveryFree:'Бесплатно',
        alsoBuy:'С этим берут', payBtnSum:'Оплатить', coItems:'Ваш заказ', havePromo:'Есть промокод?', emptyCta:'Смотреть новинки', shareWord:'Поделиться', linkCopied:'Ссылка скопирована',
        sortWord:'Сортировка', sortDef:'По умолчанию', sortPop:'Популярные', sortCheap:'Сначала дешевле', sortExp:'Сначала дороже', sizeAny:'Любой размер', fltReset:'Сбросить',
        leftN:'Осталось {n}', shopRevWord:'отзывов о магазине', tgSubTitle:'Мы в Telegram', tgSubText:'Новые дропы, закрытые скидки и розыгрыши — первыми.', tgSubDisc:'−{n}% на первый заказ для подписчиков', tgSubBtn:'Подписаться' },
-  uz:{ needSize:'Avval o‘lchamni tanlang', pickSizeNote:'O‘lchamni tanlang', freeShipLeft:'Yana {sum} qo‘shing — yetkazib berish bepul', freeShipOk:'O‘zbekiston bo‘ylab yetkazib berish — bepul', deliveryFree:'Bepul',
+  uz:{ linkGone:'Bu mahsulot endi mavjud emas', needSize:'Avval o‘lchamni tanlang', pickSizeNote:'O‘lchamni tanlang', freeShipLeft:'Yana {sum} qo‘shing — yetkazib berish bepul', freeShipOk:'O‘zbekiston bo‘ylab yetkazib berish — bepul', deliveryFree:'Bepul',
        alsoBuy:'Bu bilan olishadi', payBtnSum:'To‘lash', coItems:'Buyurtmangiz', havePromo:'Promokod bormi?', emptyCta:'Yangiliklarni ko‘rish', shareWord:'Ulashish', linkCopied:'Havola nusxalandi',
        sortWord:'Saralash', sortDef:'Standart', sortPop:'Ommabop', sortCheap:'Avval arzonlari', sortExp:'Avval qimmatlari', sizeAny:'Istalgan o‘lcham', fltReset:'Tozalash',
        leftN:'{n} ta qoldi', shopRevWord:'do‘kon haqida sharh', tgSubTitle:'Biz Telegramda', tgSubText:'Yangi droplar, yopiq chegirmalar va sovg‘alar — birinchi bo‘lib.', tgSubDisc:'Obunachilarga birinchi buyurtmaga −{n}%', tgSubBtn:'Obuna bo‘lish' },
-  tr:{ needSize:'Önce beden seçin', pickSizeNote:'Beden seçin', freeShipLeft:'{sum} daha ekleyin — kargo ücretsiz', freeShipOk:'Özbekistan içi kargo ücretsiz', deliveryFree:'Ücretsiz',
+  tr:{ linkGone:'Bu ürün artık mevcut değil', needSize:'Önce beden seçin', pickSizeNote:'Beden seçin', freeShipLeft:'{sum} daha ekleyin — kargo ücretsiz', freeShipOk:'Özbekistan içi kargo ücretsiz', deliveryFree:'Ücretsiz',
        alsoBuy:'Bununla alınanlar', payBtnSum:'Öde', coItems:'Siparişiniz', havePromo:'Promosyon kodunuz var mı?', emptyCta:'Yenilere göz at', shareWord:'Paylaş', linkCopied:'Bağlantı kopyalandı',
        sortWord:'Sırala', sortDef:'Varsayılan', sortPop:'Popüler', sortCheap:'Önce ucuz', sortExp:'Önce pahalı', sizeAny:'Tüm bedenler', fltReset:'Sıfırla',
        leftN:'Son {n}', shopRevWord:'mağaza yorumu', tgSubTitle:'Telegram’dayız', tgSubText:'Yeni droplar, özel indirimler ve çekilişler — ilk sende.', tgSubDisc:'Abonelere ilk siparişte −%{n}', tgSubBtn:'Katıl' },
-  az:{ needSize:'Əvvəlcə ölçü seçin', pickSizeNote:'Ölçü seçin', freeShipLeft:'Daha {sum} əlavə edin — çatdırılma pulsuz', freeShipOk:'Özbəkistan üzrə çatdırılma pulsuz', deliveryFree:'Pulsuz',
+  az:{ linkGone:'Bu məhsul artıq mövcud deyil', needSize:'Əvvəlcə ölçü seçin', pickSizeNote:'Ölçü seçin', freeShipLeft:'Daha {sum} əlavə edin — çatdırılma pulsuz', freeShipOk:'Özbəkistan üzrə çatdırılma pulsuz', deliveryFree:'Pulsuz',
        alsoBuy:'Bununla alırlar', payBtnSum:'Ödə', coItems:'Sifarişiniz', havePromo:'Promokodunuz var?', emptyCta:'Yeniliklərə bax', shareWord:'Paylaş', linkCopied:'Keçid kopyalandı',
        sortWord:'Sıralama', sortDef:'Standart', sortPop:'Populyar', sortCheap:'Əvvəl ucuz', sortExp:'Əvvəl baha', sizeAny:'İstənilən ölçü', fltReset:'Sıfırla',
        leftN:'{n} qaldı', shopRevWord:'mağaza rəyi', tgSubTitle:'Biz Telegramdayıq', tgSubText:'Yeni droplar, qapalı endirimlər və hədiyyələr — ilk sənə.', tgSubDisc:'Abunəçilərə ilk sifarişə −{n}%', tgSubBtn:'Abunə ol' },
-  en:{ needSize:'Please choose a size first', pickSizeNote:'Choose a size', freeShipLeft:'Add {sum} more for free delivery', freeShipOk:'Free delivery within Uzbekistan', deliveryFree:'Free',
+  en:{ linkGone:'This item is no longer available', needSize:'Please choose a size first', pickSizeNote:'Choose a size', freeShipLeft:'Add {sum} more for free delivery', freeShipOk:'Free delivery within Uzbekistan', deliveryFree:'Free',
        alsoBuy:'Goes well with', payBtnSum:'Pay', coItems:'Your order', havePromo:'Have a promo code?', emptyCta:'See what’s new', shareWord:'Share', linkCopied:'Link copied',
        sortWord:'Sort', sortDef:'Default', sortPop:'Popular', sortCheap:'Price: low to high', sortExp:'Price: high to low', sizeAny:'Any size', fltReset:'Reset',
        leftN:'Only {n} left', shopRevWord:'store reviews', tgSubTitle:'We’re on Telegram', tgSubText:'New drops, private sales and giveaways — first.', tgSubDisc:'−{n}% off your first order for subscribers', tgSubBtn:'Join' }
@@ -3259,7 +3259,8 @@ function updatePayBtn(){
 /* ---------- поделиться товаром ---------- */
 function shareProduct(){
   if (!currentProduct) return;
-  const url = location.origin + location.pathname + '?product=' + encodeURIComponent(currentProduct.id);
+  const _c = currentColors && currentColors[selectedColorIdx];
+  const url = location.origin + location.pathname + '?product=' + encodeURIComponent(currentProduct.id) + (_c && _c.name && currentColors.length > 1 ? '&color=' + encodeURIComponent(_c.name) : ''); // друг увидит тот же цвет
   const title = getTranslatedProductName(currentProduct);
   const copy = () => {
     const done = () => showToast(t('linkCopied'));
@@ -4372,6 +4373,7 @@ db.collection('products').onSnapshot(snap => {
   try{ localStorage.setItem('milaisss_products_cache', JSON.stringify({ t: Date.now(), p: products })); }catch(e){}
   markLoaded('products');
   showNetBanner(false);
+  openDeepLinkProduct._net = true;
   openDeepLinkProduct();
   openDeepLinkReview();
 }, err => { console.warn(err); showNetBanner(true); markLoaded('products'); });
@@ -5964,7 +5966,10 @@ function openDeepLinkProduct(){
   if (openDeepLinkProduct._done) return;
   let q; try{ q = new URLSearchParams(location.search); }catch(e){ return; }
   const id = q.get('product'); if (!id){ openDeepLinkProduct._done = true; return; }
-  if (!products.some(p => p.id === id)) return;
+  if (!products.some(p => p.id === id)){
+    if (loaderFlags.products && openDeepLinkProduct._net){ openDeepLinkProduct._done = true; try{ showToast(t('linkGone')); q.delete('product'); q.delete('color'); q.delete('size'); const qs = q.toString(); history.replaceState(history.state, '', location.pathname + (qs ? '?' + qs : '') + location.hash); }catch(e){} } // товар удалён или скрыт
+    return;
+  }
   openDeepLinkProduct._done = true;
   try{ openProduct(id, q.get('color') || undefined, q.get('size') || undefined); }catch(e){}
   try{ ['product','color','size'].forEach(k => q.delete(k)); const qs = q.toString(); history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash); }catch(e){}
@@ -7420,6 +7425,7 @@ try{
 applyLang();
 updateThemeButtons();
 renderRatingSummary();
+if (products.length) try{ openDeepLinkProduct(); }catch(e){} // ссылка «Поделиться»: товар из кеша открываем сразу, не ждём сети
 authReady.then(() => { afterAuth(); logVisit(); });
 </script>
 <script>
