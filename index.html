@@ -3,8 +3,8 @@
 <head>
 
 <meta charset="UTF-8">
-<script>/* защита от «кликджекинга»: сайт нельзя встроить в чужую страницу (кроме Telegram Mini App) */
-try{ if (window.top !== window.self && !/tgWebApp/.test(location.hash + location.search) && !/(^|\.)telegram\.org$/.test((location.ancestorOrigins && location.ancestorOrigins[0] || '').replace(/^https?:\/\//, ''))) window.top.location = window.self.location.href; }catch(e){ document.documentElement.style.display = 'none'; }</script>
+<script>/* защита от «кликджекинга»: сайт нельзя встроить в чужую страницу (кроме Telegram) — решаем по адресу родительской страницы, а не по адресу самого сайта */
+try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && location.ancestorOrigins.length) ? location.ancestorOrigins[0] : (document.referrer || ''); var _ph = ''; try{ _ph = new URL(_po).hostname; }catch(e){} if (!/(^|\.)telegram\.org$/.test(_ph)) window.top.location = window.self.location.href; } }catch(e){ document.documentElement.style.display = 'none'; }</script>
 <meta name="viewport" id="vpMeta" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
@@ -243,7 +243,7 @@ try{ if (window.top !== window.self && !/tgWebApp/.test(location.hash + location
 
   .block-label{ font-size:12px; font-weight:700; margin:20px 0 10px; color:var(--muted); }
   .sizes{ display:flex; gap:8px; flex-wrap:wrap; }
-  .size-pill{ width:44px; height:40px; border-radius:12px; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:600; cursor:pointer; background:var(--bg); }
+  .size-pill{ min-width:44px; width:auto; padding:0 10px; white-space:nowrap; box-sizing:border-box; height:40px; border-radius:12px; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:600; cursor:pointer; background:var(--bg); }
   .size-pill.oos{ opacity:.4; text-decoration:line-through; cursor:pointer; }
   .card .imgwrap{ position:relative; }
   .stock-chip{ position:absolute; left:8px; bottom:8px; z-index:2; font-size:10px; font-weight:800; letter-spacing:.04em; padding:4px 8px; border-radius:999px; background:rgba(255,255,255,.92); color:#1E6B3A; box-shadow:0 1px 4px rgba(0,0,0,.08); pointer-events:none; }
@@ -1671,7 +1671,7 @@ try{ if (window.top !== window.self && !/tgWebApp/.test(location.hash + location
   .site-header .sh-desk{ display:none; }
   @media (min-width:900px){
     .site-header .sh-desk{ display:flex; }
-    body[data-screen="home"] #bottomNav{ display:none !important; } /* на главной есть шапка с избранным и профилем */
+    body[data-screen="home"] #bottomNav, body[data-screen="detail"] #bottomNav, body[data-screen="cart"] #bottomNav, body[data-screen="checkoutFlow"] #bottomNav{ display:none !important; } /* на главной есть шапка с избранным и профилем */
     body[data-screen="home"] .app{ padding-bottom:calc(32px + env(safe-area-inset-bottom)); }
   }
 
@@ -2002,7 +2002,7 @@ try{ if (window.top !== window.self && !/tgWebApp/.test(location.hash + location
 
     <div class="pay-field" id="phoneFieldBlock" style="margin-bottom:16px;">
       <label class="block-label" data-i18n="phoneFieldLabel" style="margin-top:0;">Ваш номер телефона</label>
-      <div class="phone-pill"><span class="phone-pill-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><input type="tel" inputmode="numeric" id="phoneInput" placeholder="+998 90 123 45 67" maxlength="17" autocomplete="tel" oninput="fmtUzPhone(this)" onfocus="fmtUzPhone(this,true)"></div>
+      <div class="phone-pill"><span class="phone-pill-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><input type="tel" inputmode="numeric" id="phoneInput" placeholder="+998 90 123 45 67" maxlength="25" autocomplete="tel" oninput="fmtUzPhone(this)" onfocus="fmtUzPhone(this,true)"></div>
       <div class="pay-note" data-i18n="phoneFieldNote">Нужен, чтобы курьер мог с вами связаться.</div>
     </div>
 
@@ -2131,7 +2131,7 @@ try{ if (window.top !== window.self && !/tgWebApp/.test(location.hash + location
       <div class="set-card">
         <label class="block-label" for="sdPhone" data-i18n="sdPhone">Телефон для курьера</label>
         <div class="sd-from-profile" id="sdPhoneProfile" style="display:none"></div>
-        <div class="phone-pill" id="sdPhoneWrap"><span class="phone-pill-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><input type="tel" inputmode="numeric" id="sdPhone" placeholder="+998 90 123 45 67" maxlength="17" autocomplete="tel" oninput="fmtUzPhone(this)" onfocus="fmtUzPhone(this,true)"></div>
+        <div class="phone-pill" id="sdPhoneWrap"><span class="phone-pill-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><input type="tel" inputmode="numeric" id="sdPhone" placeholder="+998 90 123 45 67" maxlength="25" autocomplete="tel" oninput="fmtUzPhone(this)" onfocus="fmtUzPhone(this,true)"></div>
         <label class="block-label" for="sdBtsInput" data-i18n="sdBts">Пункт БТС по умолчанию</label>
         <input type="text" id="sdBtsInput" data-i18n-ph="btsPlaceholder" placeholder="Начните вводить город или улицу..." oninput="sdFilterBts(this.value)" autocomplete="off">
         <div class="sd-sel" id="sdBtsSel" style="display:none"></div>
@@ -2265,7 +2265,7 @@ try{ if (window.top !== window.self && !/tgWebApp/.test(location.hash + location
 <script>
 /* ---------- auto cache-buster: reloads instantly if a newer version exists ---------- */
 (function(){
-  const CURRENT_VERSION = "20261209-231";
+  const CURRENT_VERSION = "20261209-232";
   try {
     fetch('./version.txt?t=' + Date.now(), { cache: 'no-store' })
       .then(r => r.ok ? r.text() : null)
@@ -2654,7 +2654,7 @@ async function onTelegramAuth(user){
   if (user.username) localStorage.setItem('milaisss_linked_tg_username', user.username);
   else localStorage.removeItem('milaisss_linked_tg_username');
   showToast(t('loginDone'));
-  workerNotify('customer', tgMsg().connected).then(ok => {
+  workerNotify('connected', '').then(ok => {
     localStorage.setItem('milaisss_notify_ok', ok ? '1' : '0');
     renderProfileHeader();
   });
@@ -2709,12 +2709,12 @@ function logoutTelegram(){
 }
 function notifyAdmin(text){ return workerNotify('admin', text); }
 /* отправка в Telegram — через воркер (он знает токены; сайт их не хранит) */
-async function workerNotify(kind, text){
+async function workerNotify(kind, text, extra){
   try{
     await authReady;
     const u = firebase.auth().currentUser; if (!u) return false;
     const idt = await u.getIdToken();
-    const r = await fetch(WORKER_URL + '/notify', { method:'POST', keepalive:true, headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer ' + idt }, body: JSON.stringify({ kind, text }) });
+    const r = await fetch(WORKER_URL + '/notify', { method:'POST', keepalive:true, headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer ' + idt }, body: JSON.stringify(Object.assign({ kind, text, lang }, extra || {})) });
     const j = await r.json(); return !!(j && j.ok);
   }catch(e){ return false; }
 }
@@ -4378,6 +4378,8 @@ db.collection('products').onSnapshot(snap => {
   showNetBanner(false);
   openDeepLinkProduct._net = true;
   openDeepLinkProduct();
+  // открытый товар удалили или скрыли — уходим на главную с понятным сообщением
+  try{ if (currentProduct && document.getElementById('detail').classList.contains('active') && !products.some(p => p.id === currentProduct.id)){ showScreen('home'); showToast(t('linkGone')); } }catch(e){}
   openDeepLinkReview();
 }, err => { console.warn(err); showNetBanner(true); markLoaded('products'); });
 
@@ -4808,7 +4810,7 @@ function sendSupportMessage(){
       new Promise(res => setTimeout(() => res('slow'), 8000))
     ]).catch(() => 'fail');
     // в Telegram уходит тег #c:ID — по нему ответ вернётся именно этому клиенту
-    const toAdmin = workerNotify('admin', `💬 Сообщение в поддержку\n👤 ${customerName}\n\n${text}\n\n↩️ Ответьте свайпом на это сообщение — ответ придёт клиенту на сайт\n#c:${customerId}`);
+    const toAdmin = workerNotify('admin', `💬 Сообщение в поддержку\n👤 ${customerName}\n\n${text}\n\n↩️ Ответить: админка → Поддержка\n#c:${customerId}`);
     return Promise.all([saved, toAdmin]).then(([st, tgOk]) => {
       if (st === 'ok' || tgOk) return t('supAnswerBody');
       return st === 'slow' ? t('supSendSlow') : t('supSendFail');
@@ -5468,6 +5470,11 @@ function getTranslatedDesc(p){
   return p.desc || '';
 }
 
+// название цвета в корзине — на языке покупателя (в данных остаётся исходное: по нему списывается остаток)
+function cartColorLabel(it){
+  const raw = String((it && it.colorName) == null ? '' : it.colorName);
+  try{ const p = products.find(x => x.id === it.productId); const c = p && (p.colors || []).find(x => x && x.name === raw); return (c && getTranslatedColorName(c)) || raw; }catch(e){ return raw; }
+}
 function getTranslatedColorName(c){
   if (!c) return '';
   if (c.nameTranslations && c.nameTranslations[lang]) return c.nameTranslations[lang];
@@ -5974,8 +5981,10 @@ function openDeepLinkProduct(){
     return;
   }
   openDeepLinkProduct._done = true;
-  try{ openProduct(id, q.get('color') || undefined, q.get('size') || undefined); }catch(e){}
-  try{ ['product','color','size'].forEach(k => q.delete(k)); const qs = q.toString(); history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash); }catch(e){}
+  const _c = q.get('color') || undefined, _s = q.get('size') || undefined;
+  // адрес чистим ДО открытия товара и не трогаем историю — иначе «назад» из корзины уводил на главную
+  try{ ['product','color','size'].forEach(k => q.delete(k)); const qs = q.toString(); history.replaceState(history.state, '', location.pathname + (qs ? '?' + qs : '') + location.hash); }catch(e){}
+  try{ openProduct(id, _c, _s); }catch(e){}
 }
 /* ---------- «Сообщить о поступлении» ---------- */
 let myRestock = {};            // ключи размеров, на которые клиент уже подписан (ещё не оповещён)
@@ -6011,7 +6020,7 @@ function updateRestockBtn(){
   const canPre = out && !currentProduct.hidden;
   if (pb){
     pb.classList.toggle('show', canPre);
-    const _dep = depositOf(effPrice(currentProduct));
+    const _dep = currentProduct ? depositOf(effPrice(currentProduct)) : 0; // на главной товар ещё не открыт
     pb.innerHTML = `<span class="pb-row">${PREORDER_ICON}<span>${t('preBtn')}</span></span><small>${escH(t('preSubAmt').replace('{sum}', fmt(_dep)))}</small>`;
   }
   // нет в наличии: «Добавить в корзину» кладёт предзаказ, «Заказать сразу» прячем (его заменяет «Сделать предзаказ»)
@@ -6223,11 +6232,11 @@ function renderCart(){
     const badNote = bad ? `<div class="cart-oos">${item.pre ? t('preNoProduct') : left <= 0 ? t('cartItemOut') : t('cartItemLeft').replace('{n}', left)}</div>${canConvert ? `<button type="button" class="cart-to-pre" onclick="cartToPre(${idx})">${PREORDER_ICON}<span>${escH(t('preToPre'))}</span></button>` : ''}` : '';
     return `
       <div class="cart-item${bad ? ' is-oos' : ''}${item.pre ? ' is-pre' : ''}">
-        <div class="thumb" ${thumbStyle}>${item.image ? '' : item.emoji}</div>
+        <div class="thumb" ${thumbStyle}>${item.image ? '' : escH(item.emoji || '👟')}</div>
         <div class="meta">
           ${item.pre ? `<span class="pre-badge">${escH(t('preBadge'))} · ${escH(t('preDays'))}</span>` : ''}
           <div class="name">${displayName}</div>
-          <div class="opts">${t('sizeWord')} ${escH(String(item.size == null ? '' : item.size))} · ${escH(String(item.colorName == null ? '' : item.colorName))}</div>
+          <div class="opts">${t('sizeWord')} ${escH(String(item.size == null ? '' : item.size))} · ${escH(cartColorLabel(item))}</div>
           <div class="ci-row"><div class="price">${oldP > item.price ? `<span class="old">${fmt(oldP * item.qty)}</span>` : ''}${fmt(item.price * item.qty)}</div>
           <div class="qty-ctl"><button type="button" onclick="cartQty(${idx},-1)" ${item.qty <= 1 ? 'disabled' : ''} aria-label="−1">−</button><span>${item.qty}</span><button type="button" onclick="cartQty(${idx},1)" aria-label="+1">+</button></div></div>
           ${badNote}
@@ -6371,7 +6380,7 @@ function selectBtsBranch(branch){
 
 function fmtUzPhone(el, focusOnly){
   let d = (el.value || '').replace(/\D/g,'');
-  if (d.startsWith('998')) d = d.slice(3);
+  while (d.startsWith('998') && d.length > 9) d = d.slice(3); // вставили «+998 90 …» или «998998…» — убираем код страны
   d = d.slice(0,9);
   if (focusOnly && !d){ el.value = '+998 '; return; }
   if (!d){ el.value = ''; return; }
@@ -6513,7 +6522,7 @@ function renderPreBox(){
     const pr = products.find(x => x.id === it.productId);
     const nm = pr ? getTranslatedProductName(pr) : it.name;
     const img = it.image ? `background-image:url('${String(it.image).replace(/'/g, '%27')}')` : '';
-    return `<div class="pre-item"><div class="pi-img" style="${img}"></div><div><span class="pre-badge">${escH(t('preBadge'))}</span><b>${escH(nm)}</b><small>${escH(String(it.size == null ? '' : it.size))}${it.colorName ? ' · ' + escH(it.colorName) : ''} · ${it.qty} ${escH(t('pcsWord'))} · ${fmt(preLineSum(it))}</small></div></div>`;
+    return `<div class="pre-item"><div class="pi-img" style="${img}"></div><div><span class="pre-badge">${escH(t('preBadge'))}</span><b>${escH(nm)}</b><small>${escH(String(it.size == null ? '' : it.size))}${it.colorName ? ' · ' + escH(cartColorLabel(it)) : ''} · ${it.qty} ${escH(t('pcsWord'))} · ${fmt(preLineSum(it))}</small></div></div>`;
   }).join('');
   const preDep = depositOf(ct.preSum);
   box.innerHTML = `
@@ -6948,7 +6957,7 @@ function finalizeOrder(phone, branch){
   (stockItems.length ? decrementStockForOrder(stockItems, orderRef, orderData) : orderRef.set(orderData)).then(() => {
     const orderId = orderRef.id;
     const payOnline = ONLINE_PAY_METHODS.includes(selectedPayMethod) && orderId;
-    const _custNote = workerNotify('customer', buildOrderNotifyText(orderItems, total, branch) + (pre ? `\n\n🕓 ${t('preBadge')}: ${t(mixed ? 'preNowMix' : 'preDep')} — ${fmt(deposit)}, ${t(mixed ? 'preLaterMix' : 'preBal')} — ${fmt(total - deposit)}` : ''));
+    const _custNote = workerNotify('order', '', { orderId }); // текст «заказ оформлен» бот собирает сам из заказа в базе
     cart = []; updateCartBadge(); setPreMode(false);
     clearPromo(true);
     document.getElementById('phoneInput').value = '';
@@ -7728,14 +7737,15 @@ const orbN = () => Math.max(1, orb.length);
 const orbWrap = i => ((Math.round(i) % orbN()) + orbN()) % orbN();      // индекс товара
 const orbDelta = (i, p) => { const n = orbN(); let d = (i - p) % n; if (d > n / 2) d -= n; if (d < -n / 2) d += n; return d; }; // кратчайшее смещение по кольцу
 function buildOrbit(){
-  const ob = document.getElementById('nxOrbit'); if (ob) ob.classList.toggle('wait', !window.NXHOME_READY || !products.length);
+  const ob = document.getElementById('nxOrbit'); if (ob) ob.classList.toggle('wait', !window.NXHOME_READY || (!products.length && !(typeof loaderFlags !== 'undefined' && loaderFlags.products)));
   if (!window.NXHOME_READY) return; // пока не пришли настройки главной — орбиту не строим, иначе мелькают товары не из админки
   const H = window.NXHOME || {}, chosen = (H.orbit || []).map(id => products.find(p => p.id === id)).filter(Boolean);
-  const list = chosen.length ? chosen.slice(0, ORBIT_MAX) : products.filter(inStockN).slice(0, ORBIT_MAX);
+  const _inSt = products.filter(inStockN); const list = chosen.length ? chosen.slice(0, ORBIT_MAX) : (_inSt.length ? _inSt : products).slice(0, ORBIT_MAX); // всё закончилось — показываем вещи под заказ
   const sig = lang + '|' + list.map(p => p.id + (p.image || '') + (p.showcaseImage || '') + (p.name || '')).join('|');
   if (sig === buildOrbit._sig) return; buildOrbit._sig = sig;
   orb = list; const box = $('nxOrbit'); if (!box) return;
   if (!orb.length){ $('nxTitle').innerHTML = '<span>milaisss</span>'; $('nxIdx').textContent = ''; $('nxMeta').textContent = ''; $('nxPrice').textContent = ''; $('nxSizes').style.visibility = 'hidden'; }
+  { const mb = $('nxMore'); if (mb) mb.style.visibility = orb.length ? '' : 'hidden'; } // пустой каталог — кнопку «Купить» не показываем
   box.querySelectorAll('.nx-item').forEach(e => e.remove());
   orb.forEach((p, i) => { const el = document.createElement('div'); const html = picHTML(p); el.className = 'nx-item' + (html.includes('blend') ? ' blend' : ''); el.dataset.i = i; el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-label', nameOf(p)); el.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); if (i === active) openProduct(p.id); else goTo(i); } }; el.innerHTML = html + '<i></i>'; box.appendChild(el); });
   target = pos = Math.min(Math.floor(orb.length / 2), orb.length - 1); active = -1;

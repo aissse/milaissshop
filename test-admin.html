@@ -111,7 +111,7 @@
   .topbar .logo{ font-size:26px; }
   .tabs{ display:flex; gap:8px; overflow-x:auto; padding:0 20px 16px; scrollbar-width:none; }
   .tabs::-webkit-scrollbar{ display:none; }
-  .tab{ flex:0 0 auto; padding:8px 14px; border-radius:100px; font-size:12px; font-weight:700; background:#fff; border:1px solid var(--line); color:var(--maroon-dark); cursor:pointer; white-space:nowrap; }
+  .tab{ flex:0 0 auto; padding:8px 14px; border-radius:100px; font-size:12px; font-weight:700; background:var(--bg, #fff); border:1px solid var(--line); color:var(--maroon-dark); cursor:pointer; white-space:nowrap; }
   .tab.active{ background:var(--maroon); color:#fff; border-color:var(--maroon); }
   .tab-panel{ display:none; }
   .tab-panel.active{ display:block; animation: adminTabFade .32s ease; }
@@ -169,7 +169,7 @@
 </div>
 
 <div id="adminWrap" style="display:none;">
-  <div class="topbar"><div class="logo">milaisss</div><button class="btn" style="position:absolute; right:0; padding:6px 14px; font-size:12px;" onclick="adminLogout()">Выйти</button></div>
+  <div class="topbar"><div class="logo">milaisss</div><button class="btn" style="position:absolute; left:0; width:auto; margin-top:0; padding:6px 14px; font-size:12px;" onclick="adminLogout()">Выйти</button></div>
   <div class="test-banner">🧪 ТЕСТОВАЯ АДМИНКА — товары и фото отсюда видны только на milaisss.com/test.html. Основной сайт не меняется.</div>
   <div class="tabs">
     <div class="tab active" data-tab="products" onclick="switchTab('products')">Товары (тест)</div>
@@ -180,7 +180,7 @@
     <div class="tab" data-tab="delivery" onclick="switchTab('delivery')">Доставка</div>
     <div class="tab" data-tab="promo" onclick="switchTab('promo')">Промокоды</div>
     <div class="tab" data-tab="accounting" onclick="switchTab('accounting')">Учёт</div>
-    <div class="tab" data-tab="finance" onclick="switchTab('finance')">Реквизиты</div>
+    <div class="tab" data-tab="finance" onclick="switchTab('finance')">Реквизиты (не используется)</div>
     <div class="tab" data-tab="subscribers" onclick="switchTab('subscribers')">Подписки</div>
     <div class="tab" data-tab="analytics" onclick="switchTab('analytics')">Аналитика</div>
     <div class="tab" data-tab="design" onclick="switchTab('design')">Оформление</div>
@@ -209,7 +209,7 @@
 
       <div class="card">
         <h1>Орбита (первый экран)</h1>
-        <div class="hint">Отметьте до 7 товаров — в том порядке, в каком отмечаете. Если ничего не отмечено — берутся первые 7 в наличии.</div>
+        <div class="hint">Отметьте до 7 товаров — в том порядке, в каком отмечаете. Если ничего не отмечено — берутся первые 10 в наличии. Скрытые товары на сайте не появятся.</div>
         <div id="hmOrbit" class="hm-pick"></div>
       </div>
 
@@ -273,7 +273,7 @@
             <input type="search" id="orderPhoneSearch" inputmode="tel" autocomplete="off" placeholder="Например 90 123 45 67" oninput="filterAndRenderOrders()" style="flex:1;">
             <button type="button" class="btn secondary" style="margin-top:0; flex:none; width:auto; padding:0 14px;" onclick="clearPhoneSearch()">✕</button>
           </div>
-          <div class="hint" style="margin-top:4px;">Можно вводить с +998 или без, с пробелами или без. Ищет по всем заказам за всё время — фильтр дат и вкладки не мешают.</div>
+          <div class="hint" style="margin-top:4px;">Можно вводить с +998 или без, с пробелами или без. Ищет по заказам за последние 180 дней — фильтр дат и вкладки не мешают.</div>
         </div>
         <div class="row" style="margin-bottom:10px;">
           <button type="button" class="btn secondary" style="margin-top:0;" onclick="setDateRange('today')">Сегодня</button>
@@ -368,6 +368,7 @@
     <div class="tab-panel" id="tab-finance">
       <div class="card">
         <h1>Реквизиты для приёма оплаты</h1>
+        <div class="hint" style="color:#7a1c2b; font-weight:700;">⚠️ Сейчас не используется: оплата на сайте только через Uzum и Click, эти реквизиты покупатели не видят.</div>
 
         <label>Uzum Bank — номер для перевода</label>
         <input type="text" id="f_paymePhone" placeholder="+998 90 123 45 67" onchange="saveSetting('paymentPaymeInfo', this.value)">
@@ -855,6 +856,7 @@ function syncColorSizeFields(suf){
 }
 
 function addColorRow(containerId, data, suf){
+  { const box = document.getElementById(containerId); if (box && box.children.length >= 12){ if (!data) alert('Не больше 12 цветов у одного товара'); return; } } // больше 12 — база не даст покупателю оформить заказ
   data = data || { name: '', hex: '#8a8479', images: [], nameTranslations: {}, sizeStocks: {} };
   const tr = data.nameTranslations || {};
   const trStr = JSON.stringify(tr); // переводы цвета храним как JSON (запятые в названии больше не ломают перевод)
@@ -1079,7 +1081,9 @@ function editProduct(id, p){
   document.getElementById(`f_price_${suf}`).value = p.price || '';
   document.getElementById(`f_discount_${suf}`).value = p.discount || '';
   updateDiscPreview(suf);
-  document.getElementById(`f_ikpu_${suf}`).value = IKPU_LIST.some(x => x.code === p.ikpu) ? p.ikpu : (p.ikpu ? '' : (IKPU_DEFAULT_BY_TYPE[suf] || ''));
+  { const sel = document.getElementById(`f_ikpu_${suf}`); // код ИКПУ не из списка не теряем — добавляем его отдельной строкой
+    if (p.ikpu && !IKPU_LIST.some(x => x.code === p.ikpu) && sel && ![...sel.options].some(o => o.value === p.ikpu)){ const o = document.createElement('option'); o.value = p.ikpu; o.textContent = 'Свой код · ' + p.ikpu; sel.appendChild(o); }
+    sel.value = p.ikpu || IKPU_DEFAULT_BY_TYPE[suf] || ''; }
   document.getElementById(`f_image_${suf}`).value = p.image || '';
   document.getElementById(`f_showcase_${suf}`).value = p.showcaseImage || '';
 
@@ -1995,7 +1999,7 @@ function renderPromos(){
       </div>
       <div class="oline">Скидка: <b>${escH(promoValueText(p))}</b> · до ${escH(promoDateRu(p.validUntil))} включительно</div>
       <div class="oline">Оплаченных заказов с этим кодом: ${promoUses(p.code)}</div>
-      <div class="row">
+      <div class="row" style="flex-wrap:wrap;">
         <button type="button" class="btn secondary" style="margin-top:8px;" onclick="editPromo('${c}')">Изменить</button>
         <button type="button" class="btn secondary" style="margin-top:8px;" onclick="togglePromo('${c}')">${p.active === false ? 'Включить' : 'Выключить'}</button>
         <button type="button" class="btn secondary" style="margin-top:8px; background:#8a2020;" onclick="deletePromo('${c}')">Удалить</button>
@@ -2015,7 +2019,8 @@ async function savePromo(){
   if (validUntil < promoToday() && !confirm('Эта дата уже прошла — код сразу будет «истёкшим». Сохранить всё равно?')) return;
   const btn = document.getElementById('promoSaveBtn'); btn.disabled = true;
   try{
-    await db.collection('promo_codes').doc(code).set({ code, type, value, validUntil, active: true, updatedAt: Date.now() });
+    const _prev = (typeof promoList !== 'undefined' ? promoList : []).find(x => x.code === code); // при изменении не включаем выключенный код сам
+    await db.collection('promo_codes').doc(code).set({ code, type, value, validUntil, active: _prev ? _prev.active !== false : true, updatedAt: Date.now() });
     adminToast(`Промокод ${code} сохранён ✓`);
     ['promoCodeIn', 'promoValueIn', 'promoUntilIn'].forEach(id => document.getElementById(id).value = '');
   }catch(e){
@@ -2191,8 +2196,8 @@ function filterAndRenderOrders(){
   const paidList = orders.filter(isPaidOrder), otherList = orders.filter(o => !isPaidOrder(o));
   const tabs = document.getElementById('ordersTabs');
   tabs.innerHTML = `
-    <button type="button" class="btn ${ordersView === 'paid' ? '' : 'secondary'}" style="margin-top:0; flex:1;" data-ov="paid">✅ Оплаченные (${paidList.length})</button>
-    <button type="button" class="btn ${ordersView === 'other' ? '' : 'secondary'}" style="margin-top:0; flex:1;" data-ov="other">Не оплаченные, отмены, тесты (${otherList.length})</button>`;
+    <button type="button" class="btn ${ordersView === 'paid' ? '' : 'secondary'}" style="margin-top:0; flex:1 1 160px; min-width:0;" data-ov="paid">✅ Оплаченные (${paidList.length})</button>
+    <button type="button" class="btn ${ordersView === 'other' ? '' : 'secondary'}" style="margin-top:0; flex:1 1 160px; min-width:0;" data-ov="other">Не оплаченные, отмены, тесты (${otherList.length})</button>`;
   tabs.querySelectorAll('[data-ov]').forEach(b => { b.onclick = () => { ordersView = b.dataset.ov; filterAndRenderOrders(); }; });
   orders = ordersView === 'paid' ? paidList : otherList;
   document.getElementById('ordersCount').textContent = `Заказов: ${orders.length}`;
@@ -2665,7 +2670,7 @@ function hmOpts(sel){ return '<option value="">— не выбрано —</opti
 function hmImgField(label, val, onch){ return `<label>${label}</label><input type="url" placeholder="https://...png" value="${hmEsc(val || '')}" onchange="${onch}">${hmUrl(val) ? `<img class="hm-prev" src="${hmEsc(val)}" alt="">` : ''}`; }
 function hmRender(){
   const ob = document.getElementById('hmOrbit');
-  ob.innerHTML = hmProducts.map(p => { const i = HM.orbit.indexOf(p.id); return `<label class="hm-chip ${i >= 0 ? 'on' : ''}"><input type="checkbox" ${i >= 0 ? 'checked' : ''} onchange="hmToggleOrbitIdx(${hmProducts.indexOf(p)}, this.checked)">${i >= 0 ? `<b>${i + 1}</b>` : ''}${hmEsc(p.name || p.id)}</label>`; }).join('') || '<div class="hint">Сначала скопируйте товары с основного сайта (кнопка выше) или добавьте товар во вкладке «Товары».</div>';
+  ob.innerHTML = hmProducts.map(p => { const i = HM.orbit.indexOf(p.id); return `<label class="hm-chip ${i >= 0 ? 'on' : ''}"><input type="checkbox" ${i >= 0 ? 'checked' : ''} onchange="hmToggleOrbitIdx(${hmProducts.indexOf(p)}, this.checked)">${i >= 0 ? `<b>${i + 1}</b>` : ''}${hmEsc(p.name || p.id)}${p.hidden ? ' <i style="opacity:.6">(скрыт)</i>' : ''}</label>`; }).join('') || '<div class="hint">Сначала скопируйте товары с основного сайта (кнопка выше) или добавьте товар во вкладке «Товары».</div>';
   document.getElementById('hmLooks').innerHTML = HM.looks.map((l, li) => `
     <div class="hm-box">
       <div class="hm-row"><b>Образ ${li + 1}</b><button type="button" class="btn secondary" style="padding:4px 10px;font-size:12px" onclick="hmDelLook(${li})">Удалить</button></div>
