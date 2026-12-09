@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+
 <meta charset="UTF-8">
+<script>/* защита от «кликджекинга»: сайт нельзя встроить в чужую страницу (кроме Telegram Mini App) */
+try{ if (window.top !== window.self && !/tgWebApp/.test(location.hash + location.search) && !/(^|\.)telegram\.org$/.test((location.ancestorOrigins && location.ancestorOrigins[0] || '').replace(/^https?:\/\//, ''))) window.top.location = window.self.location.href; }catch(e){ document.documentElement.style.display = 'none'; }</script>
 <meta name="viewport" id="vpMeta" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
@@ -2262,7 +2265,7 @@
 <script>
 /* ---------- auto cache-buster: reloads instantly if a newer version exists ---------- */
 (function(){
-  const CURRENT_VERSION = "20261206-230";
+  const CURRENT_VERSION = "20261209-231";
   try {
     fetch('./version.txt?t=' + Date.now(), { cache: 'no-store' })
       .then(r => r.ok ? r.text() : null)

@@ -1057,7 +1057,7 @@ async function saveProduct(type){
     console.error('save product', err);
     const code = (err && (err.code || err.message)) ? String(err.code || err.message).slice(0,160) : 'неизвестная ошибка';
     let hint = 'проверь интернет';
-    if (/permission-denied/.test(code)) hint = 'нет доступа: выйди из админки и войди заново (почта milaisss.shop@gmail.com)';
+    if (/permission-denied/.test(code)) hint = 'нет доступа: выйди из админки и войди заново';
     else if (/invalid-argument|too large|exceeds|size/i.test(code)) hint = 'слишком большой товар (фото вставлено файлом?). Используй ссылку на фото';
     else if (/unauthenticated/.test(code)) hint = 'сессия истекла: войди в админку заново';
     alert('Не удалось сохранить товар: ' + hint + '\n\n[' + code + ']');
