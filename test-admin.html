@@ -677,6 +677,7 @@ function adminLogout(){ auth.signOut().then(() => location.reload()); }
 function switchTab(name){
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${name}`));
+  if (name === 'promo' && !window._promosLoaded){ window._promosLoaded = true; try{ loadPromos(); }catch(e){ console.warn('promos', e); } } // список промокодов раньше не загружался
 }
 
 let editingId = null;
