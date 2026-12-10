@@ -303,6 +303,7 @@
           <div style="flex:1;"><label>Тип скидки</label><select id="promoTypeIn"><option value="percent">% от суммы заказа</option><option value="fixed">сум (фиксированная)</option></select></div>
           <div style="flex:1;"><label>Действует до (включительно)</label><input type="date" id="promoUntilIn"></div>
         </div>
+        <label style="display:flex; gap:8px; align-items:center; margin:4px 0 10px; font-weight:600;"><input type="checkbox" id="promoOnceIn" checked style="width:auto;"> Один раз на покупателя (повторно этим кодом воспользоваться нельзя)</label>
         <button type="button" class="btn" id="promoSaveBtn" onclick="savePromo()">Сохранить промокод</button>
         <div class="hint" id="promoFormHint">Если такой код уже есть — он обновится.</div>
         <div id="promoAdminList" style="margin-top:16px;"><p class="hint">Загружаем…</p></div>
@@ -1998,6 +1999,7 @@ function renderPromos(){
         <div style="font-size:12px; font-weight:700; color:${color}; border:1px solid ${color}; border-radius:20px; padding:3px 10px;">${st}</div>
       </div>
       <div class="oline">Скидка: <b>${escH(promoValueText(p))}</b> · до ${escH(promoDateRu(p.validUntil))} включительно</div>
+      <div class="oline">${p.oncePerCustomer === true ? '🔒 Один раз на покупателя' : '♾ Можно использовать много раз'}</div>
       <div class="oline">Оплаченных заказов с этим кодом: ${promoUses(p.code)}</div>
       <div class="row" style="flex-wrap:wrap;">
         <button type="button" class="btn secondary" style="margin-top:8px;" onclick="editPromo('${c}')">Изменить</button>
@@ -2012,6 +2014,7 @@ async function savePromo(){
   const type = document.getElementById('promoTypeIn').value === 'fixed' ? 'fixed' : 'percent';
   const value = Math.round(Number(document.getElementById('promoValueIn').value));
   const validUntil = document.getElementById('promoUntilIn').value;
+  const oncePerCustomer = !!(document.getElementById('promoOnceIn') || {}).checked;
   if (!PROMO_RE.test(code)){ adminToast('Код: от 2 до 30 символов, только латиница, цифры, «-» и «_», без пробелов'); return; }
   if (type === 'percent' && !(value >= 1 && value <= 99)){ adminToast('Скидка в процентах — от 1 до 99'); return; }
   if (type === 'fixed' && !(value >= 1000)){ adminToast('Фиксированная скидка — от 1 000 сум'); return; }
@@ -2020,9 +2023,10 @@ async function savePromo(){
   const btn = document.getElementById('promoSaveBtn'); btn.disabled = true;
   try{
     const _prev = (typeof promoList !== 'undefined' ? promoList : []).find(x => x.code === code); // при изменении не включаем выключенный код сам
-    await db.collection('promo_codes').doc(code).set({ code, type, value, validUntil, active: _prev ? _prev.active !== false : true, updatedAt: Date.now() });
+    await db.collection('promo_codes').doc(code).set({ code, type, value, validUntil, oncePerCustomer, active: _prev ? _prev.active !== false : true, updatedAt: Date.now() });
     adminToast(`Промокод ${code} сохранён ✓`);
     ['promoCodeIn', 'promoValueIn', 'promoUntilIn'].forEach(id => document.getElementById(id).value = '');
+    const _once = document.getElementById('promoOnceIn'); if (_once) _once.checked = true;
   }catch(e){
     console.error(e); adminToast('Не удалось сохранить промокод: ' + (e && e.code || e));
   }finally{ btn.disabled = false; }
@@ -2033,6 +2037,7 @@ function editPromo(code){
   document.getElementById('promoTypeIn').value = p.type === 'fixed' ? 'fixed' : 'percent';
   document.getElementById('promoValueIn').value = p.value || '';
   document.getElementById('promoUntilIn').value = p.validUntil || '';
+  const _once = document.getElementById('promoOnceIn'); if (_once) _once.checked = p.oncePerCustomer === true;
   document.getElementById('promoCodeIn').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 async function togglePromo(code){
