@@ -309,6 +309,12 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   #checkoutFlow.pre-mode #shipTypeBlock, #checkoutFlow.pre-mode #promoField, #checkoutFlow.pre-mode #abroadBlock{ display:none !important; }
   .pre-item{ display:flex; gap:12px; align-items:center; }
   .pre-list{ display:flex; flex-direction:column; gap:10px; }
+  .pre-ship{ margin-top:12px; display:grid; gap:8px; }
+  .pre-ship > b{ font-size:12.5px; }
+  .pre-ship label{ display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border-radius:12px; background:var(--stone); cursor:pointer; font-size:12.5px; line-height:1.4; border:1.5px solid transparent; }
+  .pre-ship label:has(input:checked){ border-color:var(--accent-strong, var(--orange)); }
+  .pre-ship input{ margin:2px 0 0; accent-color:var(--accent-strong, var(--orange)); flex-shrink:0; }
+  .pre-ship small{ display:block; color:var(--muted); font-size:11.5px; }
   .pre-mix{ margin-top:12px; padding:9px 12px; border-radius:12px; background:var(--stone); font-size:12.5px; line-height:1.45; }
   .pre-item .pi-img{ width:58px; height:58px; border-radius:12px; background:var(--stone) center/cover no-repeat; flex-shrink:0; }
   .pre-item b{ display:block; font-size:14px; line-height:1.3; } .pre-item small{ font-size:12px; color:var(--muted); }
@@ -3055,35 +3061,35 @@ const STR_PREORDER = {
 Object.keys(STR_PREORDER).forEach(l => Object.assign(STR[l], STR_PREORDER[l]));
 /* Предзаказ в корзине: можно вместе с товарами в наличии и несколько предзаказов сразу */
 const STR_PRECART = {
-  ru:{ preNowInStock:"Часть предзаказа появилась в наличии — сумма обновлена, проверьте и нажмите ещё раз", preMixShipped:"Товары в наличии отправлены, предзаказ — когда приедет.", preCart:"В корзину · предзаказ", preAdded:"Добавлено в корзину — предзаказ", preNeedSize:"Выберите размер", preMaxQty:"Не больше {n} шт одной вещи в предзаказе",
+  ru:{ preMixPaid:"Товары в наличии ({sum}) оплачиваются сейчас полностью.", preShipQ:"Как отправить заказ?", preShipNow:"Сразу то, что есть в наличии", preShipNowSub:"Товары в наличии — за 2–5 дней, предзаказ — отдельно, когда приедет", preShipTogether:"Всё вместе одной посылкой", preShipTogetherSub:"Отправим, когда приедет предзаказ (20–25 дней)", preNowInStock:"Часть предзаказа появилась в наличии — сумма обновлена, проверьте и нажмите ещё раз", preMixShipped:"Товары в наличии отправлены, предзаказ — когда приедет.", preCart:"В корзину · предзаказ", preAdded:"Добавлено в корзину — предзаказ", preNeedSize:"Выберите размер", preMaxQty:"Не больше {n} шт одной вещи в предзаказе",
        preToPre:"Оформить как предзаказ", preDays:"20–25 дней",
        preNowMix:"К оплате сейчас", preLaterMix:"Доплата за предзаказ, когда приедет (70%)",
        preCartNote:"В корзине предзаказ: сейчас оплачиваете 30%, остальные 70% — когда товар приедет (20–25 дней).",
        preCartNoteMix:"Товары в наличии оплачиваются полностью и отправляются сразу. За предзаказ — сейчас 30%, остальные 70% — когда товар приедет (20–25 дней).",
        preMixInStock:"Товары в наличии ({sum}) оплачиваются полностью и отправляются сразу.", prePayMixBtn:"Оплатить",
        preMixShip:"Товары в наличии отправляем сразу, предзаказ — когда приедет.", prePayBalanceMix:"Доплатить за предзаказ" },
-  uz:{ preNowInStock:"Oldindan buyurtmaning bir qismi mavjud bo‘ldi — summa yangilandi, tekshirib, yana bosing", preMixShipped:"Mavjud mahsulotlar yuborildi, oldindan buyurtma — kelganda.", preCart:"Savatga · oldindan buyurtma", preAdded:"Savatga qo‘shildi — oldindan buyurtma", preNeedSize:"O‘lchamni tanlang", preMaxQty:"Oldindan buyurtmada bitta kiyimdan {n} tadan ko‘p emas",
+  uz:{ preMixPaid:"Mavjud mahsulotlar ({sum}) hozir to‘liq to‘lanadi.", preShipQ:"Buyurtmani qanday yuboraylik?", preShipNow:"Mavjudlarini darhol", preShipNowSub:"Mavjud mahsulotlar — 2–5 kunda, oldindan buyurtma — kelganda alohida", preShipTogether:"Hammasini bitta posilkada", preShipTogetherSub:"Oldindan buyurtma kelganda yuboramiz (20–25 kun)", preNowInStock:"Oldindan buyurtmaning bir qismi mavjud bo‘ldi — summa yangilandi, tekshirib, yana bosing", preMixShipped:"Mavjud mahsulotlar yuborildi, oldindan buyurtma — kelganda.", preCart:"Savatga · oldindan buyurtma", preAdded:"Savatga qo‘shildi — oldindan buyurtma", preNeedSize:"O‘lchamni tanlang", preMaxQty:"Oldindan buyurtmada bitta kiyimdan {n} tadan ko‘p emas",
        preToPre:"Oldindan buyurtma qilish", preDays:"20–25 kun",
        preNowMix:"Hozir to‘lanadi", preLaterMix:"Oldindan buyurtma uchun qolgan to‘lov, kelganda (70%)",
        preCartNote:"Savatda oldindan buyurtma bor: hozir 30% to‘laysiz, qolgan 70% — mahsulot kelganda (20–25 kun).",
        preCartNoteMix:"Mavjud mahsulotlar to‘liq to‘lanadi va darhol yuboriladi. Oldindan buyurtma uchun — hozir 30%, qolgan 70% — mahsulot kelganda (20–25 kun).",
        preMixInStock:"Mavjud mahsulotlar ({sum}) to‘liq to‘lanadi va darhol yuboriladi.", prePayMixBtn:"To‘lash",
        preMixShip:"Mavjud mahsulotlarni darhol yuboramiz, oldindan buyurtmani — kelganda.", prePayBalanceMix:"Oldindan buyurtma uchun to‘lash" },
-  tr:{ preNowInStock:"Ön siparişin bir kısmı stoğa girdi — tutar güncellendi, kontrol edip tekrar dokunun", preMixShipped:"Stoktaki ürünler gönderildi, ön sipariş geldiğinde.", preCart:"Sepete · ön sipariş", preAdded:"Sepete eklendi — ön sipariş", preNeedSize:"Beden seçin", preMaxQty:"Ön siparişte bir üründen en fazla {n} adet",
+  tr:{ preMixPaid:"Stoktaki ürünler ({sum}) şimdi tamamen ödenir.", preShipQ:"Siparişi nasıl gönderelim?", preShipNow:"Stoktakileri hemen", preShipNowSub:"Stoktaki ürünler 2–5 günde, ön sipariş geldiğinde ayrıca", preShipTogether:"Hepsi tek pakette", preShipTogetherSub:"Ön sipariş gelince göndeririz (20–25 gün)", preNowInStock:"Ön siparişin bir kısmı stoğa girdi — tutar güncellendi, kontrol edip tekrar dokunun", preMixShipped:"Stoktaki ürünler gönderildi, ön sipariş geldiğinde.", preCart:"Sepete · ön sipariş", preAdded:"Sepete eklendi — ön sipariş", preNeedSize:"Beden seçin", preMaxQty:"Ön siparişte bir üründen en fazla {n} adet",
        preToPre:"Ön sipariş olarak ver", preDays:"20–25 gün",
        preNowMix:"Şimdi ödenecek", preLaterMix:"Ön sipariş için kalan ödeme, gelince (%70)",
        preCartNote:"Sepette ön sipariş var: şimdi %30 ödersiniz, kalan %70 ürün geldiğinde (20–25 gün).",
        preCartNoteMix:"Stoktaki ürünlerin tamamı ödenir ve hemen gönderilir. Ön sipariş için şimdi %30, kalan %70 ürün geldiğinde (20–25 gün).",
        preMixInStock:"Stoktaki ürünler ({sum}) tamamen ödenir ve hemen gönderilir.", prePayMixBtn:"Öde",
        preMixShip:"Stoktaki ürünleri hemen gönderiyoruz, ön siparişi geldiğinde.", prePayBalanceMix:"Ön sipariş için öde" },
-  az:{ preNowInStock:"Öncədən sifarişin bir hissəsi mövcud oldu — məbləğ yeniləndi, yoxlayıb yenidən toxunun", preMixShipped:"Mövcud məhsullar göndərildi, öncədən sifariş — gələndə.", preCart:"Səbətə · öncədən sifariş", preAdded:"Səbətə əlavə olundu — öncədən sifariş", preNeedSize:"Ölçü seçin", preMaxQty:"Öncədən sifarişdə bir məhsuldan {n} ədəddən çox olmaz",
+  az:{ preMixPaid:"Mövcud məhsullar ({sum}) indi tam ödənilir.", preShipQ:"Sifarişi necə göndərək?", preShipNow:"Mövcud olanları dərhal", preShipNowSub:"Mövcud məhsullar 2–5 günə, ön sifariş gələndə ayrıca", preShipTogether:"Hamısı bir bağlamada", preShipTogetherSub:"Ön sifariş gələndə göndəririk (20–25 gün)", preNowInStock:"Öncədən sifarişin bir hissəsi mövcud oldu — məbləğ yeniləndi, yoxlayıb yenidən toxunun", preMixShipped:"Mövcud məhsullar göndərildi, öncədən sifariş — gələndə.", preCart:"Səbətə · öncədən sifariş", preAdded:"Səbətə əlavə olundu — öncədən sifariş", preNeedSize:"Ölçü seçin", preMaxQty:"Öncədən sifarişdə bir məhsuldan {n} ədəddən çox olmaz",
        preToPre:"Öncədən sifariş et", preDays:"20–25 gün",
        preNowMix:"İndi ödəniləcək", preLaterMix:"Öncədən sifariş üçün qalan ödəniş, gələndə (70%)",
        preCartNote:"Səbətdə öncədən sifariş var: indi 30% ödəyirsiniz, qalan 70% — məhsul gələndə (20–25 gün).",
        preCartNoteMix:"Mövcud məhsullar tam ödənilir və dərhal göndərilir. Öncədən sifariş üçün — indi 30%, qalan 70% — məhsul gələndə (20–25 gün).",
        preMixInStock:"Mövcud məhsullar ({sum}) tam ödənilir və dərhal göndərilir.", prePayMixBtn:"Ödə",
        preMixShip:"Mövcud məhsulları dərhal göndəririk, öncədən sifarişi — gələndə.", prePayBalanceMix:"Öncədən sifariş üçün ödə" },
-  en:{ preNowInStock:"Part of your pre-order is now in stock — the amount was updated, please check and tap again", preMixShipped:"In-stock items have been shipped, the pre-order — when it arrives.", preCart:"Add to cart · pre-order", preAdded:"Added to cart — pre-order", preNeedSize:"Choose a size", preMaxQty:"Up to {n} pcs of one item per pre-order",
+  en:{ preMixPaid:"In-stock items ({sum}) are paid in full now.", preShipQ:"How should we ship your order?", preShipNow:"Ship in-stock items now", preShipNowSub:"In-stock items in 2–5 days, the pre-order separately when it arrives", preShipTogether:"Everything together in one parcel", preShipTogetherSub:"We ship when the pre-order arrives (20–25 days)", preNowInStock:"Part of your pre-order is now in stock — the amount was updated, please check and tap again", preMixShipped:"In-stock items have been shipped, the pre-order — when it arrives.", preCart:"Add to cart · pre-order", preAdded:"Added to cart — pre-order", preNeedSize:"Choose a size", preMaxQty:"Up to {n} pcs of one item per pre-order",
        preToPre:"Make it a pre-order", preDays:"20–25 days",
        preNowMix:"To pay now", preLaterMix:"Pre-order remainder, on arrival (70%)",
        preCartNote:"Your cart has a pre-order: you pay 30% now and the remaining 70% when the item arrives (20–25 days).",
@@ -6471,7 +6477,8 @@ const PREORDER_PERCENT = 30;
 const PRE_WAIT = 'Предзаказ: ждём поступления', PRE_ARRIVED = 'Прибыл, ждём доплату';
 const BALANCE_WINDOW_MS = 3 * 24 * 60 * 60 * 1000;
 const depositOf = total => Math.round((Number(total) || 0) * PREORDER_PERCENT / 100);
-const PRE_MAX_QTY = 5;   // одной позиции предзаказа — не больше 5 шт
+const PRE_MAX_QTY = 5;
+let preShipMode = 'now'; // смешанный заказ: 'now' — товары в наличии сразу, 'together' — всё вместе, когда приедет предзаказ   // одной позиции предзаказа — не больше 5 шт
 /* Корзина может содержать и товары в наличии, и предзаказ (позиции с pre: true).
    Сейчас платится: товары в наличии — полностью, предзаказ — 30%. Доплата — 70% от предзаказа.
    Та же формула — в платёжном воркере и в админке (orderDeposit). */
@@ -6545,7 +6552,11 @@ function renderPreBox(){
   const preDep = depositOf(ct.preSum);
   box.innerHTML = `
     <div class="pre-list">${rows}</div>
-    ${ct.mixed ? `<div class="pre-mix">${escH(t('preMixInStock')).replace('{sum}', fmt(ct.total - ct.preSum))}</div>` : ''}
+    ${ct.mixed ? `<div class="pre-mix">${escH(t('preMixPaid')).replace('{sum}', fmt(ct.total - ct.preSum))}</div>
+    <div class="pre-ship" role="radiogroup"><b>${escH(t('preShipQ'))}</b>
+      <label><input type="radio" name="preShip" value="now" ${preShipMode === 'now' ? 'checked' : ''} onchange="preShipMode='now'"><span>${escH(t('preShipNow'))}<small>${escH(t('preShipNowSub'))}</small></span></label>
+      <label><input type="radio" name="preShip" value="together" ${preShipMode === 'together' ? 'checked' : ''} onchange="preShipMode='together'"><span>${escH(t('preShipTogether'))}<small>${escH(t('preShipTogetherSub'))}</small></span></label>
+    </div>` : ''}
     <div class="pre-sum"><div class="now"><small>${escH(t(ct.mixed ? 'preNowMix' : 'preNow'))}</small><b>${fmt(ct.now)}</b></div><div><small>${escH(t(ct.mixed ? 'preLaterMix' : 'preLater'))}</small><b>${fmt(ct.later)}</b></div></div>
     <div class="pre-terms"><b>${escH(t('preTitle'))}</b><ul>${t('preTerms').replace('{dep}', fmt(preDep))}</ul></div>
     <label class="pre-agree" id="preAgreeRow"><input type="checkbox" id="preAgree" onchange="document.getElementById('preAgreeRow').classList.remove('bad')"><span>${escH(t('preAgree'))}</span></label>`;
@@ -6957,6 +6968,8 @@ function finalizeOrder(phone, branch){
   const notifyChatId = '';
   const deposit = pre ? orderDeposit({ preorder: true, items: orderItems, total }) : 0;
   const mixed = pre && orderIsMixed({ preorder: true, items: orderItems });
+  const shipMode = mixed ? (preShipMode === 'together' ? 'together' : 'now') : '';
+  if (shipMode) text += shipMode === 'together' ? '\n📦 Отправка: всё вместе, когда приедет предзаказ' : '\n📦 Отправка: товары в наличии — сразу';
   if (pre) text += mixed
     ? `\n🕓 Оплата сейчас: ${fmtRu(deposit)} (товары в наличии полностью + ${PREORDER_PERCENT}% за предзаказ), доплата ${fmtRu(total - deposit)} при поступлении`
     : `\n🕓 Предзаказ: предоплата ${PREORDER_PERCENT}% — ${fmtRu(deposit)}, остаток ${fmtRu(total - deposit)} при поступлении`;
@@ -6966,7 +6979,8 @@ function finalizeOrder(phone, branch){
     btsBranch: branch, phone, paymentMethod: methodLabel, note: orderNote, source: detectSource(),
     status: 'Проверяется оплата', createdAt: Date.now(),
     lang, notifyChatId, ...promoFields, ...abroadFields,
-    ...(pre ? { preorder: true, depositPercent: PREORDER_PERCENT, deposit } : {})
+    ...(pre ? { preorder: true, depositPercent: PREORDER_PERCENT, deposit } : {}),
+    ...(shipMode ? { shipMode, note: ((shipMode === 'together' ? '📦 Отправить всё вместе' : '📦 Товары в наличии — сразу') + (orderNote ? ' · ' + orderNote : '')).slice(0, 340) } : {})
   };
   // проверка наличия, списание и запись заказа — одна транзакция по свежим данным сервера.
   // позиции предзаказа (pre: true) со склада не списываются — их нет в наличии
@@ -6976,7 +6990,7 @@ function finalizeOrder(phone, branch){
     const orderId = orderRef.id;
     const payOnline = ONLINE_PAY_METHODS.includes(selectedPayMethod) && orderId;
     const _custNote = workerNotify('order', '', { orderId }); // текст «заказ оформлен» бот собирает сам из заказа в базе
-    cart = []; updateCartBadge(); setPreMode(false);
+    cart = []; updateCartBadge(); setPreMode(false); preShipMode = 'now';
     clearPromo(true);
     document.getElementById('phoneInput').value = '';
     const _n2 = document.getElementById('orderNoteInput'); if (_n2) _n2.value = '';
