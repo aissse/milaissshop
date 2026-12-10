@@ -647,6 +647,9 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
 
   .shop-footer{ text-align:center; padding:30px 20px 40px; border-top:1px solid var(--line); }
   .footer-contacts{ font-size:12px; color:var(--muted); line-height:1.8; margin:12px 0; }
+  .footer-contacts a, .nx-foot .footer-contacts a{ display:inline; margin:0; padding:0; color:inherit; text-decoration:none; cursor:pointer; transition:color .2s ease, opacity .2s ease; }
+  .footer-contacts a:hover{ color:var(--orange); }
+  .nx-foot .footer-contacts a:hover{ color:#F4C9CF !important; }
   .footer-copy{ font-size:11px; color:var(--muted); }
   .legal-footer{ background:#111; padding:20px 20px 40px; display:flex; flex-wrap:wrap; gap:14px 20px; justify-content:center; }
   .legal-footer a{ color:var(--legalfooter-color, #fff); font-family:var(--legalfooter-font, inherit); font-size:12px; text-decoration:none; cursor:pointer; }
@@ -2265,7 +2268,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
 <script>
 /* ---------- auto cache-buster: reloads instantly if a newer version exists ---------- */
 (function(){
-  const CURRENT_VERSION = "20261209-232";
+  const CURRENT_VERSION = "20261211-233";
   try {
     fetch('./version.txt?t=' + Date.now(), { cache: 'no-store' })
       .then(r => r.ok ? r.text() : null)
@@ -3865,7 +3868,20 @@ function submitNewsletter(){
 }
 
 function renderFooterContacts(){
-  document.getElementById('footerContacts').innerHTML = shopContacts ? shopContacts.replace(/\n/g,'<br>') : '';
+  // каждая строка контактов — ссылка: WhatsApp открывает чат, Telegram — профиль, почта — письмо
+  const lines = String(shopContacts || '').split('\n').map(s => s.trim()).filter(Boolean);
+  document.getElementById('footerContacts').innerHTML = lines.map(line => {
+    const low = line.toLowerCase(), txt = escH(line);
+    if (/whats\s*app|ватсап|вотсап/.test(low)){
+      const num = line.replace(/\D/g, '');
+      if (num.length >= 9) return `<a href="https://wa.me/${num}?text=${encodeURIComponent(t('waHello'))}" target="_blank" rel="noopener">${txt}</a>`;
+    }
+    const tg = line.match(/@([A-Za-z0-9_]{4,})/);
+    if (/telegram|телеграм|t\.me/.test(low) && tg) return `<a href="https://t.me/${tg[1]}" target="_blank" rel="noopener">${txt}</a>`;
+    const em = line.match(/[^\s@]+@[^\s@]+\.[a-z]{2,}/i);
+    if (em) return `<a href="mailto:${escH(em[0])}">${txt}</a>`;
+    return txt;
+  }).join('<br>');
 }
 
 let blackDownItems = [];
