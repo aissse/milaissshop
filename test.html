@@ -1052,9 +1052,11 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .hero-slide .hero-btn{ background:none; border:0; border-bottom:1px solid #fff; border-radius:0; -webkit-backdrop-filter:none; backdrop-filter:none; padding:6px 2px; letter-spacing:.32em; text-shadow:0 1px 10px rgba(0,0,0,.4); }
   .hero-slide .hero-btn:active{ background:none; opacity:.7; }
   .search-pop .search-box input{ font-size:16px; }
-  .buybar .add-btn, .checkout-btn{ transition:color .25s cubic-bezier(.22,1,.36,1), opacity .25s cubic-bezier(.22,1,.36,1), transform .15s ease, background-color .25s ease; }
+  .buybar .add-btn, .checkout-btn, .nx-ls-go{ transition:color .25s cubic-bezier(.22,1,.36,1), opacity .25s cubic-bezier(.22,1,.36,1), transform .15s ease, background-color .25s ease, filter .2s ease, box-shadow .2s ease; -webkit-user-select:none; user-select:none; }
+  .checkout-btn:not(:disabled), .nx-ls-go:not(:disabled), .buybar .add-btn:not(:disabled){ cursor:pointer; }
+  /* наведение мышкой: кнопка заметно «оживает» — чуть светлее, приподнимается, появляется тень */
   @media (hover:hover){
-    .buybar .add-btn:not(:disabled):hover, .checkout-btn:not(:disabled):hover{ opacity:.88; }
+    .buybar .add-btn:not(:disabled):hover, .checkout-btn:not(:disabled):hover, .nx-ls-go:not(:disabled):hover{ opacity:1; filter:brightness(1.14); transform:translateY(-1px); box-shadow:0 8px 20px rgba(122,28,43,.28); }
   }
   .buybar .add-btn:not(:disabled):active, .checkout-btn:not(:disabled):active{ transform:scale(.97); opacity:.86; }
   .hero-slide .hero-btn{ position:relative; isolation:isolate; overflow:hidden; display:inline-flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,.85); border-radius:999px; padding:13px 28px; letter-spacing:.2em; text-shadow:none; cursor:pointer;
