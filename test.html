@@ -261,6 +261,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .color-dot.oos::after{ content:""; position:absolute; inset:-2px; border-radius:50%; background:linear-gradient(to top right, transparent 47%, #c0392b 48%, #c0392b 52%, transparent 53%); }
 
   .desc{ font-size:13px; line-height:1.6; color:var(--text-soft); margin-top:6px; }
+  #detailDesc{ white-space:pre-line; } /* абзацы и строки из описания в админке показываем как есть */
 
   .buybar{ padding:18px 20px 28px; display:flex; flex-wrap:wrap; gap:10px; }
   .buybar .add-btn{ width:auto; flex:1 1 0; min-width:0; padding:16px 10px; font-size:14px; line-height:1.2; }
