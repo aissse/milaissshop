@@ -117,6 +117,27 @@
   .tabs::-webkit-scrollbar{ display:none; }
   .tab{ flex:0 0 auto; padding:8px 14px; border-radius:100px; font-size:12px; font-weight:700; background:var(--bg, #fff); border:1px solid var(--line); color:var(--maroon-dark); cursor:pointer; white-space:nowrap; }
   .tab.active{ background:var(--maroon); color:#fff; border-color:var(--maroon); }
+  .subtabs{ display:none; gap:6px; overflow-x:auto; padding:0 20px 14px; scrollbar-width:none; }
+  .subtabs.on{ display:flex; }
+  .subtabs::-webkit-scrollbar{ display:none; }
+  .subtab{ flex:0 0 auto; padding:6px 12px; border-radius:100px; font-size:12px; font-weight:700; background:transparent; border:1px dashed var(--line); color:var(--maroon-dark); cursor:pointer; white-space:nowrap; }
+  .subtab.active{ border-style:solid; border-color:var(--maroon); background:rgba(122,28,43,.08); }
+  .auto-save{ display:inline-block; font-size:11px; font-weight:700; color:#1E6B3A; background:#E3F4E8; border-radius:999px; padding:2px 8px; margin:4px 0; }
+  .flt{ border:1px solid var(--line); border-radius:12px; margin-bottom:12px; }
+  .flt > summary{ cursor:pointer; padding:10px 14px; font-weight:800; font-size:13px; list-style:none; }
+  .flt > summary::-webkit-details-marker{ display:none; }
+  .flt > summary::after{ content:' ▾'; color:#888; }
+  .flt[open] > summary::after{ content:' ▴'; }
+  .flt > .flt-body{ padding:0 14px 12px; }
+  .prod-add{ display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px; }
+  .prod-add button{ width:auto !important; margin-top:0 !important; padding:8px 12px !important; }
+  #productFormWrap{ display:none; }
+  #productFormWrap.on{ display:block; }
+  .acts .del{ margin-left:14px; }
+  .prod-row{ flex-wrap:wrap; }
+  #prodList .prod-row .acts{ flex-basis:100%; justify-content:flex-end; gap:16px; padding-left:60px; }
+  #prodList .prod-row .acts span{ padding:4px 2px; }
+  input[type=search]{ width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid var(--line); border-radius:10px; font-size:14px; background:var(--bg,#fff); color:inherit; }
   .tab-panel{ display:none; }
   .tab-panel.active{ display:block; animation: adminTabFade .32s ease; }
   @keyframes adminTabFade{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:translateY(0); } }
@@ -175,29 +196,30 @@
 <div id="adminWrap" style="display:none;">
   <div class="topbar"><div class="logo">milaisss</div><button class="btn" style="position:absolute; left:0; width:auto; margin-top:0; padding:6px 14px; font-size:12px;" onclick="adminLogout()">Выйти</button></div>
   <div class="tabs">
-    <div class="tab active" data-tab="products" onclick="switchTab('products')">Товары</div>
-    <div class="tab" data-tab="reviews" onclick="switchTab('reviews')">Отзывы</div>
+    <div class="tab active" data-tab="delivery" onclick="switchTab('delivery')">📦 Заказы</div>
+    <div class="tab" data-tab="products" onclick="switchTab('products')">👟 Товары</div>
     <div class="tab" data-tab="stock" onclick="switchTab('stock')">Склад</div>
-    <div class="tab" data-tab="restock" onclick="switchTab('restock')">Ждут поступления <span id="restockBadge"></span></div>
-    <div class="tab" data-tab="delivery" onclick="switchTab('delivery')">Доставка</div>
     <div class="tab" data-tab="promo" onclick="switchTab('promo')">Промокоды</div>
-    <div class="tab" data-tab="accounting" onclick="switchTab('accounting')">Учёт</div>
-    <div class="tab" data-tab="finance" onclick="switchTab('finance')">Реквизиты (не используется)</div>
-    <div class="tab" data-tab="subscribers" onclick="switchTab('subscribers')">Подписки</div>
-    <div class="tab" data-tab="analytics" onclick="switchTab('analytics')">Аналитика</div>
-    <div class="tab" data-tab="design" onclick="switchTab('design')">Оформление</div>
-    <div class="tab" data-tab="home" onclick="switchTab('home')">Главная</div>
+    <div class="tab" data-tab="accounting" onclick="switchTab('accounting')">Деньги</div>
+    <div class="tab" data-tab="more" onclick="switchTab('more')">Ещё <span id="restockBadge"></span></div>
+    <div class="tab" data-tab="site" onclick="switchTab('site')">Сайт</div>
+    <div class="tab" data-tab="settings" onclick="switchTab('settings')">Настройки</div>
   </div>
+  <div class="subtabs" id="subtabs"></div>
 
   <div class="wrap">
 
-    <div class="tab-panel active" id="tab-products">
-      <div id="productFormCards"></div>
+    <div class="tab-panel" id="tab-products">
 
       <div class="card">
-        <h1>Список товаров</h1>
-        <button type="button" class="btn secondary" id="bulkTrBtn" style="margin:8px 0 6px;" onclick="translateAllProducts()">🌐 Перевести все товары автоматически</button>
-        <div class="hint" style="margin:0 0 10px;">Заполнит пустые переводы (en, uz, tr, az) у всех уже добавленных товаров: название, описание, политики, цвета. Переводы, которые ты писал вручную, не трогает. «Скрыть» — товар пропадёт из магазина, но все его данные останутся здесь.</div>
+        <h1>Товары</h1>
+        <div class="prod-add">
+          <button type="button" class="btn" onclick="openNewProduct('top')">+ Верх / аксессуар</button>
+          <button type="button" class="btn" onclick="openNewProduct('shoes')">+ Обувь</button>
+          <button type="button" class="btn" onclick="openNewProduct('bottom')">+ Низ</button>
+          <button type="button" class="btn" onclick="openNewProduct('set')">+ Двойка</button>
+        </div>
+        <input type="search" id="prodSearch" placeholder="🔎 Поиск товара по названию…" oninput="filterProdList()" style="margin-bottom:10px;">
         <div id="prodStockFilter" style="display:flex; gap:6px; margin:0 0 10px; flex-wrap:wrap;">
           <button type="button" class="btn secondary on" data-f="all" onclick="setProdStockFilter('all')" style="width:auto; padding:6px 12px;">Все</button>
           <button type="button" class="btn secondary" data-f="in" onclick="setProdStockFilter('in')" style="width:auto; padding:6px 12px;">✅ В наличии</button>
@@ -205,6 +227,14 @@
         </div>
         <style>#prodStockFilter button{ background:transparent; color:var(--maroon-dark, #4a1420); border:1px solid var(--line); } #prodStockFilter button.on{ background:var(--maroon, #7a1c2b); color:#fff; border-color:var(--maroon, #7a1c2b); } .stock-tag{ font-size:10px; font-weight:800; padding:2px 7px; border-radius:999px; margin-left:6px; vertical-align:1px; } .stock-tag.in{ background:#E3F4E8; color:#1E6B3A; } .stock-tag.out{ background:#F4ECE3; color:#8A5A1E; }</style>
         <div id="prodList"></div>
+        <details class="flt" style="margin-top:14px;"><summary>Переводы всех товаров</summary><div class="flt-body">
+        <button type="button" class="btn secondary" id="bulkTrBtn" style="margin:8px 0 6px;" onclick="translateAllProducts()">🌐 Перевести все товары автоматически</button>
+        <div class="hint" style="margin:0 0 10px;">Заполнит пустые переводы (en, uz, tr, az) у всех уже добавленных товаров: название, описание, политики, цвета. Переводы, которые ты писал вручную, не трогает. «Скрыть» — товар пропадёт из магазина, но все его данные останутся здесь.</div>
+        </div></details>
+      </div>
+      <div id="productFormWrap">
+        <button type="button" class="btn secondary" onclick="closeProductForm()" style="margin:0 0 10px;">✕ Закрыть форму</button>
+        <div id="productFormCards"></div>
       </div>
     </div>
 
@@ -292,15 +322,16 @@
     <div class="tab-panel" id="tab-restock">
       <div class="card">
         <h1>Ждут поступления</h1>
-        <p class="hint" style="margin-top:0;">Клиенты, которые нажали «Сообщить о поступлении» на закончившемся размере. Как только ты добавишь этот размер в наличие (в форме товара или на складе), клиентам автоматически уйдёт сообщение в Telegram со ссылкой на товар. Сообщения отправляются, пока открыта админка.</p>
+        <p class="hint" style="margin-top:0;">Клиенты, которые нажали «Сообщить о поступлении» на закончившемся размере. Как только ты добавишь этот размер в наличие (в форме товара или на складе), клиентам автоматически уйдёт сообщение в Telegram со ссылкой на товар. <b>Сообщения отправляются, только пока админка открыта.</b></p>
         <div id="restockList"><p class="hint">Загружаем…</p></div>
       </div>
     </div>
 
-    <div class="tab-panel" id="tab-delivery">
+    <div class="tab-panel active" id="tab-delivery">
       <div class="card">
-        <h1>Заказы и доставка</h1>
-        <p class="hint" style="margin-top:0;">Наличие товара списывается автоматически в момент оформления заказа покупателем — тебе не нужно ничего для этого делать. Статусы здесь — это только этапы доставки: меняй их по мере отправки заказа (Собирается → В пути → Доставлен), покупатель сразу увидит статус в своём профиле.</p>
+        <h1>Заказы</h1>
+        <details class="hint" style="margin-top:0;"><summary style="cursor:pointer;">Как это работает</summary>Наличие товара списывается автоматически в момент оформления заказа покупателем — тебе не нужно ничего для этого делать. Статусы здесь — это только этапы доставки: меняй их по мере отправки заказа (Собирается → В пути → Доставлен), покупатель сразу увидит статус в своём профиле.</details>
+        <details class="flt"><summary>🔎 Поиск по телефону и датам</summary><div class="flt-body">
         <div style="margin-bottom:12px;">
           <label for="orderPhoneSearch">🔎 Поиск по номеру клиента</label>
           <div style="display:flex; gap:8px; align-items:center;">
@@ -318,6 +349,7 @@
           <div><label>До</label><input type="date" id="dateTo" onchange="filterAndRenderOrders()"></div>
         </div>
         <button type="button" class="btn secondary" onclick="clearDateRange()">Сбросить фильтр</button>
+        </div></details>
         <div id="ordersTabs" style="display:flex; gap:8px; margin-top:14px;"></div>
         <div style="margin:14px 0; font-weight:700; font-size:14px;" id="ordersCount"></div>
         <div id="ordersAdminList"></div>
@@ -346,7 +378,7 @@
 
     <div class="tab-panel" id="tab-accounting">
       <div class="card">
-        <h1>Учёт: доходы и расходы</h1>
+        <h1>Деньги: доходы и расходы</h1>
         <p class="hint" style="margin-top:0;">В продажи попадают все заказы, кроме «Проверяется оплата». Себестоимость берётся из раздела ниже и фиксируется в момент, когда ты принимаешь заказ.</p>
         <div class="row" style="margin-bottom:10px;">
           <button type="button" class="btn secondary" style="margin-top:0;" onclick="setAccRange('today')">Сегодня</button>
@@ -400,7 +432,73 @@
       </div>
     </div>
 
-    <div class="tab-panel" id="tab-finance">
+    <div class="tab-panel" id="tab-settings">
+      <div class="card collapsible" id="card-hero">
+        <div class="card-header" onclick="toggleCard('card-hero')"><h1>Контакты сайта <span class="auto-save">сохраняется сразу ✓</span></h1><span class="card-chevron">▲</span></div>
+        <div class="card-body">
+        <label>Контакты для футера сайта (email, адрес — по одному на строке)</label>
+        <textarea id="f_shopContacts" rows="3" placeholder="hello@milaisss.uz&#10;Ташкент, Чиланзар" onchange="saveSetting('shopContacts', this.value)"></textarea>
+        </div>
+      </div>
+
+      <div class="card collapsible" id="card-social">
+        <div class="card-header" onclick="toggleCard('card-social')"><h1>Соцсети <span class="auto-save">сохраняется сразу ✓</span></h1><span class="card-chevron">▲</span></div>
+        <div class="card-body">
+        <label>WhatsApp Business — номер поддержки</label>
+        <input type="tel" id="f_whatsapp" placeholder="+998 90 123 45 67" onchange="saveSetting('whatsappNumber', this.value.replace(/[^0-9]/g, ''))">
+        <div class="hint" style="margin-bottom:12px;">Кнопка поддержки в магазине → «WhatsApp» откроет чат с этим номером. Пиши с кодом страны.</div>
+        <label>Telegram поддержки (username)</label>
+        <input type="text" id="f_tgSupport" placeholder="@milaisss_Support" onchange="saveSetting('telegramSupport', this.value.trim().replace(/^@/, ''))">
+        <div class="hint" style="margin-bottom:12px;">Кнопка поддержки → «Telegram» откроет чат с этим профилем. Пусто — @milaisss_Support.</div>
+        <label>Instagram (ссылка)</label>
+        <input type="url" id="f_instagram" placeholder="https://instagram.com/..." onchange="saveSocialLink('instagram', this.value)">
+        <label>TikTok (ссылка)</label>
+        <input type="url" id="f_tiktok" placeholder="https://tiktok.com/@..." onchange="saveSocialLink('tiktok', this.value)">
+        <label>Telegram-канал (ссылка)</label>
+        <input type="url" id="f_tgChannel" placeholder="https://t.me/milaisss" onchange="saveSocialLink('telegram', this.value.trim())">
+        <label>Скидка подписчикам Telegram, % (необязательно)</label>
+        <input type="number" id="f_tgDiscount" min="0" max="50" placeholder="10" onchange="saveSocialLink('tgDiscount', Math.max(0, Math.min(50, Math.round(Number(this.value) || 0))))">
+        <div class="hint" style="margin-bottom:12px;">Есть ссылка на канал — на главной вместо подписки по почте будет кнопка «Подписаться» в Telegram. Если указана скидка, там же будет «−10% на первый заказ для подписчиков»: создай такой промокод во вкладке «Промокоды» и опубликуй его в канале.</div>
+        <div class="hint">Иконки появятся внизу главной страницы магазина.</div>
+        </div>
+      </div>
+      <div class="card collapsible" id="card-bts">
+        <div class="card-header" onclick="toggleCard('card-bts')"><h1>Пункты выдачи БТС и доставка за рубеж</h1><span class="card-chevron">▲</span></div>
+        <div class="card-body">
+        <div id="btsTags"></div>
+        <div class="row" style="margin-top:10px;">
+          <input type="text" id="newBtsInput" placeholder="Адрес пункта БТС">
+        </div>
+        <button class="btn secondary" onclick="addBtsBranch()">+ Добавить пункт</button>
+        <div class="hint">Покупатель выберет ближайший пункт из этого списка при оформлении заказа (там будет поиск).</div>
+
+        <h1 style="margin-top:22px;">🌍 Доставка за рубеж (BTS Global)</h1>
+        <div class="hint" style="margin-top:0;">Отметь страны, куда отправляешь, и укажи фиксированную цену доставки в сумах. Покупатель увидит на оформлении «По Узбекистану / За рубеж», выберет страну — и цена доставки прибавится к заказу. Если не отмечена ни одна страна, выбора «За рубеж» на сайте нет. Платёжный сервер сверяет цену доставки с этими настройками.</div>
+        <label style="display:flex; align-items:center; gap:8px; font-weight:800; margin:6px 0 12px;"><input type="checkbox" id="ab_open" style="width:auto;"> Открыть доставку за рубеж для покупателей</label>
+        <div class="hint" style="margin-top:-6px;">Пока галочка снята, на сайте кнопка «За рубеж» видна с пометкой «скоро» и показывает уведомление «Доставка за рубеж скоро будет доступна». Поставь галочку, когда будет готова оплата для иностранных карт.</div>
+        <div id="abroadRows"></div>
+        <button class="btn" onclick="saveAbroadShipping()">Сохранить цены доставки</button>
+
+        <label style="margin-top:18px;">Массовое добавление (по одному адресу на строке)</label>
+        <textarea id="bulkBtsInput" rows="6" placeholder="Ташкент, Яккасарайский р-н — YAKKASAROY, ул. Бобур 22&#10;Самарканд — SAGDIANA, ул. Абу Бакр Розий&#10;..."></textarea>
+        <button class="btn" onclick="bulkImportBts()">Импортировать список</button>
+        <div class="hint">Вставь сразу весь список — каждая строка станет отдельным пунктом.</div>
+        </div>
+      </div>
+
+      <div class="card collapsible" id="card-avatars">
+        <div class="card-header" onclick="toggleCard('card-avatars')"><h1>Аватары для профиля покупателей</h1><span class="card-chevron">▲</span></div>
+        <div class="card-body">
+        <div id="avatarTags"></div>
+        <div class="row" style="margin-top:10px;">
+          <input type="url" id="newAvatarInput" placeholder="Ссылка на картинку аватара">
+        </div>
+        <button class="btn secondary" onclick="addAvatarOption()">+ Добавить аватар</button>
+        <div class="hint">Покупатели без Telegram (зашедшие через браузер) выберут аватар из этого списка при регистрации.</div>
+        </div>
+      </div>
+
+      <details class="flt" style="background:var(--card,#fff);"><summary>Архив: старые реквизиты (не используются)</summary><div class="flt-body">
       <div class="card">
         <h1>Реквизиты для приёма оплаты</h1>
         <div class="hint" style="color:#7a1c2b; font-weight:700;">⚠️ Сейчас не используется: оплата на сайте только через Uzum и Click, эти реквизиты покупатели не видят.</div>
@@ -413,6 +511,7 @@
 
         <div class="hint">Покупатель выберет способ оплаты в корзине и увидит соответствующие реквизиты. После перевода заказ получает статус "Проверяется оплата" — как только увидишь поступление в своём приложении Payme/Click/банке, смени статус в разделе "Доставка".</div>
       </div>
+      </div></details>
     </div>
 
     <div class="tab-panel" id="tab-subscribers">
@@ -445,26 +544,6 @@
     </div>
 
     <div class="tab-panel" id="tab-design">
-      <div class="card collapsible" id="card-avatars">
-        <div class="card-header" onclick="toggleCard('card-avatars')"><h1>Аватары для профиля покупателей</h1><span class="card-chevron">▲</span></div>
-        <div class="card-body">
-        <div id="avatarTags"></div>
-        <div class="row" style="margin-top:10px;">
-          <input type="url" id="newAvatarInput" placeholder="Ссылка на картинку аватара">
-        </div>
-        <button class="btn secondary" onclick="addAvatarOption()">+ Добавить аватар</button>
-        <div class="hint">Покупатели без Telegram (зашедшие через браузер) выберут аватар из этого списка при регистрации.</div>
-        </div>
-      </div>
-
-      <div class="card collapsible" id="card-hero">
-        <div class="card-header" onclick="toggleCard('card-hero')"><h1>Контакты сайта</h1><span class="card-chevron">▲</span></div>
-        <div class="card-body">
-        <label>Контакты для футера сайта (email, адрес — по одному на строке)</label>
-        <textarea id="f_shopContacts" rows="3" placeholder="hello@milaisss.uz&#10;Ташкент, Чиланзар" onchange="saveSetting('shopContacts', this.value)"></textarea>
-        </div>
-      </div>
-
       <div class="card collapsible" id="card-categories">
         <div class="card-header" onclick="toggleCard('card-categories')"><h1>Категории в главном меню</h1><span class="card-chevron">▲</span></div>
         <div class="card-body">
@@ -478,7 +557,7 @@
       </div>
 
       <div class="card collapsible" id="card-infoitems">
-        <div class="card-header" onclick="toggleCard('card-infoitems')"><h1>Информационные пункты (О нас и т.п.)</h1><span class="card-chevron">▲</span></div>
+        <div class="card-header" onclick="toggleCard('card-infoitems')"><h1>Страницы «О нас», доставка и т.п.</h1><span class="card-chevron">▲</span></div>
         <div class="card-body">
         <div id="infoRows"></div>
         <button class="btn secondary" onclick="addInfoRow()">+ Добавить пункт</button>
@@ -488,36 +567,12 @@
       </div>
 
       <div class="card collapsible" id="card-blackdown">
-        <div class="card-header" onclick="toggleCard('card-blackdown')"><h1>BlackDown</h1><span class="card-chevron">▲</span></div>
+        <div class="card-header" onclick="toggleCard('card-blackdown')"><h1>Ссылки внизу сайта (оферта, политика)</h1><span class="card-chevron">▲</span></div>
         <div class="card-body">
         <div id="blackDownRows"></div>
         <button class="btn secondary" onclick="addBlackDownRow()">+ Добавить пункт</button>
         <button class="btn" onclick="saveBlackDownItems()">Сохранить</button>
         <div class="hint">Эти пункты показываются ссылками в чёрном блоке внизу сайта (например Privacy Policy, Terms of Service). Название кнопки и текст можно написать на разных языках — переключатся вместе с языком сайта.</div>
-        </div>
-      </div>
-
-      <div class="card collapsible" id="card-bts">
-        <div class="card-header" onclick="toggleCard('card-bts')"><h1>Пункты БТС</h1><span class="card-chevron">▲</span></div>
-        <div class="card-body">
-        <div id="btsTags"></div>
-        <div class="row" style="margin-top:10px;">
-          <input type="text" id="newBtsInput" placeholder="Адрес пункта БТС">
-        </div>
-        <button class="btn secondary" onclick="addBtsBranch()">+ Добавить пункт</button>
-        <div class="hint">Покупатель выберет ближайший пункт из этого списка при оформлении заказа (там будет поиск).</div>
-
-        <h1 style="margin-top:22px;">🌍 Доставка за рубеж (BTS Global)</h1>
-        <div class="hint" style="margin-top:0;">Отметь страны, куда отправляешь, и укажи фиксированную цену доставки в сумах. Покупатель увидит на оформлении «По Узбекистану / За рубеж», выберет страну — и цена доставки прибавится к заказу. Если не отмечена ни одна страна, выбора «За рубеж» на сайте нет. Платёжный сервер сверяет цену доставки с этими настройками.</div>
-        <label style="display:flex; align-items:center; gap:8px; font-weight:800; margin:6px 0 12px;"><input type="checkbox" id="ab_open" style="width:auto;"> Открыть доставку за рубеж для покупателей</label>
-        <div class="hint" style="margin-top:-6px;">Пока галочка снята, на сайте кнопка «За рубеж» видна с пометкой «скоро» и показывает уведомление «Доставка за рубеж скоро будет доступна». Поставь галочку, когда будет готова оплата для иностранных карт.</div>
-        <div id="abroadRows"></div>
-        <button class="btn" onclick="saveAbroadShipping()">Сохранить цены доставки</button>
-
-        <label style="margin-top:18px;">Массовое добавление (по одному адресу на строке)</label>
-        <textarea id="bulkBtsInput" rows="6" placeholder="Ташкент, Яккасарайский р-н — YAKKASAROY, ул. Бобур 22&#10;Самарканд — SAGDIANA, ул. Абу Бакр Розий&#10;..."></textarea>
-        <button class="btn" onclick="bulkImportBts()">Импортировать список</button>
-        <div class="hint">Вставь сразу весь список — каждая строка станет отдельным пунктом.</div>
         </div>
       </div>
 
@@ -541,27 +596,6 @@
         </div>
       </div>
 
-      <div class="card collapsible" id="card-social">
-        <div class="card-header" onclick="toggleCard('card-social')"><h1>Соцсети</h1><span class="card-chevron">▲</span></div>
-        <div class="card-body">
-        <label>WhatsApp Business — номер поддержки</label>
-        <input type="tel" id="f_whatsapp" placeholder="+998 90 123 45 67" onchange="saveSetting('whatsappNumber', this.value.replace(/[^0-9]/g, ''))">
-        <div class="hint" style="margin-bottom:12px;">Кнопка поддержки в магазине → «WhatsApp» откроет чат с этим номером. Пиши с кодом страны.</div>
-        <label>Telegram поддержки (username)</label>
-        <input type="text" id="f_tgSupport" placeholder="@milaisss_Support" onchange="saveSetting('telegramSupport', this.value.trim().replace(/^@/, ''))">
-        <div class="hint" style="margin-bottom:12px;">Кнопка поддержки → «Telegram» откроет чат с этим профилем. Пусто — @milaisss_Support.</div>
-        <label>Instagram (ссылка)</label>
-        <input type="url" id="f_instagram" placeholder="https://instagram.com/..." onchange="saveSocialLink('instagram', this.value)">
-        <label>TikTok (ссылка)</label>
-        <input type="url" id="f_tiktok" placeholder="https://tiktok.com/@..." onchange="saveSocialLink('tiktok', this.value)">
-        <label>Telegram-канал (ссылка)</label>
-        <input type="url" id="f_tgChannel" placeholder="https://t.me/milaisss" onchange="saveSocialLink('telegram', this.value.trim())">
-        <label>Скидка подписчикам Telegram, % (необязательно)</label>
-        <input type="number" id="f_tgDiscount" min="0" max="50" placeholder="10" onchange="saveSocialLink('tgDiscount', Math.max(0, Math.min(50, Math.round(Number(this.value) || 0))))">
-        <div class="hint" style="margin-bottom:12px;">Есть ссылка на канал — на главной вместо подписки по почте будет кнопка «Подписаться» в Telegram. Если указана скидка, там же будет «−10% на первый заказ для подписчиков»: создай такой промокод во вкладке «Промокоды» и опубликуй его в канале.</div>
-        <div class="hint">Иконки появятся внизу главной страницы магазина.</div>
-        </div>
-      </div>
     </div>
 
   </div>
@@ -698,6 +732,7 @@ function openAdmin(){
   document.getElementById('lockScreen').style.display = 'none';
   document.getElementById('adminWrap').style.display = 'block';
   loadProducts(); loadSettings(); loadRestock();
+  setTimeout(() => switchTab('delivery'), 0);
   PRODUCT_TYPES.forEach(t => addColorRow(`colorRows_${t.key}`, null, t.key));
 }
 function checkPassword(){
@@ -725,10 +760,24 @@ function lazyLoadTab(name){
   if (name === 'subscribers') run('subscribers', loadSubscribers);
   if (name === 'home') run('home', hmInit);
 }
+// вкладки-группы: «Ещё» и «Сайт» состоят из нескольких разделов (переключаются строкой ниже)
+const TAB_GROUPS = { more: ['restock', 'reviews', 'analytics', 'subscribers'], site: ['home', 'design'] };
+const SUB_LABELS = { restock: 'Ждут поступления', reviews: 'Отзывы', analytics: 'Аналитика', subscribers: 'Подписчики (почта)', home: 'Главная страница', design: 'Меню, тексты, FAQ' };
+let _lastSub = { more: 'restock', site: 'home' };
 function switchTab(name){
+  if (TAB_GROUPS[name]) name = _lastSub[name];
+  const group = Object.keys(TAB_GROUPS).find(g => TAB_GROUPS[g].includes(name)) || name;
+  if (TAB_GROUPS[group]) _lastSub[group] = name;
   lazyLoadTab(name);
-  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === group));
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${name}`));
+  const st = document.getElementById('subtabs');
+  if (TAB_GROUPS[group]){
+    st.innerHTML = TAB_GROUPS[group].map(k => `<div class="subtab${k === name ? ' active' : ''}" onclick="switchTab('${k}')">${SUB_LABELS[k]}${k === 'restock' ? ' <span id="restockBadge2"></span>' : ''}</div>`).join('');
+    st.classList.add('on');
+    const b1 = document.getElementById('restockBadge'), b2 = document.getElementById('restockBadge2');
+    if (b1 && b2) b2.innerHTML = b1.innerHTML;
+  } else { st.innerHTML = ''; st.classList.remove('on'); }
 }
 
 let editingId = null;
@@ -737,11 +786,34 @@ let editingType = null;
 let categories = [];
 
 const PRODUCT_TYPES = [
-  { key: 'top', title: 'Товары: Верх', sizeMode: 'select' },
-  { key: 'shoes', title: 'Обувь', sizeMode: 'free' },
-  { key: 'bottom', title: 'Товары: Низ', sizeMode: 'select' },
-  { key: 'set', title: 'Товары: Двойка', sizeMode: 'select' }
+  { key: 'top', title: 'Товар: Верх / аксессуар', sizeMode: 'select' },
+  { key: 'shoes', title: 'Товар: Обувь', sizeMode: 'free' },
+  { key: 'bottom', title: 'Товар: Низ', sizeMode: 'select' },
+  { key: 'set', title: 'Товар: Двойка', sizeMode: 'select' }
 ];
+function showProductForm(suf){
+  document.getElementById('productFormWrap').classList.add('on');
+  document.querySelectorAll('#productFormCards .card.collapsible').forEach(c => { const me = c.id === `card-prodtype-${suf}`; c.classList.toggle('open', me); c.style.display = me ? '' : 'none'; });
+  setTimeout(() => document.getElementById('productFormWrap').scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
+}
+function openNewProduct(suf){
+  if (editingId && !confirm('Сейчас открыт другой товар — закрыть его без сохранения?')) return;
+  if (editingId) resetForm(editingType);
+  showProductForm(suf);
+}
+function closeProductForm(){
+  if (editingId) resetForm(editingType);
+  document.getElementById('productFormWrap').classList.remove('on');
+  window.scrollTo(0, 0);
+}
+function filterProdList(){
+  const q = (document.getElementById('prodSearch').value || '').trim().toLowerCase();
+  document.querySelectorAll('#prodList .prod-row').forEach(r => {
+    const okStock = prodStockFilter === 'all' || r.dataset.stock === prodStockFilter;
+    const okName = !q || (r.dataset.name || '').includes(q);
+    r.style.display = okStock && okName ? '' : 'none';
+  });
+}
 const TYPE_LABELS = { top: 'Верх', shoes: 'Обувь', bottom: 'Низ', set: 'Двойка' };
 /* ИКПУ (tasnif.soliq.uz) и код упаковки «1 шт / 1 пара» — нужны для фискального чека при онлайн-оплате */
 const IKPU_LIST = [
@@ -776,7 +848,7 @@ let prodStockFilter = 'all';
 function setProdStockFilter(f){
   prodStockFilter = f;
   document.querySelectorAll('#prodStockFilter button').forEach(b => b.classList.toggle('on', b.dataset.f === f));
-  document.querySelectorAll('#prodList .prod-row').forEach(r => { r.style.display = (f === 'all' || r.dataset.stock === f) ? '' : 'none'; });
+  filterProdList();
 }
 
 function sizeFieldHTML(suf, mode){
@@ -1231,13 +1303,12 @@ function editProduct(id, p){
   document.getElementById(`saveBtn_${suf}`).textContent = 'Сохранить изменения';
   document.getElementById(`cancelBtn_${suf}`).style.display = 'block';
   switchTab('products');
-  document.querySelectorAll('#productFormCards .card.collapsible').forEach(c => c.classList.remove('open'));
-  document.getElementById(`card-prodtype-${suf}`).classList.add('open');
-  window.scrollTo(0,0);
+  showProductForm(suf);
 }
 
 function deleteProduct(id){
-  if (confirm('Удалить этот товар?')) db.collection('products').doc(id).delete();
+  const p = allProducts.find(x => x.id === id);
+  if (confirm(`Удалить товар «${p ? p.name : ''}» навсегда?\n\nЕсли нужно просто убрать его с сайта — нажмите «Скрыть», данные останутся.`)) db.collection('products').doc(id).delete();
 }
 
 let allProducts = [];
@@ -1255,7 +1326,7 @@ function loadProducts(){
       allProducts.push(p);
       const row = document.createElement('div');
       row.className = 'prod-row' + (p.hidden ? ' is-hidden' : '');
-      const _tot = prodStockTotal(p); row.dataset.stock = _tot > 0 ? 'in' : 'out';
+      const _tot = prodStockTotal(p); row.dataset.stock = _tot > 0 ? 'in' : 'out'; row.dataset.name = String(p.name || '').toLowerCase();
       if (prodStockFilter !== 'all' && row.dataset.stock !== prodStockFilter) row.style.display = 'none';
       const thumb = p.image ? `<img src="${p.image}">` : `<div class="ph">👟</div>`;
       row.innerHTML = `
@@ -1266,8 +1337,8 @@ function loadProducts(){
         </div>
         <div class="acts">
           <span class="vis">${p.hidden ? 'Показать' : 'Скрыть'}</span>
-          <span class="edit" data-id="${escH(doc.id)}">Изм.</span>
-          <span class="del" data-id="${escH(doc.id)}">Удал.</span>
+          <span class="edit" data-id="${escH(doc.id)}">Изменить</span>
+          <span class="del" data-id="${escH(doc.id)}">Удалить</span>
         </div>`;
       row.querySelector('.vis').onclick = () => db.collection('products').doc(doc.id).update({ hidden: !p.hidden });
       row.querySelector('.edit').onclick = () => editProduct(doc.id, p);
@@ -2148,7 +2219,7 @@ function loadSubscribers(){
     wrap.innerHTML = snap.docs.map(doc => {
       const d = doc.data();
       const date = d.createdAt ? new Date(d.createdAt).toLocaleDateString('ru-RU') : '';
-      return `<div class="prod-row"><div class="meta"><div class="name">${escH(d.email || '')}</div><div class="info">${date}</div></div><div class="acts"><span class="del" data-sub-id="${escH(doc.id)}">Удал.</span></div></div>`;
+      return `<div class="prod-row"><div class="meta"><div class="name">${escH(d.email || '')}</div><div class="info">${date}</div></div><div class="acts"><span class="del" data-sub-id="${escH(doc.id)}">Удалить</span></div></div>`;
     }).join('');
     bindSubDelete(wrap);
   }, () => {
@@ -2162,7 +2233,7 @@ function loadSubscribers(){
       wrap.innerHTML = snap.docs.map(doc => {
         const d = doc.data();
         const date = d.createdAt ? new Date(d.createdAt).toLocaleDateString('ru-RU') : '';
-        return `<div class="prod-row"><div class="meta"><div class="name">${escH(d.email || '')}</div><div class="info">${date}</div></div><div class="acts"><span class="del" data-sub-id="${escH(doc.id)}">Удал.</span></div></div>`;
+        return `<div class="prod-row"><div class="meta"><div class="name">${escH(d.email || '')}</div><div class="info">${date}</div></div><div class="acts"><span class="del" data-sub-id="${escH(doc.id)}">Удалить</span></div></div>`;
       }).join('');
       bindSubDelete(wrap);
     });
