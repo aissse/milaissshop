@@ -85,6 +85,9 @@
   .acc-cost-row:last-child{ border-bottom:none; }
   .acc-cost-row .nm{ font-size:13px; font-weight:700; margin-bottom:6px; }
   .acc-cost-row .row input{ padding:8px 10px; }
+  .acc-cost-row .src-row{ margin-top:8px; }
+  .acc-cost-row .src-row label{ display:block; font-size:11px; color:var(--muted); margin-bottom:4px; }
+  .acc-cost-row .src-in{ width:100%; box-sizing:border-box; padding:8px 10px; font-size:12px; }
   .acc-warnbox{ margin-top:12px; font-size:12px; background:#fff4e0; border:1px solid #f0d9a8; color:#7a5200; border-radius:12px; padding:10px 12px; line-height:1.5; }
   .acc-del{ color:#a83232; font-size:12px; font-weight:700; cursor:pointer; margin-left:10px; }
   .hint{ font-size:11px; color:var(--muted); margin-top:8px; line-height:1.5; }
@@ -752,7 +755,10 @@ const IKPU_LIST = [
   { code:'06101003001000000', pkg:'1097870', label:'Куртка трикотажная (флис)' },
   { code:'04203001004000000', pkg:'1342785', label:'Кожаная куртка мужская' },
   { code:'04203001005000000', pkg:'1370807', label:'Кожаная куртка женская' },
-  { code:'06506001022000000', pkg:'1321746', label:'Бейсболка / кепка' }
+  { code:'06506001022000000', pkg:'1321746', label:'Бейсболка / кепка' },
+  { code:'06505001004000000', pkg:'1321795', label:'Шапка мужская' },
+  { code:'06117001013000000', pkg:'1295790', label:'Шарф' },
+  { code:'06115001001000000', pkg:'1294702', label:'Носки' }
 ];
 const IKPU_DEFAULT_BY_TYPE = { shoes:'06401002004000000', set:'06112001001000000', bottom:'06212001019000000' };
 function ikpuSelectHTML(suf){
@@ -2954,7 +2960,8 @@ function renderAccCosts(){
       <div class="row">
         <div><label>Закупка</label><input type="number" inputmode="numeric" value="${c.cost != null ? Number(c.cost) : ''}" placeholder="0" onchange="saveCost('${escH(p.id)}', this.parentNode.parentNode, this)"></div>
         <div><label>Карго / ед.</label><input type="number" inputmode="numeric" value="${c.cargo != null ? Number(c.cargo) : ''}" placeholder="0" onchange="saveCost('${escH(p.id)}', this.parentNode.parentNode, this)"></div>
-      </div></div>`;
+      </div>
+      <div class="src-row"><label>Ссылка у поставщика (видите только вы — придёт в уведомлении о заказе)</label><input type="url" class="src-in" value="${escH(c.sourceUrl || '')}" placeholder="https://mobile.yangkeduo.com/goods.html?goods_id=…" onchange="saveSourceUrl('${escH(p.id)}', this)"></div></div>`;
   }).join('');
 }
 
@@ -2963,6 +2970,14 @@ function saveCost(productId, rowEl){
   const cost = Number(ins[0].value) || 0, cargo = Number(ins[1].value) || 0;
   db.collection('product_costs').doc(productId).set({ cost, cargo, updatedAt: Date.now() }, { merge: true })
     .then(() => adminToast('Себестоимость сохранена ✅'))
+    .catch(() => adminToast('Не удалось сохранить'));
+}
+
+function saveSourceUrl(productId, inp){
+  const v = String(inp.value || '').trim();
+  if (v && !/^https:\/\/[^\s<>"]{4,900}$/.test(v)){ adminToast('Ссылка должна начинаться с https://'); return; }
+  db.collection('product_costs').doc(productId).set({ sourceUrl: v, updatedAt: Date.now() }, { merge: true })
+    .then(() => adminToast(v ? 'Ссылка поставщика сохранена ✅' : 'Ссылка поставщика удалена'))
     .catch(() => adminToast('Не удалось сохранить'));
 }
 
