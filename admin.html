@@ -787,6 +787,11 @@ function sizeFieldHTML(suf, mode){
       ${SIZE_OPTIONS.map(s => `<label class="size-check-opt"><input type="checkbox" class="size-check" value="${s}" onchange="syncColorSizeFields('${suf}')"> ${s}</label>`).join('')}
     </div>
     <div class="hint">Отметь размеры, которые есть у товара. Наличие по каждому размеру указывается отдельно для каждого цвета ниже.</div>
+    <label class="size-check-opt" style="margin-top:10px; width:fit-content;"><input type="checkbox" id="f_accsize_on_${suf}" onchange="toggleAccSize('${suf}')"> Аксессуар — свой размер (шапка, очки, носки, сумка…)</label>
+    <div id="accSizeBox_${suf}" style="display:none; margin-top:8px;">
+      <input type="text" id="f_accsize_${suf}" value="One size" placeholder="One size" oninput="syncColorSizeFields('${suf}')">
+      <div class="hint">Вместо S–XXL у товара будет этот размер. Обычно «One size» (один размер, понятен на всех языках). Можно свой: «35–42» для носков. Несколько — через запятую.</div>
+    </div>
   `;
 }
 
@@ -891,7 +896,29 @@ function getCurrentSizeLabels(suf){
     const raw = (document.getElementById(`f_sizes_${suf}`) || {}).value || '';
     return raw.trim() ? raw.trim().split(',').map(s => s.trim()).filter(Boolean) : [];
   }
+  const acc = document.getElementById(`f_accsize_on_${suf}`);
+  if (acc && acc.checked){
+    const raw = (document.getElementById(`f_accsize_${suf}`) || {}).value || '';
+    const list = raw.split(',').map(s => s.trim()).filter(Boolean);
+    return list.length ? list : ['One size'];
+  }
   return Array.from(document.querySelectorAll(`#sizeCheck_${suf} .size-check:checked`)).map(cb => cb.value);
+}
+
+// размер для аксессуаров: прячем S–XXL и берём свой размер (по умолчанию One size)
+function toggleAccSize(suf){
+  const on = !!(document.getElementById(`f_accsize_on_${suf}`) || {}).checked;
+  const box = document.getElementById(`accSizeBox_${suf}`), grid = document.getElementById(`sizeCheck_${suf}`);
+  if (box) box.style.display = on ? '' : 'none';
+  if (grid) grid.style.display = on ? 'none' : '';
+  syncColorSizeFields(suf);
+}
+function setAccSize(suf, labels){
+  const cb = document.getElementById(`f_accsize_on_${suf}`), inp = document.getElementById(`f_accsize_${suf}`);
+  if (!cb || !inp) return;
+  cb.checked = !!(labels && labels.length);
+  inp.value = cb.checked ? labels.join(', ') : 'One size';
+  toggleAccSize(suf);
 }
 
 function colorSizeStocksHTML(labels, existing){
@@ -1114,7 +1141,7 @@ function resetForm(type){
   document.getElementById(`f_showcase_${suf}`).value = '';
   // новый товар: сразу вся сетка размеров (обувь 38–45, одежда S–XXL) — остаётся только проставить наличие
   if (typeConfig.sizeMode === 'free'){ document.getElementById(`f_sizes_${suf}`).value = SHOE_GRID_A.join(', '); }
-  else { document.querySelectorAll(`#sizeCheck_${suf} .size-check`).forEach(cb => cb.checked = true); }
+  else { document.querySelectorAll(`#sizeCheck_${suf} .size-check`).forEach(cb => cb.checked = true); setAccSize(suf, null); }
   clearColorRows(`colorRows_${suf}`); addColorRow(`colorRows_${suf}`, null, suf);
   document.getElementById(`f_cardcolor_${suf}`).value = '#f4f1ec';
   document.getElementById(`f_desc_${suf}`).value = '';
@@ -1164,7 +1191,10 @@ function editProduct(id, p){
   if (typeConfig.sizeMode === 'free'){
     document.getElementById(`f_sizes_${suf}`).value = (labelList.length ? labelList : SHOE_GRID_A).join(', ');
   } else {
-    document.querySelectorAll(`#sizeCheck_${suf} .size-check`).forEach(cb => { cb.checked = labelList.length ? labelList.includes(cb.value) : true; });
+    // размеры не из S–XXL (One size, 35–42…) — это аксессуар со своим размером
+    const own = labelList.filter(l => !SIZE_OPTIONS.includes(l));
+    document.querySelectorAll(`#sizeCheck_${suf} .size-check`).forEach(cb => { cb.checked = own.length ? false : (labelList.length ? labelList.includes(cb.value) : true); });
+    setAccSize(suf, own.length ? labelList : null);
   }
 
   clearColorRows(`colorRows_${suf}`);

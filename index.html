@@ -238,7 +238,9 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .stock-note{ font-size:12px; margin-top:6px; font-weight:600; }
   .stock-note.low{ color:var(--star); font-weight:700; }
   .stock-note.out{ color:var(--err-text, #c0392b); }
-  .stock-note.pre{ color:#A35F00; } html[data-theme="dark"] .stock-note.pre{ color:#F6C27A; }
+  .stock-note.pre{ color:#A35F00; }
+  .stock-note .pre-main{ display:block; font-weight:700; font-size:13px; line-height:1.35; }
+  .stock-note .pre-eta{ display:block; font-weight:500; font-size:12px; line-height:1.35; opacity:.85; margin-top:1px; } html[data-theme="dark"] .stock-note.pre{ color:#F6C27A; }
   .size-pill.oos.active{ text-decoration:none !important; } /* выбранный размер под заказ — не перечёркиваем */
 
   .block-label{ font-size:12px; font-weight:700; margin:20px 0 10px; color:var(--muted); }
@@ -258,6 +260,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .color-dot.oos::after{ content:""; position:absolute; inset:-2px; border-radius:50%; background:linear-gradient(to top right, transparent 47%, #c0392b 48%, #c0392b 52%, transparent 53%); }
 
   .desc{ font-size:13px; line-height:1.6; color:var(--text-soft); margin-top:6px; }
+  #detailDesc{ white-space:pre-line; } /* абзацы и строки из описания в админке показываем как есть */
 
   .buybar{ padding:18px 20px 28px; display:flex; flex-wrap:wrap; gap:10px; }
   .buybar .add-btn{ width:auto; flex:1 1 0; min-width:0; padding:16px 10px; font-size:14px; line-height:1.2; }
@@ -2270,7 +2273,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
 <script>
 /* ---------- auto cache-buster: reloads instantly if a newer version exists ---------- */
 (function(){
-  const CURRENT_VERSION = "20261211-235";
+  const CURRENT_VERSION = "20261212-1";
   try {
     fetch('./version.txt?t=' + Date.now(), { cache: 'no-store' })
       .then(r => r.ok ? r.text() : null)
@@ -3093,11 +3096,11 @@ const STR_PRECART = {
 };
 Object.keys(STR_PRECART).forEach(l => Object.assign(STR[l], STR_PRECART[l]));
 const STR_PRE2 = {
-  ru:{ preNoteNoSize:'Под заказ, привезём за 20–25 дней', preLegend:'— под заказ, 20–25 дней', sizePreNote:'Размер {s} — под заказ, привезём за 20–25 дней', preSubAmt:'Предоплата 30% — {sum}, остальное при поступлении' },
-  uz:{ preNoteNoSize:'Buyurtma asosida, 20–25 kunda olib kelamiz', preLegend:'— buyurtma asosida, 20–25 kun', sizePreNote:'{s} o‘lcham — buyurtma asosida, 20–25 kunda olib kelamiz', preSubAmt:'30% oldindan to‘lov — {sum}, qolgani kelganda' },
-  tr:{ preNoteNoSize:'Ön siparişle, 20–25 günde getiriyoruz', preLegend:'— ön siparişle, 20–25 gün', sizePreNote:'{s} beden — ön siparişle, 20–25 günde getiriyoruz', preSubAmt:'%30 ön ödeme — {sum}, kalanı geldiğinde' },
-  az:{ preNoteNoSize:'Sifarişlə, 20–25 günə gətiririk', preLegend:'— sifarişlə, 20–25 gün', sizePreNote:'{s} ölçü — sifarişlə, 20–25 günə gətiririk', preSubAmt:'30% ilkin ödəniş — {sum}, qalanı gələndə' },
-  en:{ preNoteNoSize:'On pre-order, arrives in 20–25 days', preLegend:'— pre-order, 20–25 days', sizePreNote:'Size {s} — on pre-order, arrives in 20–25 days', preSubAmt:'30% deposit — {sum}, the rest on arrival' }
+  ru:{ preNoteNoSize:'Под заказ · {c}', preEta:'Привезём за 20–25 дней', preLegend:'— под заказ, 20–25 дней', sizePreNote:'Под заказ · {c}, {s}', preSubAmt:'Предоплата 30% — {sum}, остальное при поступлении' },
+  uz:{ preNoteNoSize:'Buyurtma asosida · {c}', preEta:'20–25 kunda olib kelamiz', preLegend:'— buyurtma asosida, 20–25 kun', sizePreNote:'Buyurtma asosida · {c}, {s}', preSubAmt:'30% oldindan to‘lov — {sum}, qolgani kelganda' },
+  tr:{ preNoteNoSize:'Ön sipariş · {c}', preEta:'20–25 günde getiriyoruz', preLegend:'— ön siparişle, 20–25 gün', sizePreNote:'Ön sipariş · {c}, {s}', preSubAmt:'%30 ön ödeme — {sum}, kalanı geldiğinde' },
+  az:{ preNoteNoSize:'Sifarişlə · {c}', preEta:'20–25 günə gətiririk', preLegend:'— sifarişlə, 20–25 gün', sizePreNote:'Sifarişlə · {c}, {s}', preSubAmt:'30% ilkin ödəniş — {sum}, qalanı gələndə' },
+  en:{ preNoteNoSize:'Pre-order · {c}', preEta:'Arrives in 20–25 days', preLegend:'— pre-order, 20–25 days', sizePreNote:'Pre-order · {c}, {s}', preSubAmt:'30% deposit — {sum}, the rest on arrival' }
 };
 Object.keys(STR_PRE2).forEach(l => Object.assign(STR[l], STR_PRE2[l]));
 const STR_SMM3 = {
@@ -5814,7 +5817,12 @@ function openProduct(id, preferredColor, preferredSize, preferredImage, opts){
     const colorStock = getColorSizeStock(idx, selectedSize);
     if (colorStock <= 0){
       if (!currentProduct.hidden){ // можно оформить предзаказ — пишем спокойно, без красного «закончился»
-        stockNote.textContent = (selectedSize ? t('sizePreNote').replace('{s}', selectedSize) : t('preNoteNoSize')) + ` (${getTranslatedColorName(colors[idx])})`;
+        // две строки: «Под заказ · Цвет, Размер» и ниже мельче «Привезём за 20–25 дней»
+        const _cName = getTranslatedColorName(colors[idx]);
+        const _line1 = (selectedSize ? t('sizePreNote').replace('{s}', () => String(selectedSize).replace(/ /g, '\u00A0')) : t('preNoteNoSize')).replace('{c}', () => _cName);
+        const _m = document.createElement('span'); _m.className = 'pre-main'; _m.textContent = _line1;
+        const _e = document.createElement('span'); _e.className = 'pre-eta'; _e.textContent = t('preEta');
+        stockNote.textContent = ''; stockNote.append(_m, _e);
         stockNote.className = 'stock-note pre';
       } else {
         stockNote.textContent = selectedSize ? t('sizeOut').replace('{s}', selectedSize) + ` (${getTranslatedColorName(colors[idx])})` : `${t('outOfStock')} (${getTranslatedColorName(colors[idx])})`;
