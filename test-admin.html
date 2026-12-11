@@ -615,6 +615,9 @@ function ensureEmailjsInit(){
   emailjsReady = true;
 }
 function notifySubscribersNewProduct(productName, price){
+  // Тестовая админка: товары идут в test_products, а подписчики — настоящие покупатели.
+  // Письма «Новинка» отсюда не шлём, иначе люди получат письмо о товаре, которого нет на сайте.
+  return;
   if (!isEmailNotifyConfigured() || typeof emailjs === 'undefined') return;
   ensureEmailjsInit();
   const subject = `Новинка в milaisss: ${productName}`;
