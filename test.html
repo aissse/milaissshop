@@ -5826,7 +5826,7 @@ function openProduct(id, preferredColor, preferredSize, preferredImage, opts){
       if (!currentProduct.hidden){ // можно оформить предзаказ — пишем спокойно, без красного «закончился»
         // две строки: «Под заказ · Цвет, Размер» и ниже мельче «Привезём за 20–25 дней»
         const _cName = getTranslatedColorName(colors[idx]);
-        const _line1 = (selectedSize ? t('sizePreNote').replace('{s}', () => selectedSize) : t('preNoteNoSize')).replace('{c}', () => _cName);
+        const _line1 = (selectedSize ? t('sizePreNote').replace('{s}', () => String(selectedSize).replace(/ /g, '\u00A0')) : t('preNoteNoSize')).replace('{c}', () => _cName);
         const _m = document.createElement('span'); _m.className = 'pre-main'; _m.textContent = _line1;
         const _e = document.createElement('span'); _e.className = 'pre-eta'; _e.textContent = t('preEta');
         stockNote.textContent = ''; stockNote.append(_m, _e);
