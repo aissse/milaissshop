@@ -7014,7 +7014,7 @@ function finalizeOrder(phone, branch){
     document.getElementById('phoneInput').value = '';
     const _n2 = document.getElementById('orderNoteInput'); if (_n2) _n2.value = '';
     // онлайн-заказы: продавцу в Telegram приходит только сообщение об ОПЛАТЕ (его шлёт платёжный Worker)
-    const _admNote = payOnline ? Promise.resolve(true) : notifyAdmin(`🛍️ Новый заказ от ${customerName}\n\n` + text);
+    const _admNote = payOnline ? Promise.resolve(true) : workerNotify('admin', `🛍️ Новый заказ от ${customerName}\n\n` + text, { orderId }); // бот сам допишет ссылки поставщика
     try{ sendNotifyEmail(ADMIN_EMAIL, `Новый заказ от ${customerName}`, text).catch(()=>{}); }catch(e){}
     _ordering = false;
     // сначала дожидаемся отправки уведомлений (не дольше 4 сек), потом уходим на Click — иначе браузер обрывает отправку
