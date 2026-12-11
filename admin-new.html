@@ -134,6 +134,10 @@
   #productFormWrap{ display:none; }
   #productFormWrap.on{ display:block; }
   .acts .del{ margin-left:14px; }
+  .prod-row{ flex-wrap:wrap; }
+  #prodList .prod-row .acts{ flex-basis:100%; justify-content:flex-end; gap:16px; padding-left:60px; }
+  #prodList .prod-row .acts span{ padding:4px 2px; }
+  input[type=search]{ width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid var(--line); border-radius:10px; font-size:14px; background:var(--bg,#fff); color:inherit; }
   .tab-panel{ display:none; }
   .tab-panel.active{ display:block; animation: adminTabFade .32s ease; }
   @keyframes adminTabFade{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:translateY(0); } }
