@@ -6727,10 +6727,13 @@ let _balLink = null;
     const sum = Math.round(Number(q.get('s')) || 0), m = q.get('m') === 'click' ? 'click' : 'uzum', till = Number(q.get('till')) || 0;
     ['pay','s','m','till'].forEach(k => q.delete(k));
     const qs = q.toString(); history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
-    if (id.length < 10 || !(sum > 0)) return;
-    _balLink = { id, sum, m, till };
-    setTimeout(openBalModal, 700);
+    // запоминаем на время вкладки: если сайт сразу перезагрузится ради новой версии, окно всё равно откроется
+    if (id.length >= 10 && sum > 0) sessionStorage.setItem('milaisss_bal', JSON.stringify({ id, sum, m, till }));
   }catch(e){}
+})();
+(function(){
+  try{ _balLink = JSON.parse(sessionStorage.getItem('milaisss_bal') || 'null'); }catch(e){}
+  if (_balLink && _balLink.id) setTimeout(() => { try{ sessionStorage.removeItem('milaisss_bal'); }catch(e){} openBalModal(); }, 1500);
 })();
 function openBalModal(){
   const b = _balLink; if (!b) return;
