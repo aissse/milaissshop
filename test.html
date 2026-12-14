@@ -2301,7 +2301,9 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
         const alreadyTried = sessionStorage.getItem('milaisss_reload_to') === v;
         if (v && v !== CURRENT_VERSION && !alreadyTried){
           sessionStorage.setItem('milaisss_reload_to', v);
-          window.location.replace(window.location.pathname + '?v=' + encodeURIComponent(v));
+          // остальные части ссылки (?pay=, ?product=, ?review=) сохраняем — иначе после обновления сайта ссылка из Telegram «терялась»
+          const q = new URLSearchParams(window.location.search); q.set('v', v);
+          window.location.replace(window.location.pathname + '?' + q.toString() + window.location.hash);
         }
       })
       .catch(() => {});
