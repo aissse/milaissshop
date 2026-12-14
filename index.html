@@ -2273,7 +2273,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
 <script>
 /* ---------- auto cache-buster: reloads instantly if a newer version exists ---------- */
 (function(){
-  const CURRENT_VERSION = "20261212-2";
+  const CURRENT_VERSION = "20261214-1";
   try {
     fetch('./version.txt?t=' + Date.now(), { cache: 'no-store' })
       .then(r => r.ok ? r.text() : null)
@@ -6405,8 +6405,10 @@ function selectBtsBranch(branch){
 }
 
 function fmtUzPhone(el, focusOnly){
-  let d = (el.value || '').replace(/\D/g,'');
-  while (d.startsWith('998') && d.length > 9) d = d.slice(3); // вставили «+998 90 …» или «998998…» — убираем код страны
+  const v = el.value || '';
+  // «+998» в начале поля — это код страны, который подставил сам сайт, а не цифры номера (иначе после «Стереть» номер превращался в кашу)
+  let d = /^\s*\+\s*998/.test(v) ? v.replace(/^\s*\+\s*998/, '').replace(/\D/g,'') : v.replace(/\D/g,'');
+  while (d.startsWith('998') && d.length > 9) d = d.slice(3); // вставили «998 90 …» или «+998 +998…» — убираем лишний код страны
   d = d.slice(0,9);
   if (focusOnly && !d){ el.value = '+998 '; return; }
   if (!d){ el.value = ''; return; }
