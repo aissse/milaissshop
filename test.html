@@ -6733,17 +6733,17 @@ let _balLink = null;
 })();
 (function(){
   try{ _balLink = JSON.parse(sessionStorage.getItem('milaisss_bal') || 'null'); }catch(e){}
-  if (_balLink && _balLink.id) setTimeout(() => { try{ sessionStorage.removeItem('milaisss_bal'); }catch(e){} openBalModal(); }, 1500);
+  if (_balLink && _balLink.id) setTimeout(openBalModal, 1200);
 })();
 function openBalModal(){
   const b = _balLink; if (!b) return;
-  if (b.till && Date.now() > b.till){ showToast(t('preBalanceExpired')); return; }
+  if (b.till && Date.now() > b.till){ try{ sessionStorage.removeItem('milaisss_bal'); }catch(e){} showToast(t('preBalanceExpired')); return; }
   const tillTxt = b.till ? new Date(b.till).toLocaleString(lang === 'en' ? 'en-GB' : 'ru-RU', { day:'numeric', month:'2-digit', hour:'2-digit', minute:'2-digit' }) : '—';
   document.getElementById('balText').textContent = t('balText').replace('{sum}', b.sum.toLocaleString('ru-RU')).replace('{till}', tillTxt);
   document.getElementById('balBtn').textContent = t(b.m === 'click' ? 'balClick' : 'balUzum');
   document.getElementById('balPayModal').classList.add('open');
 }
-function closeBalModal(){ document.getElementById('balPayModal').classList.remove('open'); }
+function closeBalModal(){ try{ sessionStorage.removeItem('milaisss_bal'); }catch(e){} document.getElementById('balPayModal').classList.remove('open'); }
 function payBalanceLink(){
   const b = _balLink; if (!b) return;
   if (b.till && Date.now() > b.till){ closeBalModal(); showToast(t('preBalanceExpired')); return; }
