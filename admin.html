@@ -2177,12 +2177,15 @@ function buildStatusText(o, status){
   if (status === 'В ПВЗ') txt += `\n📍 ${H.pickup}${o.btsBranch ? ': ' + o.btsBranch : ''}`;
   if (status === PRE_ARRIVED && o.preorder === true){
     const bal = (Number(o.total) - orderDeposit(o)).toLocaleString('ru-RU');
-    const PA = { ru:`💳 Доплатите ${100 - PRE_PERCENT}% — ${bal} сум в течение 3 дней: Профиль → Мои заказы → «Доплатить»`,
-      uz:`💳 Qolgan ${100 - PRE_PERCENT}% — ${bal} so‘mni 3 kun ichida to‘lang: Profil → Buyurtmalarim → «To‘lash»`,
-      tr:`💳 Kalan %${100 - PRE_PERCENT}’i — ${bal} sum, 3 gün içinde ödeyin: Profil → Siparişlerim → «Öde»`,
-      az:`💳 Qalan ${100 - PRE_PERCENT}%-i — ${bal} sum 3 gün ərzində ödəyin: Profil → Sifarişlərim → «Ödə»`,
-      en:`💳 Pay the remaining ${100 - PRE_PERCENT}% — ${bal} sum within 3 days: Profile → My orders → “Pay”` };
-    txt += `\n\n${PA[L] || PA.ru}\n${SHOP_URL}`;
+    // ссылка сразу открывает оплату — на любом телефоне, даже где клиент не входил на сайт
+    const till = (Number(o.arrivedAt) || Date.now()) + PRE_BALANCE_MS;
+    const payUrl = `${SHOP_URL}?pay=${encodeURIComponent(o.id)}&s=${Number(o.total) - orderDeposit(o)}&m=${o.depositMethod === 'Click' ? 'click' : 'uzum'}&till=${till}`;
+    const PA = { ru:`💳 Доплатите ${100 - PRE_PERCENT}% — ${bal} сум в течение 3 дней. Нажмите на ссылку, чтобы оплатить:`,
+      uz:`💳 Qolgan ${100 - PRE_PERCENT}% — ${bal} so‘mni 3 kun ichida to‘lang. To‘lash uchun havolani bosing:`,
+      tr:`💳 Kalan %${100 - PRE_PERCENT}’i — ${bal} sum, 3 gün içinde ödeyin. Ödemek için bağlantıya dokunun:`,
+      az:`💳 Qalan ${100 - PRE_PERCENT}%-i — ${bal} sum 3 gün ərzində ödəyin. Ödəmək üçün linkə toxunun:`,
+      en:`💳 Pay the remaining ${100 - PRE_PERCENT}% — ${bal} sum within 3 days. Tap the link to pay:` };
+    txt += `\n\n${PA[L] || PA.ru}\n${payUrl}`;
   }
   if (status === 'Доставлен') txt += `\n\n${H.thanks}\n\n${H.review}\n${SHOP_URL}?review=${encodeURIComponent(o.id)}\n\n${H.shop}\n${SHOP_URL}`;
   return txt;

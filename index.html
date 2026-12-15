@@ -2209,6 +2209,16 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   </div>
 </div>
 
+<!-- доплата 70% по ссылке из Telegram: работает на любом устройстве, даже где клиент не входил -->
+<div class="modal-overlay" id="balPayModal">
+  <div class="modal-box" style="position:relative;">
+    <p style="font-weight:700; margin-bottom:6px;" data-i18n="balTitle">Доплата за предзаказ</p>
+    <p id="balText" style="font-size:13px;"></p>
+    <span onclick="closeBalModal()" style="position:absolute; top:10px; right:14px; font-size:20px; opacity:.8; cursor:pointer;" aria-label="close">×</span>
+    <button type="button" id="balBtn" onclick="payBalanceLink()"></button>
+  </div>
+</div>
+
 <div class="success-overlay" id="successOverlay">
   <div class="success-status" role="status" aria-live="polite">
     <div class="success-state loading" id="successLoading"><span class="success-spinner"></span><span id="successLoadingText">Оформляем заказ...</span></div>
@@ -2273,7 +2283,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
 <script>
 /* ---------- auto cache-buster: reloads instantly if a newer version exists ---------- */
 (function(){
-  const CURRENT_VERSION = "20261214-1";
+  const CURRENT_VERSION = "20261215-1";
   try {
     fetch('./version.txt?t=' + Date.now(), { cache: 'no-store' })
       .then(r => r.ok ? r.text() : null)
@@ -2283,7 +2293,9 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
         const alreadyTried = sessionStorage.getItem('milaisss_reload_to') === v;
         if (v && v !== CURRENT_VERSION && !alreadyTried){
           sessionStorage.setItem('milaisss_reload_to', v);
-          window.location.replace(window.location.pathname + '?v=' + encodeURIComponent(v));
+          // остальные части ссылки (?pay=, ?product=, ?review=) сохраняем — иначе после обновления сайта ссылка из Telegram «терялась»
+          const q = new URLSearchParams(window.location.search); q.set('v', v);
+          window.location.replace(window.location.pathname + '?' + q.toString() + window.location.hash);
         }
       })
       .catch(() => {});
@@ -3367,6 +3379,14 @@ const STR_UZUM = {
   en:{ uzumModalTitle:"Order created — now pay for it", uzumModalText:"Tap the button and the Uzum Bank app opens with the amount and order number filled in. You have 15 minutes to pay.", uzumOpenBtn:"Pay in Uzum Bank", uzumCopyBtn:"Copy payment link", uzumHelp:"If a website or the App Store opens instead of the app, copy the link and paste it into Safari or Chrome.", uzumLaterBtn:"I’ll pay later", uzumCopied:"Link copied — paste it into Safari or Chrome" }
 };
 Object.keys(STR_UZUM).forEach(l => Object.assign(STR[l], STR_UZUM[l]));
+const STR_BAL = {
+  ru:{ balTitle:"Доплата за предзаказ", balText:"Ваш товар приехал 📦 Осталось доплатить {sum} сум. Оплатить до {till}.", balUzum:"Доплатить в Uzum Bank", balClick:"Доплатить через Click" },
+  uz:{ balTitle:"Oldindan buyurtma uchun qolgan to‘lov", balText:"Mahsulotingiz keldi 📦 Yana {sum} so‘m to‘lash qoldi. To‘lash muddati: {till}.", balUzum:"Uzum Bank orqali to‘lash", balClick:"Click orqali to‘lash" },
+  tr:{ balTitle:"Ön sipariş kalan ödemesi", balText:"Ürününüz geldi 📦 Kalan ödeme: {sum} sum. Son ödeme: {till}.", balUzum:"Uzum Bank ile öde", balClick:"Click ile öde" },
+  az:{ balTitle:"Ön sifariş üçün qalan ödəniş", balText:"Məhsulunuz gəldi 📦 Qalan ödəniş: {sum} sum. Son ödəniş: {till}.", balUzum:"Uzum Bank ilə ödə", balClick:"Click ilə ödə" },
+  en:{ balTitle:"Pre-order: remaining payment", balText:"Your item has arrived 📦 Remaining to pay: {sum} sum. Pay by {till}.", balUzum:"Pay in Uzum Bank", balClick:"Pay with Click" }
+};
+Object.keys(STR_BAL).forEach(l => Object.assign(STR[l], STR_BAL[l]));
 const STR_CARTOOS = {
   ru:{ cartItemOut:"Закончился — удалите из корзины", cartItemLeft:"Осталось только {n} шт — удалите и добавьте заново", cartFixItems:"Некоторых товаров из корзины уже нет в наличии. Удалите их, чтобы оформить заказ." },
   uz:{ cartItemOut:"Tugagan — savatdan olib tashlang", cartItemLeft:"Faqat {n} dona qoldi — olib tashlab, qayta qo‘shing", cartFixItems:"Savatdagi ba’zi mahsulotlar tugagan. Buyurtma berish uchun ularni olib tashlang." },
@@ -3830,6 +3850,10 @@ function nxRevMarquee(mq){
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const SPEED = 45; // пикселей в секунду
   let hold = false, idle = 0, last = performance.now(), pos = 0, wrapping = false;
+  // мышка над лентой — проверяем каждый кадр, а не по событиям «зашла/ушла»: событие «ушла» теряется,
+  // если лента спряталась (открыли товар) или страницу прокрутили колёсиком, и лента застывала навсегда
+  const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const hovered = () => canHover && mq.matches(':hover');
   // бесшовный круг: лента = два одинаковых набора; ушли за первый набор — перескакиваем на ту же картинку в другом наборе
   const wrapPos = () => {
     const w = setW(); if (w <= 0 || reduce) return; // без анимации второй набор скрыт — круг не нужен
@@ -3842,7 +3866,7 @@ function nxRevMarquee(mq){
     if (!mq.isConnected) return;
     const dt = Math.min(64, now - last); last = now;
     const w = setW();
-    if (!reduce && !hold && now > idle && w > 0 && !document.hidden){
+    if (!reduce && !hold && !hovered() && now > idle && w > 0 && !document.hidden){
       pos += SPEED * dt / 1000;
       if (pos >= w) pos -= w;
       mq.scrollLeft = pos;
@@ -3854,11 +3878,9 @@ function nxRevMarquee(mq){
   mq.addEventListener('touchstart', grab, { passive:true });
   mq.addEventListener('touchend', release, { passive:true });
   mq.addEventListener('touchcancel', release, { passive:true });
-  // только настоящая мышь: на телефоне после касания браузер шлёт «наведение», и лента бы застывала
-  mq.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') grab(); });
-  mq.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') release(); });
+  mq.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') pos = mq.scrollLeft; }); // ушла мышка — едем дальше сразу, с того же места
   mq.addEventListener('wheel', () => { idle = performance.now() + 2500; }, { passive:true });
-  mq.addEventListener('scroll', () => { if (wrapping) return; if (hold || performance.now() < idle) { wrapPos(); pos = mq.scrollLeft; } }, { passive:true });
+  mq.addEventListener('scroll', () => { if (wrapping) return; if (hold || hovered() || performance.now() < idle) { wrapPos(); pos = mq.scrollLeft; } }, { passive:true });
   mq._raf = requestAnimationFrame(step);
 }
 
@@ -6681,6 +6703,44 @@ function payOrderAgain(orderId){
 // доплата 70% по предзаказу, когда товар приехал (3 дня с момента «Прибыл»)
 function balanceOpen(o){ return o && o.preorder === true && o.depositPaid === true && o.paid !== true && o.status === PRE_ARRIVED && Number(o.arrivedAt) > 0; }
 function balanceLeftMs(o){ return (Number(o.arrivedAt) || 0) + BALANCE_WINDOW_MS - Date.now(); }
+// ссылка из Telegram «?pay=<номер заказа>&s=<сумма>&m=uzum|click&till=<срок>»: заказ читать не нужно,
+// поэтому доплатить можно с любого телефона. Сумму, способ и срок ещё раз проверяет сервер оплаты.
+let _balLink = null;
+(function(){
+  try{
+    const q = new URLSearchParams(location.search);
+    if (!q.has('pay')) return;
+    const id = (q.get('pay') || '').replace(/[^A-Za-z0-9]/g, '');
+    const sum = Math.round(Number(q.get('s')) || 0), m = q.get('m') === 'click' ? 'click' : 'uzum', till = Number(q.get('till')) || 0;
+    ['pay','s','m','till'].forEach(k => q.delete(k));
+    const qs = q.toString(); history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+    // запоминаем на время вкладки: если сайт сразу перезагрузится ради новой версии, окно всё равно откроется
+    if (id.length >= 10 && sum > 0) sessionStorage.setItem('milaisss_bal', JSON.stringify({ id, sum, m, till }));
+  }catch(e){}
+})();
+(function(){
+  try{ _balLink = JSON.parse(sessionStorage.getItem('milaisss_bal') || 'null'); }catch(e){}
+  if (_balLink && _balLink.id) setTimeout(openBalModal, 1200);
+})();
+function openBalModal(){
+  const b = _balLink; if (!b) return;
+  if (b.till && Date.now() > b.till){ try{ sessionStorage.removeItem('milaisss_bal'); }catch(e){} showToast(t('preBalanceExpired')); return; }
+  const tillTxt = b.till ? new Date(b.till).toLocaleString(lang === 'en' ? 'en-GB' : 'ru-RU', { day:'numeric', month:'2-digit', hour:'2-digit', minute:'2-digit' }) : '—';
+  document.getElementById('balText').textContent = t('balText').replace('{sum}', b.sum.toLocaleString('ru-RU')).replace('{till}', tillTxt);
+  document.getElementById('balBtn').textContent = t(b.m === 'click' ? 'balClick' : 'balUzum');
+  document.getElementById('balPayModal').classList.add('open');
+}
+function closeBalModal(){ try{ sessionStorage.removeItem('milaisss_bal'); }catch(e){} document.getElementById('balPayModal').classList.remove('open'); }
+function payBalanceLink(){
+  const b = _balLink; if (!b) return;
+  if (b.till && Date.now() > b.till){ closeBalModal(); showToast(t('preBalanceExpired')); return; }
+  const pid = b.id + '_b';
+  window._payTapAt = Date.now();
+  closeBalModal();
+  if (b.m === 'click'){ goToClickPay(pid, b.sum); return; }
+  try{ localStorage.setItem('milaisss_uzum_wait', JSON.stringify({ id: pid, t: Date.now() })); }catch(e){}
+  _uzumUrl = uzumPayUrl(pid, b.sum); openUzumLink(_uzumUrl);
+}
 function payBalance(orderId, method){
   const o = (_lastOrders || []).find(x => x.id === orderId);
   if (!balanceOpen(o)) return;
