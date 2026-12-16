@@ -157,6 +157,7 @@
   .hm-stage img{ display:block; width:auto; height:auto; max-width:100%; max-height:420px; }
   .hm-pin{ position:absolute; width:22px; height:22px; margin:-11px 0 0 -11px; border-radius:50%; background:#fff; color:#111; font-size:11px; font-weight:800; display:grid; place-items:center; box-shadow:0 2px 8px rgba(0,0,0,.35); }
   .hm-prev{ display:block; max-width:160px; max-height:120px; object-fit:contain; margin-top:8px; border-radius:8px; background:#f2e9df; }
+  .up-btn{ margin-top:6px; padding:8px 12px; font-size:13px; }
 </style>
 </head>
 <body>
@@ -777,10 +778,12 @@ function productFormCardHTML(type){
 
       <label>Ссылка на фото товара (общее, если у цвета нет своего)</label>
       <input type="url" id="f_image_${suf}" placeholder="https://...">
-      <div class="hint">Загрузи фото в любой хостинг картинок (например imgur.com) и вставь сюда ссылку.</div>
+      <button type="button" class="btn secondary up-btn" onclick="pickPhotos(this, 'f_image_${suf}', false, false)">📷 Загрузить фото</button>
+      <div class="hint">Нажмите «Загрузить фото» — фото сохранится прямо на сайте milaisss.com (не пропадёт). Можно и вставить ссылку вручную.</div>
 
       <label>Фото без фона для витрины-магазина (PNG, необязательно)</label>
       <input type="url" id="f_showcase_${suf}" placeholder="https://...png">
+      <button type="button" class="btn secondary up-btn" onclick="pickPhotos(this, 'f_showcase_${suf}', false, true)">📷 Загрузить фото</button>
       <div class="hint">Для сцены «магазин»: вещь на вешалке / пара на полке. Нужен PNG с прозрачным фоном. Если пусто — возьмём обычное фото и уберём белый фон автоматически.</div>
 
       ${sizeFieldHTML(suf, type.sizeMode)}
@@ -894,6 +897,50 @@ function syncColorSizeFields(suf){
   });
 }
 
+/* ---------- «Загрузить фото»: уменьшаем фото в браузере и отправляем воркеру — он кладёт файл на milaisss.com (img/p/) ---------- */
+async function shrinkPhoto(file, keepPng){
+  const url = URL.createObjectURL(file);
+  try{
+    const img = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = url; });
+    const png = keepPng || file.type === 'image/png';
+    for (const max of png ? [1600, 1200, 900] : [1600]){
+      const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      const g = c.getContext('2d');
+      if (!png){ g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); } // у JPEG нет прозрачности — подкладываем белый
+      g.drawImage(img, 0, 0, c.width, c.height);
+      const blob = await new Promise(r => c.toBlob(r, png ? 'image/png' : 'image/jpeg', 0.86));
+      if (blob && (blob.size < 3.5 * 1024 * 1024 || max === 900)) return blob;
+    }
+  } finally { URL.revokeObjectURL(url); }
+}
+function pickPhotos(btn, target, multi, keepPng){
+  const el = typeof target === 'string' ? document.getElementById(target) : target;
+  if (!el) return;
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.multiple = !!multi;
+  inp.onchange = async () => {
+    const files = [...(inp.files || [])].slice(0, 12); if (!files.length) return;
+    const label = btn.textContent; btn.disabled = true; let done = 0, fail = 0;
+    for (const file of files){
+      btn.textContent = `Загружаю ${done + fail + 1} из ${files.length}…`;
+      try{
+        const blob = await shrinkPhoto(file, keepPng);
+        if (!blob) throw new Error('decode');
+        const data = await new Promise((ok, bad) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = bad; fr.readAsDataURL(blob); });
+        const idt = await auth.currentUser.getIdToken();
+        const r = await fetch(WORKER_URL + '/photo/upload', { method:'POST', headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer ' + idt }, body: JSON.stringify({ name: file.name, data }) });
+        const j = await r.json();
+        if (!j || !j.ok || !j.url) throw new Error((j && j.error) || 'upload');
+        if (el.tagName === 'TEXTAREA') el.value = (el.value.trim() ? el.value.trim() + '\n' : '') + j.url; else el.value = j.url;
+        done++;
+      }catch(e){ fail++; console.warn('photo upload', e); }
+    }
+    btn.disabled = false; btn.textContent = label;
+    if (fail && !done) alert('Не удалось загрузить фото. Если это фото с iPhone в формате HEIC — сделайте скриншот фото или сохраните его как JPEG и попробуйте снова.');
+    else adminToast(`Загружено фото: ${done}${fail ? `, не получилось: ${fail}` : ''}. На сайте фото появится через 1–2 минуты — товар можно сохранять сразу.`);
+  };
+  inp.click();
+}
 function addColorRow(containerId, data, suf){
   { const box = document.getElementById(containerId); if (box && box.children.length >= 12){ if (!data) alert('Не больше 12 цветов у одного товара'); return; } } // больше 12 — база не даст покупателю оформить заказ
   data = data || { name: '', hex: '#8a8479', images: [], nameTranslations: {}, sizeStocks: {} };
@@ -913,6 +960,7 @@ function addColorRow(containerId, data, suf){
     </div>
     <label style="margin:6px 0 4px;">Фото этого цвета (по одной ссылке на строке — можно несколько)</label>
     <textarea class="c-images" rows="3" placeholder="https://...&#10;https://...">${escH(existingImages.join('\n'))}</textarea>
+    <button type="button" class="btn secondary up-btn" onclick="pickPhotos(this, this.previousElementSibling, true, false)">📷 Загрузить фото</button>
     <input type="text" class="c-name-tr" value="${escH(trStr)}" style="margin-top:6px;">
     <label style="margin:10px 0 4px;">Наличие по размерам (для этого цвета)</label>
     <div class="color-size-stocks-wrap">${colorSizeStocksHTML(labels, data.sizeStocks)}</div>
