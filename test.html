@@ -1245,87 +1245,46 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
     .nx-item{ width:clamp(220px,22vw,340px); }
   }
 
-  /* ===== ПРИМЕРОЧНАЯ (вместо орбиты) ===== */
-  .ft{ display:none; }
-  .nx-hero.fit > *:not(.ft){ display:none !important; }
-  .nx-hero.fit{ display:block; min-height:0; }
-  @media (max-width:767px){ .nx-hero.fit{ padding-bottom:26px; } }
-  .nx-hero.fit .ft{ display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
-  .ft-head h1{ font-size:clamp(26px,7.4vw,34px); color:var(--ink); margin:0; }
-  .ft-head p{ display:none; }
-  .ft-stage{ position:relative; height:min(50vh,460px); height:min(50svh,460px); min-height:320px; touch-action:pan-y; cursor:grab; user-select:none; -webkit-user-select:none; overflow:hidden; border-radius:26px;
-    background:radial-gradient(ellipse 62% 56% at 50% 46%, color-mix(in srgb, var(--surface, #fff) 85%, transparent), transparent 72%), color-mix(in srgb, var(--stone) 62%, var(--bg)); }
-  html[data-theme="dark"] .ft-stage{ background:radial-gradient(ellipse 60% 60% at 50% 46%, #8b93a1, #39424f 78%); }
-  .ft-stage.drag{ cursor:grabbing; }
-  .ft-fig{ position:absolute; left:50%; top:0; height:91%; aspect-ratio:680/1500; transform:translateX(-50%); }
-  .ft-fig::after{ content:''; position:absolute; left:4%; right:4%; bottom:1.6%; height:3.4%; border-radius:50%; background:radial-gradient(ellipse at center, rgba(40,20,10,.34), rgba(40,20,10,0) 70%); z-index:0; }
-  .ft-s{ position:absolute; inset:0; pointer-events:none; }
-  .ft-s[data-s=shoes]{ z-index:1; } .ft-s[data-s=bottom]{ z-index:2; } .ft-s[data-s=top]{ z-index:3; } .ft-s[data-s=scarf]{ z-index:4; } .ft-s[data-s=head]{ z-index:5; } .ft-s[data-s=hat]{ z-index:6; }
-  .ft-p{ position:absolute; inset:0; transition:transform .42s cubic-bezier(.22,.9,.25,1), opacity .32s ease; will-change:transform; }
-  .ft-p.now{ transition:none; }
-  .ft-p img, .ft-mini img{ position:absolute; max-width:none; pointer-events:none; -webkit-user-drag:none; }
-  .ft-p img.sh{ transition:transform .35s ease; }
-  .ft-ar{ position:absolute; z-index:8; width:44px; height:44px; margin-top:-22px; border-radius:50%; border:0; background:transparent; color:var(--ink); display:grid; place-items:center; cursor:pointer; padding:0; -webkit-tap-highlight-color:transparent; }
-  .ft-ar i{ width:32px; height:32px; border-radius:50%; display:grid; place-items:center; background:color-mix(in srgb, var(--bg) 78%, transparent); border:1px solid var(--line); transition:background .2s, color .2s; }
-  .ft-ar svg{ width:14px; height:14px; } .ft-ar.l{ left:6px; } .ft-ar.r{ right:6px; } .ft-ar.l svg{ transform:scaleX(-1); }
-  .ft-ar.on i{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
-  @media (hover:hover){ .ft-ar:hover i{ background:var(--ink); color:var(--bg); } }
-  .ft-side{ min-width:0; display:flex; flex-direction:column; } .ft-side > *{ flex:none; }
-  .ft-now{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; width:100%; background:none; border:0; padding:4px 0; font:inherit; text-align:left; color:var(--ink); cursor:pointer; min-height:30px; }
-  .ft-now span{ font-weight:700; font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; } .ft-now span small{ color:var(--muted); font-weight:500; font-size:12.5px; }
-  .ft-now b{ font-family:'Space Grotesk','Inter',sans-serif; font-size:15px; white-space:nowrap; }
-  .ft-tabs{ display:flex; gap:4px; margin:4px 0 8px; }
-  .ft-tabs button{ flex:1 1 auto; min-width:0; height:36px; padding:0 6px; border-radius:18px; border:1px solid var(--line); background:transparent; color:var(--ink); font:600 12px 'Inter',sans-serif; cursor:pointer; white-space:nowrap; }
-  .ft-tabs button.on{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
-  .ft-strip{ display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; padding:2px; -webkit-overflow-scrolling:touch; } .ft-strip::-webkit-scrollbar{ display:none; }
-  .ft-th{ flex:none; width:62px; height:66px; border-radius:14px; border:1.5px solid transparent; background:var(--stone); padding:5px; cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--muted); font:600 10.5px 'Inter',sans-serif; }
-  html[data-theme="dark"] .ft-th{ background:#6f7888; color:#fff; }
-  .ft-th.on{ border-color:var(--burgundy, #6A1626); box-shadow:0 0 0 1.5px var(--burgundy, #6A1626); }
-  .ft-th img{ min-width:0; max-width:100%; max-height:100%; object-fit:contain; } .ft-th img + img{ margin-left:3px; } .ft-th img:not(:only-child){ max-width:46%; }
-  .ft-worn{ display:none; }
-  .ft-buy{ display:flex; gap:8px; order:-1; margin:0 0 6px; } /* телефон: кнопка заказа сразу под моделью, её не закрывает нижнее меню */
-  .ft-go{ flex:1; min-width:0; min-height:52px; border-radius:26px; border:0; background:var(--ink); color:var(--bg); font:700 14.5px 'Inter',sans-serif; cursor:pointer; padding:0 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
-  .ft-go b{ font-family:'Space Grotesk','Inter',sans-serif; white-space:nowrap; }
-  .ft-rnd{ flex:none; width:52px; height:52px; border-radius:50%; border:1px solid var(--line); background:transparent; color:var(--ink); display:grid; place-items:center; cursor:pointer; } .ft-rnd svg{ width:20px; height:20px; }
-  .ft-models{ position:absolute; z-index:9; left:10px; bottom:8px; display:flex; gap:6px; }
-  .ft-models button{ width:40px; height:40px; border-radius:50%; border:2px solid transparent; padding:0; overflow:hidden; background:var(--bg); cursor:pointer; position:relative; }
-  .ft-models button.on{ border-color:var(--burgundy, #6A1626); } .ft-models img{ position:absolute; left:14%; top:8%; width:72%; }
-  .ft-hint{ position:absolute; z-index:7; right:10px; bottom:12px; background:color-mix(in srgb, var(--bg) 88%, transparent); color:var(--ink); border-radius:16px; padding:7px 13px; font:600 12px 'Inter',sans-serif; white-space:nowrap; transition:opacity .4s; pointer-events:none; }
-  .ft-stage.used .ft-hint{ opacity:0; }
-  .ft-mini{ position:relative; height:250px; aspect-ratio:680/1500; margin:0 auto; }
+  /* ===== ГОТОВЫЕ ОБРАЗЫ НА МОДЕЛЯХ (вместо орбиты) ===== */
+  .mo{ display:none; }
+  .nx-hero.mod > *:not(.mo){ display:none !important; }
+  .nx-hero.mod{ display:block; min-height:0; }
+  @media (max-width:899px){ .nx-hero.mod{ padding-bottom:26px; } }
+  .nx-hero.mod .mo{ display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+  .mo-head h1{ font-size:clamp(26px,7.4vw,34px); color:var(--ink); margin:0; }
+  .mo-head p, .mo-ths{ display:none; }
+  .mo-stage{ position:relative; border-radius:26px; overflow:hidden; background:#E9E0D2; height:min(100vh - 344px,560px); height:min(100svh - 344px,560px); min-height:440px; }
+  .mo-track{ display:flex; height:100%; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain; cursor:grab; }
+  .mo-track::-webkit-scrollbar{ display:none; }
+  .mo-track.drag{ scroll-snap-type:none; cursor:grabbing; }
+  .mo-sl{ flex:0 0 100%; height:100%; scroll-snap-align:center; scroll-snap-stop:always; }
+  .mo-sl img{ width:100%; height:100%; object-fit:cover; object-position:50% 54%; display:block; -webkit-user-drag:none; user-select:none; pointer-events:none; }
+  .mo-tag{ position:absolute; left:14px; top:14px; z-index:2; color:#17110F; background:rgba(255,255,255,.82); border-radius:14px; padding:5px 11px; font:700 13px 'Space Grotesk','Inter',sans-serif; pointer-events:none; }
+  .mo-ar{ position:absolute; top:50%; z-index:2; width:44px; height:44px; margin-top:-22px; border:0; border-radius:50%; background:rgba(255,255,255,.82); color:#17110F; display:grid; place-items:center; cursor:pointer; }
+  .mo-ar svg{ width:17px; height:17px; } .mo-ar.l{ left:10px; } .mo-ar.r{ right:10px; } .mo-ar.l svg{ transform:scaleX(-1); }
+  .mo-bar{ position:absolute; left:16px; right:16px; bottom:12px; z-index:2; display:flex; gap:5px; pointer-events:none; }
+  .mo-bar i{ flex:1; height:3px; border-radius:2px; background:rgba(23,17,15,.18); transition:background .3s; } .mo-bar i.on{ background:#6A1626; }
+  .mo-side{ min-width:0; display:flex; flex-direction:column; }
+  .mo-nm{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; } .mo-nm b{ font-size:19px; font-weight:800; color:var(--ink); } .mo-nm span{ font:700 18px 'Space Grotesk','Inter',sans-serif; color:var(--ink); white-space:nowrap; }
+  .mo-go{ width:100%; min-height:52px; margin:10px 0 6px; border:0; border-radius:26px; background:var(--ink); color:var(--bg); font:700 15px 'Inter',sans-serif; cursor:pointer; }
+  .mo-it{ display:grid; grid-template-columns:52px minmax(0,1fr) auto; gap:12px; align-items:center; width:100%; padding:9px 0; border:0; border-bottom:1px solid var(--line); background:none; color:var(--ink); font:600 14px/1.3 'Inter',sans-serif; text-align:left; cursor:pointer; }
+  .mo-it:last-child{ border-bottom:0; }
+  .mo-it > i{ display:block; width:52px; height:52px; border-radius:12px; overflow:hidden; background:var(--stone); } .mo-it img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .mo-it > span{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; } .mo-it > b{ font:700 14px 'Space Grotesk','Inter',sans-serif; white-space:nowrap; }
+  .mo-note{ margin:8px 0 0; font-size:11.5px; line-height:1.4; color:var(--muted); }
+  .mo.sw .mo-nm, .mo.sw .mo-its{ animation:moSw .35s ease; } @keyframes moSw{ from{ opacity:.15; transform:translateY(6px); } }
   .nx-ls-sz button.pre{ position:relative; border-color:color-mix(in srgb, var(--accent-strong, #E07A2E) 55%, transparent); }
   .nx-ls-sz button.pre::after{ content:''; position:absolute; top:3px; right:5px; width:6px; height:6px; border-radius:50%; background:var(--accent-strong, #E07A2E); }
   .nx-ls-leg{ font-size:12px; color:var(--muted); margin:10px 0 2px; } .nx-ls-leg i{ display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--accent-strong, #E07A2E); margin-right:5px; vertical-align:1px; }
   @media (min-width:900px){
-    .nx-hero.fit .ft{ grid-template-columns:minmax(230px,.8fr) minmax(360px,1.15fr) minmax(320px,1fr); gap:36px; align-items:center; }
-    .ft-head h1{ font-size:clamp(36px,3.9vw,56px); } .ft-head h1.long{ font-size:clamp(26px,2.6vw,38px); } .ft-head p{ display:block; color:var(--muted); font-size:15px; line-height:1.55; margin:16px 0 0; max-width:30ch; }
-    .ft-stage{ height:min(calc(100vh - 150px), 760px); min-height:520px; }
-    .ft-ar.l{ left:14px; } .ft-ar.r{ right:14px; }
-    .ft-strip{ flex-wrap:wrap; max-height:226px; overflow:auto; }
-    .ft-buy{ order:0; margin:14px 0 0; }
-    .ft-worn{ display:block; margin-top:16px; border-top:1px solid var(--line); }
-    .ft-worn button{ display:flex; justify-content:space-between; gap:12px; width:100%; padding:10px 0; border:0; border-bottom:1px solid var(--line); background:none; color:var(--ink); font:500 13.5px 'Inter',sans-serif; text-align:left; cursor:pointer; } .ft-worn button b{ white-space:nowrap; }
+    .nx-hero.mod .mo{ grid-template-columns:minmax(230px,.85fr) auto minmax(300px,1fr); gap:44px; align-items:center; }
+    .mo-head h1{ font-size:clamp(34px,3.5vw,52px); } .mo-head p{ display:block; color:var(--muted); font-size:15px; line-height:1.55; margin:16px 0 22px; max-width:30ch; }
+    .mo-ths{ display:grid; grid-template-columns:repeat(4,58px); gap:8px; } .mo-ths button{ padding:0; width:58px; height:74px; border-radius:12px; overflow:hidden; border:2px solid transparent; background:#E9E0D2; cursor:pointer; } .mo-ths button.on{ border-color:var(--burgundy, #6A1626); }
+    .mo-ths img{ width:100%; height:100%; object-fit:cover; object-position:50% 12%; transform:scale(1.5); transform-origin:50% 12%; display:block; }
+    .mo-stage{ height:min(calc(100vh - 150px), 780px); min-height:520px; aspect-ratio:2/3; }
+    .mo-nm b{ font-size:26px; } .mo-side .mo-go{ order:3; margin:16px 0 0; } .mo-note{ order:4; } .mo-its{ margin-top:12px; }
   }
-  @media (prefers-reduced-motion: reduce){ .ft-p{ transition:opacity .2s; } }
-
-  /* ===== «РАЗБЕЙ ЛЁД»: вещь за осколками ===== */
-  #nxIceSec.nx-hide{ display:none; }
-  .ice{ position:relative; margin-top:18px; border-radius:26px; overflow:hidden; background:#2b2f36; height:min(132vw, 620px); touch-action:pan-y; user-select:none; -webkit-user-select:none; cursor:pointer; -webkit-tap-highlight-color:transparent; }
-  .ice canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; }
-  .ice-top{ position:absolute; left:16px; right:16px; top:14px; display:flex; justify-content:space-between; align-items:flex-start; pointer-events:none; transition:opacity .4s; }
-  .ice-n{ font:700 15px 'Space Grotesk','Inter',sans-serif; color:#fff; background:rgba(20,22,28,.62); border-radius:14px; padding:5px 11px; }
-  .ice-skip{ pointer-events:auto; min-height:44px; margin:-8px -6px 0 0; padding:8px 6px; border:0; background:none; cursor:pointer; } .ice-skip span{ display:block; font:600 12px 'Inter',sans-serif; color:#fff; background:rgba(20,22,28,.62); border-radius:14px; padding:7px 12px; }
-  .ice-hint{ position:absolute; left:50%; bottom:20px; transform:translateX(-50%); font:700 13px 'Inter',sans-serif; color:#17110F; background:#fff; border-radius:20px; padding:10px 17px; white-space:nowrap; pointer-events:none; transition:opacity .35s; animation:icePulse 1.8s ease-in-out infinite; }
-  @keyframes icePulse{ 50%{ transform:translateX(-50%) scale(1.05); } }
-  .ice.used .ice-hint, .ice.done .ice-hint{ opacity:0; animation:none; } .ice.done .ice-hint{ visibility:hidden; }
-  .ice.done{ cursor:default; } .ice.done .ice-top{ opacity:0; visibility:hidden; }
-  .ice-end{ position:absolute; left:0; right:0; bottom:0; padding:90px 18px 18px; color:#fff; background:linear-gradient(0deg, rgba(38,6,14,.92) 30%, rgba(38,6,14,0)); opacity:0; visibility:hidden; transform:translateY(24px); transition:opacity .6s .35s, transform .6s .35s cubic-bezier(.2,.8,.2,1), visibility 0s .35s; }
-  .ice.done .ice-end{ opacity:1; visibility:visible; transform:none; }
-  .ice-end b{ display:block; font-size:19px; font-weight:800; line-height:1.25; } .ice-end small{ display:block; font:700 17px 'Space Grotesk','Inter',sans-serif; margin:5px 0 13px; }
-  .ice-act{ display:flex; gap:8px; } .ice-act button{ min-height:48px; border-radius:24px; font:700 14.5px 'Inter',sans-serif; cursor:pointer; padding:0 22px; }
-  .ice-buy{ border:0; background:#fff; color:#17110F; } .ice-again{ border:1px solid rgba(255,255,255,.5); background:transparent; color:#fff; }
-  @media (min-width:900px){ .ice{ height:min(68vh, 640px); min-height:460px; } .ice-end{ padding:0; left:40px; right:auto; bottom:40px; width:290px; background:none; } .ice-end b{ font-size:27px; } .ice-end small{ font-size:20px; margin:8px 0 18px; } .ice-top{ left:22px; right:22px; top:20px; } }
-  @media (prefers-reduced-motion: reduce){ .ice-hint{ animation:none; } .ice-end{ transition:none; } }
+  @media (prefers-reduced-motion: reduce){ .mo.sw .mo-nm, .mo.sw .mo-its{ animation:none; } }
 
   /* ===== 2. КАТЕГОРИИ ===== */
   .nx-cats{ display:grid; grid-template-columns:repeat(2, 1fr); gap:12px; }
@@ -1402,7 +1361,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .nx-ls-x{ position:absolute; top:10px; right:12px; z-index:3; width:36px; height:36px; border-radius:50%; border:0; background:var(--surface, rgba(0,0,0,.06)); color:var(--ink); font-size:22px; line-height:36px; cursor:pointer; }
   .nx-ls-body{ overflow-y:auto; -webkit-overflow-scrolling:touch; padding:14px 18px 8px; flex:1; }
   .nx-ls-top{ display:flex; justify-content:center; margin:6px 0 10px; }
-  .nx-ls-photo{ max-height:42vh; max-width:100%; object-fit:contain; display:block; }
+  .nx-ls-photo{ max-height:42vh; max-width:100%; object-fit:contain; display:block; border-radius:18px; }
   html:not([data-theme="dark"]) .nx-ls-photo{ mix-blend-mode:multiply; }
   .nx-ls-collage{ display:flex; gap:8px; justify-content:center; width:100%; }
   .nx-ls-collage > div{ flex:1; max-width:160px; aspect-ratio:3/4; position:relative; }
@@ -1856,18 +1815,11 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
 
     <!-- ===== новая главная ===== -->
     <section class="nx-hero" id="nxHero">
-      <div class="ft" id="ft">
-        <div class="ft-head"><h1 class="nx-display" id="ftH"></h1><p id="ftSub"></p></div>
-        <div class="ft-stage" id="ftStage"><div class="ft-fig" id="ftFig">
-          <div class="ft-s" data-s="shoes"></div><div class="ft-s" data-s="bottom"></div><div class="ft-s" data-s="top"></div><div class="ft-s" data-s="scarf"></div><div class="ft-s" data-s="head"></div><div class="ft-s" data-s="hat"></div></div>
-          <div class="ft-models" id="ftModels"></div><div class="ft-hint" id="ftHint"></div></div>
-        <div class="ft-side">
-          <button type="button" class="ft-now" id="ftNow"></button>
-          <div class="ft-tabs" id="ftTabs"></div>
-          <div class="ft-strip" id="ftStrip"></div>
-          <div class="ft-worn" id="ftWorn"></div>
-          <div class="ft-buy"><button type="button" class="ft-rnd" id="ftRnd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h4v4M4 20L20 4M20 16v4h-4M14.5 14.5L20 20M4 4l5.5 5.5"/></svg></button><button type="button" class="ft-go" id="ftGo"></button></div>
-        </div>
+      <div class="mo" id="mo">
+        <div class="mo-head"><h1 class="nx-display" id="moH"></h1><p id="moSub"></p><div class="mo-ths" id="moThs"></div></div>
+        <div class="mo-stage"><div class="mo-track" id="moTrack" tabindex="-1"></div><span class="mo-tag" id="moTag"></span>
+          <button type="button" class="mo-ar l" id="moPrev"></button><button type="button" class="mo-ar r" id="moNext"></button><div class="mo-bar" id="moBar"></div></div>
+        <div class="mo-side"><div class="mo-nm" id="moNm"></div><button type="button" class="mo-go" id="moGo"></button><div class="mo-its" id="moIts"></div><p class="mo-note" id="moNote"></p></div>
       </div>
       <div class="nx-hero-info">
         <div class="nx-idx" id="nxIdx">01 / 07</div>
@@ -1879,15 +1831,6 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
       <div class="nx-orbit" id="nxOrbit"><svg class="nx-ring"><ellipse/></svg></div>
       <div class="nx-drag"><div class="nx-track" id="nxTrack"><span class="nx-knob" id="nxKnob"></span></div><div class="nx-drag-lbl"><span>01</span><span data-nx="drag">Листай →</span><span id="nxDragTo">07</span></div></div>
       <div class="nx-sizes" id="nxSizes"><div class="nx-sizes-h"><span data-nx="size">Размер</span><button id="nxGuide" data-nx="guide">Таблица размеров</button></div><div class="nx-sz" id="nxSz"></div></div>
-    </section>
-
-    <section class="nx-sec nx-hide" id="nxIceSec">
-      <div class="nx-eyebrow" id="iceE"></div><h2 class="nx-h2" id="iceH"></h2><p class="nx-sub" id="iceS"></p>
-      <div class="ice" id="ice"><canvas id="iceCv" aria-hidden="true"></canvas>
-        <div class="ice-top"><span class="ice-n" id="iceN"></span><button type="button" class="ice-skip" id="iceSkip"><span></span></button></div>
-        <div class="ice-hint" id="iceHint"></div>
-        <div class="ice-end"><b id="iceNm"></b><small id="icePr"></small><div class="ice-act"><button type="button" class="ice-buy" id="iceBuy"></button><button type="button" class="ice-again" id="iceAgain"></button></div></div>
-      </div>
     </section>
 
     <section class="nx-sec" id="nxCatsSec">
@@ -8059,254 +8002,83 @@ function wireOrbit(){
   szBox.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') idleUntil = Date.now() + 4000; });
   szBox.addEventListener('pointerdown', () => { idleUntil = Date.now() + 5000; });
   setInterval(() => {
-    if (ftOn || !orb.length || orb.length < 2 || drag || td || document.hidden || Date.now() < idleUntil) return;
+    if (moOn || !orb.length || orb.length < 2 || drag || td || document.hidden || Date.now() < idleUntil) return;
     const home = document.getElementById('home'); if (!home || !home.classList.contains('active')) return;
     const r = box.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
     goStep(1); // после последнего — дальше по кругу первый, без прокрутки назад
   }, 3200);
   addEventListener('resize', layout);
-  addEventListener('keydown', e => { const tg = e.target; if (tg && (tg.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))) return; if (!document.getElementById('home').classList.contains('active')) return; const sgm = document.getElementById('nxSizeGuide'); if (sgm && sgm.classList.contains('show')) return; const r = $('nxHero').getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; if (ftOn){ const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0, ls = document.getElementById('nxLs'); if (d && !(ls && ls.classList.contains('open'))){ ftUse(); ftStep(ftTab, d); } return; } if (e.key === 'ArrowRight') goStep(1); if (e.key === 'ArrowLeft') goStep(-1); });
+  addEventListener('keydown', e => { const tg = e.target; if (tg && (tg.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))) return; if (!document.getElementById('home').classList.contains('active')) return; const sgm = document.getElementById('nxSizeGuide'); if (sgm && sgm.classList.contains('show')) return; const r = $('nxHero').getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; if (moOn){ const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0, ls = document.getElementById('nxLs'); if (d && !(ls && ls.classList.contains('open'))){ moUsed = true; moGo(moI + d, true); } return; } if (e.key === 'ArrowRight') goStep(1); if (e.key === 'ArrowLeft') goStep(-1); });
 }
 
-/* ---------- 1а. примерочная: модель, на которой листают вещи (слои img/fit, холст 680×1500) ---------- */
-const FT_BOX = {"bean0":[263,21,150,127],"bean1":[262,21,151,127],"bean2":[263,21,150,127],"bean3":[263,22,150,126],"bomber":[131,233,444,669],"card0":[86,244,490,626],"card1":[85,239,494,631],"card2":[97,242,491,628],"fle0":[90,244,497,630],"fle1":[86,244,506,630],"fle2":[90,244,499,630],"head1":[269,62,143,222],"head2":[269,61,140,227],"hood1":[116,232,454,681],"hood2":[119,236,447,673],"jean0":[192,726,293,669],"jean1":[179,745,307,633],"por":[88,257,499,605],"s_bamL":[196,1365,104,99],"s_bamR":[392,1365,108,99],"s_dunkL":[184,1346,111,117],"s_dunkR":[404,1344,105,120],"s_lowL":[176,1354,127,110],"s_lowR":[380,1356,107,108],"s_midL":[205,1352,102,113],"s_midR":[415,1352,99,112],"scarf0":[235,209,210,363],"scarf1":[234,208,212,359],"scarf2":[235,209,210,363],"set0b":[100,626,483,774],"set0t":[92,204,500,546],"set1b":[105,626,478,768],"set1t":[92,204,498,546],"tee":[128,242,432,640],"vod0":[89,261,495,625],"vod1":[89,261,495,625],"vod2":[89,261,495,625],"vod3":[89,261,495,625]};
-// s — часть тела, f — слой, id — товар (в тесте у шапки свой номер), k — кусок имени фото нужного цвета, sh — сдвиг обуви под эти штаны
-const FT_ITEMS = [
-  { s:'top', f:'bomber', id:['pTE32OFBVdwz4T3AeD21'] }, { s:'top', f:'hood1', id:['FxPBiqHmpBO2tVfVqeoF'] }, { s:'top', f:'tee', id:['jTM7PnRI6KxGMyYhYChE'] },
-  { s:'top', f:'card1', id:['K614z7pN9f6bY7UYEfvC'], k:'3rbczvt8' }, { s:'top', f:'fle0', id:['uUfOU6kYH3WAYJoDLy1y'], k:'dvdzpwhl' }, { s:'top', f:'hood2', id:['FxPBiqHmpBO2tVfVqeoF'] },
-  { s:'top', f:'vod0', id:['b5EvEcG10HIfN2EwTHSj'], k:'vodolazka-molochnyy' }, { s:'top', f:'set1t', fb:'set1b', sh:[-24,26,-12], id:['VQI9hv2KH0gRixFYjJdp'], k:'hnppxbpm' }, { s:'top', f:'por', id:['l0gxm1Llts8RSTdj6JLP'] },
-  { s:'top', f:'card0', id:['K614z7pN9f6bY7UYEfvC'], k:'chmmcns0' }, { s:'top', f:'vod3', id:['b5EvEcG10HIfN2EwTHSj'], k:'vodolazka-kofeynyy' }, { s:'top', f:'fle1', id:['uUfOU6kYH3WAYJoDLy1y'], k:'cxdnxspr' },
-  { s:'top', f:'set0t', fb:'set0b', sh:[-24,26,-3], id:['VQI9hv2KH0gRixFYjJdp'], k:'3nbkmnf1' }, { s:'top', f:'vod2', id:['b5EvEcG10HIfN2EwTHSj'], k:'vodolazka-temno-seryy' }, { s:'top', f:'card2', id:['K614z7pN9f6bY7UYEfvC'], k:'qr0xng9z' },
-  { s:'top', f:'fle2', id:['uUfOU6kYH3WAYJoDLy1y'], k:'mgh1jbxc' }, { s:'top', f:'vod1', id:['b5EvEcG10HIfN2EwTHSj'], k:'vodolazka-chernyy' },
-  { s:'bottom', f:'jean1', sh:[13,-5,-18], id:['pBKfz2ksLeF8CYF8drbH'], k:'fyn0pj8p' }, { s:'bottom', f:'jean0', sh:[20,8,-12], id:['pBKfz2ksLeF8CYF8drbH'], k:'2ydbtf0p' },
-  { s:'shoes', f:'s_low', id:['a2P0fWBDXtnpQTQO9iLn'] }, { s:'shoes', f:'s_bam', id:['2S68std2EsNdsSo4XXwD'] }, { s:'shoes', f:'s_dunk', id:['FMa06fdSKxcueq7mG8fy'] }, { s:'shoes', f:'s_mid', id:['Y1SlgCkCoqAhqo63WJ6I'] },
-  { s:'hat', f:'bean0', id:['6sL6mIKKGBBM9j2IiBRB', 'mDtTh5tmFl76PibU9Iwj'], k:'shapka-361' }, { s:'hat', f:'bean3', id:['6sL6mIKKGBBM9j2IiBRB', 'mDtTh5tmFl76PibU9Iwj'], k:'shapka-molochnyy' }, { s:'hat', f:'bean1', id:['6sL6mIKKGBBM9j2IiBRB', 'mDtTh5tmFl76PibU9Iwj'], k:'shapka-svetlo' }, { s:'hat', f:'bean2', id:['6sL6mIKKGBBM9j2IiBRB', 'mDtTh5tmFl76PibU9Iwj'], k:'shapka-temno' },
-  { s:'scarf', f:'scarf0', id:['KRaPhV28wAsLgUsuglyG'], k:'sharf-seryy' }, { s:'scarf', f:'scarf1', id:['KRaPhV28wAsLgUsuglyG'], k:'sharf-chernyy' }, { s:'scarf', f:'scarf2', id:['KRaPhV28wAsLgUsuglyG'], k:'sharf-ovsyanyy' }
+/* ---------- 1а. готовые образы на моделях: одно фото — весь образ, листается вбок ---------- */
+// f — фото img/looks/<f>-900.webp, it — куски имён фото нужного цвета (по ним находим товар и цвет)
+const MO_LOOKS = [
+  { f:'gory', n:{ ru:'Горы', uz:'Tog‘lar', tr:'Dağlar', az:'Dağlar', en:'Mountains' }, it:['mgh1jbxc', 'xqbypc20', 'd1sqy9t5'] },
+  { f:'nebo', n:{ ru:'Чистое небо', uz:'Musaffo osmon', tr:'Açık gökyüzü', az:'Təmiz səma', en:'Clear sky' }, it:['65pc98g0', 'j2bj1q8t', '0qmg2cjy'] },
+  { f:'pesok', n:{ ru:'Синий и песок', uz:'Ko‘k va qum', tr:'Lacivert ve kum', az:'Göy və qum', en:'Navy & sand' }, it:['qr0xng9z', 'qmlwfbsn', 'g26fnxkv', 'qm4jpsmz'] },
+  { f:'kofe', n:{ ru:'Кофе', uz:'Qahva', tr:'Kahve', az:'Qəhvə', en:'Coffee' }, it:['pvc6b0cr', 'xdrh6rgv', 'ydghyvxl', 'n0jk1b0j'] },
+  { f:'bordo', n:{ ru:'Бордо с чёрным', uz:'Bordo va qora', tr:'Bordo ve siyah', az:'Bordo və qara', en:'Burgundy & black' }, it:['dvdzpwhl', 'rp63fjgn', 'rsd4pnnf', 'tqbtjpgk'] },
+  { f:'vishnya', n:{ ru:'Вишня и чёрный', uz:'Olcha va qora', tr:'Vişne ve siyah', az:'Albalı və qara', en:'Cherry & black' }, it:['x876xfqp', 'xqbypc20', '3r36stjq', '5t7swptp'] },
+  { f:'tuman', n:{ ru:'Серый туман', uz:'Kulrang tuman', tr:'Gri sis', az:'Boz duman', en:'Grey mist' }, it:['hnppxbpm', '3jgrffwn', 'wvw5zvsf'] },
+  { f:'krasny', n:{ ru:'Красный акцент', uz:'Qizil urg‘u', tr:'Kırmızı vurgu', az:'Qırmızı vurğu', en:'Red accent' }, it:['3nbkmnf1', 'g28phqt4'] }
 ];
-const FT_TX = {
-  ru:{ h:'Собери свой образ.', sub:'Листай вещи прямо на модели: шапку, верх, низ и обувь. Понравилось — закажи всё сразу.', hint:'Листай вещи пальцем ← →', hat:'Шапка', scarf:'Шарф', top:'Верх', bottom:'Низ', shoes:'Обувь', none:'Без', go:'Заказать образ', rnd:'Случайный образ', model:'Модель', prev:'назад', next:'дальше', look:'Твой образ' },
-  uz:{ h:'O‘z obrazingni yig‘.', sub:'Kiyimlarni modelning o‘zida almashtiring: shapka, ust, past va oyoq kiyim. Yoqdimi — hammasini birdan buyurtma qiling.', hint:'Kiyimlarni suring ← →', hat:'Shapka', scarf:'Sharf', top:'Ust', bottom:'Past', shoes:'Oyoq', none:'Yo‘q', go:'Obrazga buyurtma', rnd:'Tasodifiy obraz', model:'Model', prev:'orqaga', next:'oldinga', look:'Sizning obrazingiz' },
-  tr:{ h:'Kombinini oluştur.', sub:'Parçaları model üzerinde değiştir: bere, üst, alt ve ayakkabı. Beğendin mi — hepsini birden sipariş et.', hint:'Parçaları kaydır ← →', hat:'Bere', scarf:'Atkı', top:'Üst', bottom:'Alt', shoes:'Ayakkabı', none:'Yok', go:'Kombini sipariş et', rnd:'Rastgele kombin', model:'Model', prev:'geri', next:'ileri', look:'Senin kombinin' },
-  az:{ h:'Öz obrazını yığ.', sub:'Geyimləri modelin üzərində dəyiş: papaq, üst, alt və ayaqqabı. Bəyəndin — hamısını birdən sifariş et.', hint:'Geyimləri sürüşdür ← →', hat:'Papaq', scarf:'Şərf', top:'Üst', bottom:'Alt', shoes:'Ayaqqabı', none:'Yox', go:'Obrazı sifariş et', rnd:'Təsadüfi obraz', model:'Model', prev:'geri', next:'irəli', look:'Sənin obrazın' },
-  en:{ h:'Build your look.', sub:'Swipe pieces right on the model: hat, top, bottom and shoes. Like it? Order the whole look at once.', hint:'Swipe the clothes ← →', hat:'Hat', scarf:'Scarf', top:'Top', bottom:'Bottom', shoes:'Shoes', none:'None', go:'Order the look', rnd:'Random look', model:'Model', prev:'back', next:'next', look:'Your look' }
+const MO_TX = {
+  ru:{ h:'Готовые образы.', sub:'Листай образы. Понравился — закажи его целиком или выбери отдельную вещь.', go:'Заказать образ', look:'Твой образ', note:'Модели созданы с помощью ИИ, вещи — из нашего магазина.', prev:'Предыдущий образ', next:'Следующий образ' },
+  uz:{ h:'Tayyor obrazlar.', sub:'Obrazlarni varaqlang. Yoqdimi — hammasini birdan yoki bitta kiyimni buyurtma qiling.', go:'Obrazga buyurtma', look:'Sizning obrazingiz', note:'Modellar sun’iy intellekt yordamida yaratilgan, kiyimlar — do‘konimizdan.', prev:'Oldingi obraz', next:'Keyingi obraz' },
+  tr:{ h:'Hazır kombinler.', sub:'Kombinleri kaydır. Beğendin mi — hepsini ya da tek bir parçayı sipariş et.', go:'Kombini sipariş et', look:'Senin kombinin', note:'Modeller yapay zekâ ile oluşturuldu, ürünler mağazamızdan.', prev:'Önceki kombin', next:'Sonraki kombin' },
+  az:{ h:'Hazır obrazlar.', sub:'Obrazları vərəqlə. Bəyəndin — hamısını və ya tək bir geyimi sifariş et.', go:'Obrazı sifariş et', look:'Sənin obrazın', note:'Modellər süni intellektlə yaradılıb, geyimlər mağazamızdandır.', prev:'Əvvəlki obraz', next:'Növbəti obraz' },
+  en:{ h:'Ready looks.', sub:'Swipe through the looks. Like one? Order all of it or just a single piece.', go:'Order the look', look:'Your look', note:'Models are AI-generated, the clothes are from our store.', prev:'Previous look', next:'Next look' }
 };
-const FT = k => (FT_TX[lang] || FT_TX.ru)[k];
-const FT_SLOTS = ['hat', 'scarf', 'top', 'bottom', 'shoes'], FT_KEY = 'milaisss_fit';
-let ftW = { hat:[], scarf:[], top:[], bottom:[], shoes:[] }, ftSt = null, ftTab = 'top', ftModel = 1, ftUsed = false, ftOn = false, ftSeq = {};
-const ftUrl = f => 'img/fit/' + f + '.webp';
-function ftImg(f, sh){ const b = FT_BOX[f]; const pc = (v, t) => (v / t * 100).toFixed(3) + '%'; return `<img src="${ftUrl(f)}" alt="" decoding="async"${sh ? ' class="sh"' : ''} style="left:${pc(b[0], 680)};top:${pc(b[1], 1500)};width:${pc(b[2], 680)};height:${pc(b[3], 1500)}">`; }
-const ftFiles = it => !it ? [] : it.s === 'shoes' ? [it.f + 'L', it.f + 'R'] : [it.f];
-const ftCur = s => ftW[s][ftSt[s]] || null;
-const ftBottom = () => { const t = ftCur('top'); return t && t.fb ? { s:'bottom', f:t.fb, sh:t.sh, p:t.p, c:t.c, set:true } : ftCur('bottom'); };
-const ftWorn = () => { const t = ftCur('top'); return [ftCur('hat'), ftCur('scarf'), t, t && t.fb ? null : ftCur('bottom'), ftCur('shoes')].filter(Boolean); };
-function ftPreload(it){ if (it) ftFiles(it).concat(it.fb || []).forEach(f => { if (!ftPreload[f]){ const im = ftPreload[f] = new Image(); im.src = ftUrl(f); } }); }
-function ftNeighbors(s){ const n = ftW[s].length; if (n) [1, -1].forEach(d => ftPreload(ftW[s][(ftSt[s] + d + n) % n])); }
-function ftPiece(it){ const d = document.createElement('div'); d.className = 'ft-p'; d.innerHTML = ftFiles(it).map(f => ftImg(f, it.s === 'shoes')).join(''); if (it && it.s === 'shoes') ftShoePos(d); return d; }
-function ftShoePos(root){ const b = ftBottom(), sh = (b && b.sh) || [0, 0, 0]; root.querySelectorAll('img.sh').forEach((im, k) => { const bx = FT_BOX[im.getAttribute('src').slice(8, -5)]; im.style.transform = `translate(${(sh[k] * 2 / bx[2] * 100).toFixed(2)}%, ${(sh[2] * 2 / bx[3] * 100).toFixed(2)}%)`; }); }
-// показать вещь в части s; dir — с какой стороны приезжает (0 — без движения); from — уже созданный при перетаскивании элемент
-function ftShow(s, it, dir, from){
-  const box = document.querySelector(`#ftFig .ft-s[data-s="${s}"]`), old = [...box.children].filter(e => e !== from), el = from || ftPiece(it), my = ftSeq[s] = (ftSeq[s] || 0) + 1;
-  if (!from){ el.classList.add('now'); el.style.opacity = 0; el.style.transform = dir ? `translateX(${dir * 60}%)` : 'none'; box.appendChild(el); }
-  const imgs = [...el.querySelectorAll('img')];
-  const ready = Promise.race([Promise.all(imgs.map(i => i.decode ? i.decode().catch(() => {}) : 0)), new Promise(r => setTimeout(r, 2500))]);
-  ready.then(() => { // старую вещь убираем, только когда новая загрузилась, — модель не остаётся раздетой
-    if (ftSeq[s] !== my){ el.remove(); return; }
-    void el.offsetWidth; el.classList.remove('now'); el.style.opacity = 1; el.style.transform = 'none';
-    old.forEach(o => { o.classList.remove('now'); if (!it && dir) o.style.transform = `translateX(${-dir * 60}%)`; setTimeout(() => { o.style.opacity = 0; }, it ? 170 : 0); setTimeout(() => o.remove(), 520); }); // новая вещь надевается поверх старой
-  });
+const MO = k => (MO_TX[lang] || MO_TX.ru)[k], moName = l => l.n[lang] || l.n.ru, moUrl = (f, w) => `img/looks/${f}-${w}.webp`;
+let moL = [], moI = 0, moOn = false, moUsed = false, moSig = '';
+function moPiece(k){ for (const p of products){ if (p.hidden) continue; const c = colorsOfN(p).find(q => [q.image].concat(q.images || []).some(u => String(u || '').includes(k))); if (c) return { p, c, k }; } return null; }
+const moPic = x => okUrl([x.c.image].concat(x.c.images || []).find(u => String(u || '').includes(x.k))) || imgOf(x.p);
+function moGo(i, smooth){ const tr = $('moTrack'), n = moL.length; if (!n) return; i = (i + n) % n;
+  tr.scrollTo({ left:i * tr.clientWidth, behavior:smooth && Math.abs(i - moI) === 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant' }); moShow(i); }
+function moShow(i, force){
+  if (!moL[i] || (i === moI && !force)) return; const ch = i !== moI; moI = i; const l = moL[i];
+  [i - 1, i, i + 1].forEach(k => { const im = $('moTrack').children[(k + moL.length) % moL.length].firstElementChild; if (im.dataset.ss){ im.srcset = im.dataset.ss; im.src = im.dataset.src; delete im.dataset.ss; } });
+  $('moTag').textContent = `${String(i + 1).padStart(2, '0')} / ${String(moL.length).padStart(2, '0')}`;
+  $('moNm').innerHTML = `<b>${escN(moName(l))}</b><span>${fmt(l.pieces.reduce((s, x) => s + effPrice(x.p), 0))}</span>`;
+  $('moIts').innerHTML = l.pieces.map(x => `<button type="button" class="mo-it" data-id="${escN(x.p.id)}"><i><img src="${escN(moPic(x))}" alt="" loading="lazy" decoding="async"></i><span>${escN(nameOf(x.p))}</span><b>${fmt(effPrice(x.p))}</b></button>`).join('');
+  [...$('moBar').children].forEach((e, k) => e.classList.toggle('on', k === i)); [...$('moThs').children].forEach((e, k) => e.classList.toggle('on', k === i));
+  if (ch){ const m = $('mo'); m.classList.remove('sw'); void m.offsetWidth; m.classList.add('sw'); }
 }
-function ftSet(s, i, dir, from){
-  const n = ftW[s].length; if (!n) return; i = (i % n + n) % n;
-  const wasB = (ftBottom() || {}).f, t0 = ftCur('top'); ftSt[s] = i;
-  if (s === 'bottom' && t0 && t0.fb){ // был комплект, а человек выбирает другой низ — верх меняем на обычный
-    const k = ftW.top.findIndex(x => !x.fb); ftSt.top = ftSt.lastTop != null && ftW.top[ftSt.lastTop] && !ftW.top[ftSt.lastTop].fb ? ftSt.lastTop : Math.max(0, k); ftShow('top', ftCur('top'), 0);
-  }
-  const t = ftCur('top'); if (t && !t.fb) ftSt.lastTop = ftSt.top;
-  ftShow(s, s === 'bottom' ? ftBottom() : ftCur(s), dir, from);
-  if (s === 'top' && (ftBottom() || {}).f !== wasB) ftShow('bottom', ftBottom(), dir);
-  ftShoePos(document.querySelector('#ftFig .ft-s[data-s=shoes]'));
-  ftNeighbors(s); ftUI();
-  try{ localStorage.setItem(FT_KEY, JSON.stringify({ m:ftModel, w:Object.fromEntries(FT_SLOTS.map(k => [k, (ftCur(k) || {}).f || ''])) })); }catch(e){}
+function buildModels(){
+  const hero = $('nxHero'); if (!hero || !$('mo')) return;
+  // образ показываем, только если все его вещи есть в магазине; меньше двух образов — остаётся обычная орбита
+  const L = MO_LOOKS.map(l => Object.assign({}, l, { pieces:l.it.map(moPiece) })).filter(l => l.pieces.every(Boolean));
+  moOn = L.length > 1; hero.classList.toggle('mod', moOn); if (!moOn) return;
+  const cur = moL[moI] && moL[moI].f; moL = L; moI = Math.max(0, L.findIndex(l => l.f === cur));
+  $('moH').textContent = MO('h'); $('moSub').textContent = MO('sub'); $('moGo').textContent = MO('go'); $('moNote').textContent = MO('note'); $('moPrev').setAttribute('aria-label', MO('prev')); $('moNext').setAttribute('aria-label', MO('next'));
+  const sig = lang + L.map(l => l.f).join();
+  if (sig !== moSig){ moSig = sig;
+    $('moTrack').innerHTML = L.map(l => `<div class="mo-sl"><img alt="${escN(moName(l))}" decoding="async" sizes="(min-width:900px) 520px, 100vw" data-src="${moUrl(l.f, 900)}" data-ss="${moUrl(l.f, 600)} 600w, ${moUrl(l.f, 900)} 900w, ${moUrl(l.f, 1300)} 1300w"></div>`).join('');
+    $('moBar').innerHTML = L.map(() => '<i></i>').join(''); $('moThs').innerHTML = innerWidth < 900 ? '' : moThs();
+    requestAnimationFrame(() => moGo(moI)); }
+  moShow(moI, true);
 }
-const ftStep = (s, d, from) => { const t = ftCur('top'); if (s === 'bottom' && t && t.fb) d = 0; ftSet(s, ftSt[s] + d, d || 1, from); };
-function ftHaptic(){ try{ if (typeof tg !== 'undefined' && tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged(); }catch(e){} }
-function ftUse(){ if (!ftUsed){ ftUsed = true; $('ftStage').classList.add('used'); } }
-function ftUI(){
-  const it = ftTab === 'bottom' ? ftBottom() : ftCur(ftTab), col = it && it.c && it.c.name && it.c.name !== 'Стандарт' ? it.c.name : '';
-  $('ftNow').innerHTML = it ? `<span>${escN(nameOf(it.p))}${col ? ` <small>· ${escN(col)}</small>` : ''}</span><b>${fmt(effPrice(it.p))}</b>` : `<span><small>${escN(FT(ftTab))} — ${escN(FT('none').toLowerCase())}</small></span>`;
-  $('ftNow').dataset.id = it ? it.p.id : '';
-  $('ftTabs').innerHTML = FT_SLOTS.filter(s => ftW[s].length).map(s => `<button type="button" data-s="${s}" class="${s === ftTab ? 'on' : ''}" aria-pressed="${s === ftTab}">${escN(FT(s))}</button>`).join('');
-  const strip = $('ftStrip'), sig = ftTab + lang + ftW[ftTab].map(x => x && x.f).join();
-  if (strip._sig !== sig){ strip._sig = sig; strip.innerHTML = ftW[ftTab].map((x, i) => `<button type="button" class="ft-th" data-i="${i}" aria-label="${escN(x ? nameOf(x.p) + ' ' + ((x.c || {}).name || '') : FT('none'))}">${x ? ftFiles(x).map(f => `<img src="${ftUrl(f)}" alt="" loading="lazy" decoding="async">`).join('') : escN(FT('none'))}</button>`).join(''); strip.scrollLeft = 0; }
-  const setB = ftTab === 'bottom' && it && it.set;
-  strip.querySelectorAll('.ft-th').forEach(b => { const on = !setB && +b.dataset.i === ftSt[ftTab]; b.classList.toggle('on', on); if (on && ftOn){ const x = b.offsetLeft - strip.offsetLeft; if (x < strip.scrollLeft || x + 70 > strip.scrollLeft + strip.clientWidth) strip.scrollTo({ left:x - strip.clientWidth / 2 + 31, behavior:'smooth' }); } });
-  const worn = ftWorn(), sum = worn.reduce((a, x) => a + effPrice(x.p), 0);
-  $('ftWorn').innerHTML = worn.map(x => `<button type="button" data-id="${escN(x.p.id)}"><span>${escN(nameOf(x.p))}</span><b>${fmt(effPrice(x.p))}</b></button>`).join('');
-  $('ftGo').innerHTML = `<span>${escN(FT('go'))}</span><b>${fmt(sum)}</b>`;
-  document.querySelectorAll('#ftStage .ft-ar').forEach(a => { a.classList.toggle('on', a.dataset.s === ftTab); a.setAttribute('aria-label', FT(a.dataset.s) + ': ' + FT(a.dataset.d > 0 ? 'next' : 'prev')); });
-  $('ftModels').innerHTML = [1, 2].map(m => `<button type="button" data-m="${m}" class="${m === ftModel ? 'on' : ''}" aria-label="${escN(FT('model'))} ${m}"><img src="${ftUrl('head' + m)}" alt=""></button>`).join('');
-}
-function buildFit(){
-  const hero = $('nxHero'); if (!hero || !$('ft')) return;
-  const keep = ftSt ? Object.fromEntries(FT_SLOTS.map(k => [k, (ftCur(k) || {}).f || ''])) : null;
-  const W = { hat:[], scarf:[], top:[], bottom:[], shoes:[] };
-  FT_ITEMS.forEach(x => { const p = products.find(q => x.id.includes(q.id)); if (!p || p.hidden) return;
-    const cs = colorsOfN(p), c = x.k ? cs.find(q => [q.image].concat(q.images || []).some(u => String(u || '').includes(x.k))) : cs[0]; if (c) W[x.s].push(Object.assign({}, x, { p, c })); });
-  const ok = W.top.length > 1 && W.bottom.length && W.shoes.length; // вещей не хватает — остаётся обычная орбита
-  ftOn = !!ok; hero.classList.toggle('fit', ftOn); if (!ok) return;
-  if (W.hat.length) W.hat.unshift(null); if (W.scarf.length) W.scarf.unshift(null);
-  let sv = keep; if (!sv) try{ const j = JSON.parse(localStorage.getItem(FT_KEY) || 'null'); if (j && j.w){ sv = j.w; ftModel = j.m === 2 ? 2 : 1; } }catch(e){}
-  const at = s => { const i = sv ? W[s].findIndex(x => (x ? x.f : '') === sv[s]) : 0; return Math.max(0, i); };
-  const same = keep && FT_SLOTS.every(s => ((W[s][at(s)] || {}).f || '') === keep[s]);
-  ftW = W; ftSt = Object.fromEntries(FT_SLOTS.map(s => [s, at(s)])); if (!W[ftTab].length) ftTab = 'top';
-  $('ftH').textContent = FT('h'); $('ftH').classList.toggle('long', FT('h').split(' ').some(w => w.length > 8)); $('ftSub').textContent = FT('sub'); $('ftHint').textContent = FT('hint'); $('ftRnd').setAttribute('aria-label', FT('rnd')); $('ftRnd').title = FT('rnd');
-  if (!same){ FT_SLOTS.forEach(s => { ftShow(s, s === 'bottom' ? ftBottom() : ftCur(s), 0); }); ftHead(); FT_SLOTS.forEach(ftNeighbors); }
-  ftUI();
-}
-function ftHead(){ ftShow('head', { s:'head', f:'head' + ftModel }, 0); }
-function ftOrder(){
-  if (!ftOn) return; const pieces = ftWorn().map(x => ({ p:x.p, c:x.c })); if (!pieces.length) return;
-  const fig = [...document.querySelectorAll('#ftFig .ft-s')].map(b => b.lastElementChild ? b.lastElementChild.innerHTML : '').join('');
-  nxOpenLookSheet(0, { fit:true, pieces, html:`<div class="ft-mini">${fig}</div>` });
-}
-function wireFit(){
-  const st = $('ftStage'), fig = $('ftFig'); if (!st) return;
-  const Y = { hat:.07, top:.36, bottom:.66, shoes:.92 }; // высота стрелок — напротив своей части тела
-  st.insertAdjacentHTML('beforeend', Object.keys(Y).map(s => [-1, 1].map(d => `<button type="button" class="ft-ar ${d < 0 ? 'l' : 'r'}" data-s="${s}" data-d="${d}" style="top:${Y[s] * 91}%"><i>${ARROW}</i></button>`).join('')).join(''));
-  const slotAt = y => { const r = fig.getBoundingClientRect(), k = (y - r.top) / r.height; return k < .15 ? 'hat' : k < .53 ? 'top' : k < .89 ? 'bottom' : 'shoes'; };
-  $('ft').addEventListener('pointerdown', ftUse);
-  let g = null;
-  st.addEventListener('pointerdown', e => { if (e.button > 0 || !ftOn || g || e.target.closest('button')) return; g = { x:e.clientX, y:e.clientY, id:e.pointerId, s:slotAt(e.clientY), on:false, lx:e.clientX, lt:performance.now(), v:0, nb:{} }; });
-  st.addEventListener('pointermove', e => { if (!g || e.pointerId !== g.id) return; const dx = e.clientX - g.x;
-    if (!g.on){ if (Math.abs(e.clientY - g.y) > 10 && Math.abs(e.clientY - g.y) > Math.abs(dx)){ g = null; return; } if (Math.abs(dx) < 8) return;
-      if (!ftW[g.s].length){ g = null; return; }
-      g.on = true; try{ st.setPointerCapture(g.id); }catch(_){} st.classList.add('drag'); if (ftTab !== g.s){ ftTab = g.s; ftUI(); }
-      g.box = fig.querySelector(`.ft-s[data-s="${g.s}"]`); g.cur = g.box.lastElementChild; if (g.cur) g.cur.classList.add('now'); }
-    const now = performance.now(); g.v = g.v * .6 + (e.clientX - g.lx) / Math.max(1, now - g.lt) * .4; g.lx = e.clientX; g.lt = now;
-    const w = fig.clientWidth, q = dx / w, d = dx < 0 ? 1 : -1, n = ftW[g.s].length, tp = ftCur('top'), isSet = g.s === 'bottom' && tp && tp.fb;
-    if (!g.nb[d]){ const el = ftPiece(ftW[g.s][isSet ? ftSt.bottom : (ftSt[g.s] + d + n) % n]); el.classList.add('now'); g.nb[d] = el; g.box.appendChild(el); }
-    if (g.cur && !g.nb[d].firstChild){ g.cur.style.transform = `translateX(${q * 100}%)`; g.cur.style.opacity = Math.max(0, 1 - Math.abs(q) * 1.1); } // снимаем шапку/шарф
-    else if (g.cur){ g.cur.style.transform = 'none'; g.cur.style.opacity = 1; } // новая вещь едет поверх старой — модель не остаётся раздетой
-    [1, -1].forEach(k => { const el = g.nb[k]; if (!el) return; el.style.transform = `translateX(${(q + k) * 100}%)`; el.style.opacity = k === d ? Math.min(1, Math.abs(q) * 1.4) : 0; }); });
-  const end = (e, cancel) => { if (!g || e.pointerId !== g.id) return; const w = g; g = null; st.classList.remove('drag');
-    if (!w.on){ if (!cancel){ const s = slotAt(e.clientY); if (ftW[s].length){ ftTab = s; ftUI(); } } return; } // нажали на вещь — открыли её полку
-    const dx = e.clientX - w.x, d = dx < 0 ? 1 : -1, go = !cancel && w.nb[d] && (Math.abs(dx) > fig.clientWidth * .2 || (Math.abs(w.v) > .35 && w.v * dx > 0));
-    if (w.nb[-d]) w.nb[-d].remove();
-    if (go){ ftHaptic(); ftStep(w.s, d, w.nb[d]); }
-    else { if (w.cur){ w.cur.classList.remove('now'); w.cur.style.transform = 'none'; w.cur.style.opacity = 1; } const el = w.nb[d]; if (el){ el.classList.remove('now'); el.style.opacity = 0; el.style.transform = `translateX(${d * 100}%)`; setTimeout(() => el.remove(), 430); } } };
-  st.addEventListener('pointerup', e => end(e)); st.addEventListener('pointercancel', e => end(e, true)); st.addEventListener('lostpointercapture', e => end(e, true));
-  st.addEventListener('click', e => { const a = e.target.closest('.ft-ar'); if (a){ ftTab = a.dataset.s; ftHaptic(); ftStep(a.dataset.s, +a.dataset.d); return; } const m = e.target.closest('[data-m]'); if (m && +m.dataset.m !== ftModel){ ftModel = +m.dataset.m; ftHead(); ftUI(); } });
-  $('ftTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b){ ftTab = b.dataset.s; ftUI(); } });
-  $('ftStrip').addEventListener('click', e => { const b = e.target.closest('.ft-th'); if (b && ftOn){ const i = +b.dataset.i, d = i === ftSt[ftTab] ? 1 : i > ftSt[ftTab] ? 1 : -1; if (i === ftSt[ftTab] && !(ftTab === 'bottom' && ftBottom().set)) return; ftHaptic(); ftSet(ftTab, i, d); } });
-  $('ftNow').onclick = () => { const id = $('ftNow').dataset.id; if (id) openProduct(id); };
-  $('ftWorn').onclick = e => { const b = e.target.closest('button'); if (b) openProduct(b.dataset.id); };
-  $('ftGo').onclick = ftOrder;
-  $('ftRnd').onclick = () => { if (!ftOn) return; ftHaptic(); const rnd = s => { const n = ftW[s].length; return n < 2 ? 0 : (ftSt[s] + 1 + Math.floor(Math.random() * (n - 1))) % n; };
-    ['top', 'shoes', 'hat', 'scarf'].forEach((s, k) => { if (ftW[s].length) ftSet(s, rnd(s), k % 2 ? -1 : 1); }); if (!ftCur('top').fb) ftSet('bottom', rnd('bottom'), 1); };
-  // пока покупатель сам ничего не трогал — вещи на модели меняются сами, чтобы было понятно, что это примерочная
-  const show = ['top', 'shoes', 'top', 'bottom', 'top', 'hat']; let k = 0;
-  setInterval(() => { if (!ftOn || ftUsed || document.hidden || !document.getElementById('home').classList.contains('active')) return; const r = st.getBoundingClientRect(); if (r.bottom < 120 || r.top > innerHeight) return;
-    let s = show[k++ % show.length]; if (!ftW[s].length || (s === 'bottom' && ftCur('top').fb)) s = 'top'; ftTab = s; ftStep(s, 1); }, 2800);
-}
-
-/* ---------- 1б. «Разбей лёд»: серая картинка за осколками, нажал на осколок — кусок ожил ---------- */
-const ICE = { id:'uUfOU6kYH3WAYJoDLy1y', k:'dvdzpwhl', layers:['jean1', 'fle0', 'head2'] }; // какая вещь за льдом: товар, кусок имени фото цвета, слои примерочной
-const ICE_TX = {
-  ru:{ e:'Зимний выбор', h:'Разбей лёд.', s:'Нажимай на осколки — и вещь оживёт.', hint:'Нажми на осколок', skip:'Показать сразу', buy:'Смотреть вещь', again:'Ещё раз', cold:'ХОЛОДНО', warm:'ТЕПЛО' },
-  uz:{ e:'Qish tanlovi', h:'Muzni sindir.', s:'Parchalarni bosing — kiyim jonlanadi.', hint:'Parchani bosing', skip:'Darhol ko‘rsatish', buy:'Kiyimni ko‘rish', again:'Yana', cold:'SOVUQ', warm:'ISSIQ' },
-  tr:{ e:'Kış seçimi', h:'Buzu kır.', s:'Parçalara dokun — ürün canlansın.', hint:'Bir parçaya dokun', skip:'Hemen göster', buy:'Ürüne bak', again:'Tekrar', cold:'SOĞUK', warm:'SICAK' },
-  az:{ e:'Qış seçimi', h:'Buzu sındır.', s:'Parçalara toxun — geyim canlansın.', hint:'Parçaya toxun', skip:'Dərhal göstər', buy:'Geyimə bax', again:'Yenidən', cold:'SOYUQ', warm:'İSTİ' },
-  en:{ e:'Winter pick', h:'Break the ice.', s:'Tap the shards and bring it to life.', hint:'Tap a shard', skip:'Show it now', buy:'View item', again:'Again', cold:'COLD', warm:'WARM' }
-};
-const iceT = k => (ICE_TX[lang] || ICE_TX.ru)[k];
-const ICE_PTS = { // центры осколков (доли ширины и высоты): телефон и компьютер
-  s:[[.16,.12],[.62,.09],[.9,.27],[.42,.31],[.1,.44],[.7,.5],[.33,.63],[.9,.77],[.14,.86],[.57,.86]],
-  l:[[.08,.16],[.29,.1],[.52,.13],[.77,.08],[.94,.3],[.66,.33],[.4,.42],[.15,.5],[.83,.6],[.57,.68],[.31,.8],[.08,.88],[.74,.92]]
-};
-let ice = null, iceImgs = null, iceRaf = 0, iceSeen = false, iceP = null;
-function iceClip(poly, nx, ny, c){ // часть многоугольника, где nx·x + ny·y <= c
-  const o = []; for (let i = 0; i < poly.length; i++){ const a = poly[i], b = poly[(i + 1) % poly.length], da = nx * a[0] + ny * a[1] - c, db = nx * b[0] + ny * b[1] - c;
-    if (da <= 0) o.push(a); if ((da < 0 && db > 0) || (da > 0 && db < 0)){ const t = da / (da - db); o.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); } } return o; }
-function iceShards(W, H, gap){
-  const P = (W < 700 ? ICE_PTS.s : ICE_PTS.l).map(p => [p[0] * W, p[1] * H]), m = gap;
-  return P.map((p, i) => { let g = [[m, m], [W - m, m], [W - m, H - m], [m, H - m]];
-    P.forEach((q, j) => { if (i === j) return; const dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy), nx = dx / l, ny = dy / l; g = iceClip(g, nx, ny, nx * (p[0] + q[0]) / 2 + ny * (p[1] + q[1]) / 2 - gap / 2); });
-    const c = g.reduce((a, v) => [a[0] + v[0] / g.length, a[1] + v[1] / g.length], [0, 0]);
-    return { g, c, t:0, on:false, x:c[0], y:c[1], r:Math.max(...g.map(v => Math.hypot(v[0] - c[0], v[1] - c[1]))) * 2 }; });
-}
-function icePath(x, g, rad){ x.beginPath(); const n = g.length; for (let i = 0; i < n; i++){ const a = g[(i + n - 1) % n], b = g[i], c = g[(i + 1) % n]; const r = Math.min(rad, Math.hypot(a[0] - b[0], a[1] - b[1]) / 2.2, Math.hypot(c[0] - b[0], c[1] - b[1]) / 2.2);
-  if (i === 0) x.moveTo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); x.arcTo(b[0], b[1], c[0], c[1], r); } x.closePath(); }
-function iceScene(W, H, D, warm){ // рисуем сцену один раз: фон с ковровым узором, слово за моделью, модель
-  const cv = document.createElement('canvas'); cv.width = Math.round(W * D); cv.height = Math.round(H * D); const x = cv.getContext('2d', { willReadFrequently:!warm }); x.scale(D, D);
-  const g = x.createRadialGradient(W / 2, H * .42, 20, W / 2, H * .45, Math.max(W, H) * .72); g.addColorStop(0, '#F08A3C'); g.addColorStop(.38, '#B3283A'); g.addColorStop(1, '#3A0A16'); x.fillStyle = g; x.fillRect(0, 0, W, H);
-  const u = W < 700 ? 74 : 104; x.lineWidth = 1.6; // ромбы, как на ковре
-  for (let i = -1; i <= W / u + 1; i++) for (let j = -1; j <= H / u + 1; j++){ const cx = i * u + (j & 1 ? u / 2 : 0), cy = j * u * .82; [.5, .34, .17].forEach((k, q) => { x.beginPath(); x.moveTo(cx, cy - u * k * 1.1); x.lineTo(cx + u * k, cy); x.lineTo(cx, cy + u * k * 1.1); x.lineTo(cx - u * k, cy); x.closePath(); x.strokeStyle = ['rgba(255,214,160,.20)', 'rgba(255,170,120,.24)', 'rgba(255,230,190,.32)'][q]; x.stroke(); }); }
-  const word = iceT(warm ? 'warm' : 'cold'), fam = getComputedStyle($('iceH')).fontFamily; let fs = 200; x.font = `900 ${fs}px ${fam}`; fs = Math.min(H * .3, fs * (W * .93) / x.measureText(word).width); x.font = `900 ${fs}px ${fam}`; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillStyle = warm ? '#FFF3E2' : '#fff'; x.fillText(word, W / 2, (W < 700 ? H * .12 : H * .1) + fs * .74);
-  const k = H * (W < 700 ? .84 : .9) / 860, fw = 680 * k, ox = W / 2 - fw / 2 - 6 * k, oy = H * (W < 700 ? .13 : .07) - 40 * k; // модель по пояс и ниже
-  x.save(); x.shadowColor = 'rgba(30,4,10,.45)'; x.shadowBlur = 26 * D; ICE.layers.forEach((f, i) => { const b = FT_BOX[f]; x.drawImage(iceImgs[i], ox + b[0] * k, oy + b[1] * k, b[2] * k, b[3] * k); if (i === 1) x.shadowColor = 'transparent'; }); x.restore();
-  if (!warm){ const im = x.getImageData(0, 0, cv.width, cv.height), d = im.data; for (let i = 0; i < d.length; i += 4){ const v = (d[i] * .35 + d[i + 1] * .5 + d[i + 2] * .15) * .62 + 26; d[i] = v * .92; d[i + 1] = v * .98; d[i + 2] = v * 1.1; } x.putImageData(im, 0, 0);
-    for (let i = 0; i < 90; i++){ const a = Math.sin(i * 127.1) * 43758.5, b = Math.sin(i * 311.7) * 24634.6; x.fillStyle = `rgba(255,255,255,${.12 + (i % 5) * .07})`; x.beginPath(); x.arc((a - Math.floor(a)) * W, (b - Math.floor(b)) * H, 1 + i % 3 * .7, 0, 7); x.fill(); } } // снег
-  return cv;
-}
-function iceDraw(){
-  if (!ice) return; const { W, H, D, x, a, b, sh, fin } = ice; x.setTransform(D, 0, 0, D, 0, 0); const E = t => 1 - Math.pow(1 - t, 3);
-  if (fin > 0) x.drawImage(b, 0, 0, W, H); else { const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#F4F6F8'); g.addColorStop(.5, '#C3C9D1'); g.addColorStop(1, '#EDF0F3'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
-  if (fin >= 1) return;
-  sh.forEach((s, i) => { x.save();
-    if (fin > 0){ const f = Math.max(0, Math.min(1, fin * 1.35 - (i % 5) * .07)), e = f * f; x.globalAlpha = 1 - f; const dx = (s.c[0] - W / 2) * e * .9, dy = (s.c[1] - H / 2) * e * .5 + H * .55 * e; x.translate(s.c[0] + dx, s.c[1] + dy); x.rotate((i % 2 ? 1 : -1) * e * (.5 + i % 3 * .3)); x.scale(1 + .12 * e, 1 + .12 * e); x.translate(-s.c[0], -s.c[1]); }
-    else if (s.on && s.t < 1){ const p = 1 - .045 * Math.sin(s.t * Math.PI); x.translate(s.c[0], s.c[1]); x.scale(p, p); x.translate(-s.c[0], -s.c[1]); } // осколок «пружинит» от нажатия
-    icePath(x, s.g, 12); x.save(); x.clip();
-    const q = 1.035, dw = W * q, dh = H * q, ax = -(s.c[0]) * (q - 1), ay = -(s.c[1]) * (q - 1); // чуть увеличено, как сквозь стекло
-    if (s.t < 1) x.drawImage(a, ax, ay, dw, dh);
-    if (s.t > 0){ if (s.t < 1){ x.beginPath(); x.arc(s.x, s.y, s.r * E(s.t), 0, 7); x.clip(); } x.drawImage(b, ax, ay, dw, dh); }
-    x.restore(); icePath(x, s.g, 12); const g = x.createLinearGradient(s.c[0] - s.r / 3, s.c[1] - s.r / 3, s.c[0] + s.r / 3, s.c[1] + s.r / 3), al = s.t > 0 ? .16 : .3; g.addColorStop(0, `rgba(255,255,255,${al})`); g.addColorStop(.42, 'rgba(255,255,255,.03)'); g.addColorStop(.5, `rgba(255,255,255,${al * .55})`); g.addColorStop(.6, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fill();
-    x.lineWidth = 2.4; const e = x.createLinearGradient(0, s.c[1] - s.r / 2, 0, s.c[1] + s.r / 2); e.addColorStop(0, 'rgba(255,255,255,.95)'); e.addColorStop(1, 'rgba(60,68,80,.75)'); x.strokeStyle = e; x.stroke(); x.restore(); });
-}
-function iceRun(){
-  if (iceRaf) return; let last = performance.now();
-  const step = now => { iceRaf = 0; if (!ice) return; const dt = Math.min(50, now - last) / 1000; last = now; let more = false;
-    ice.sh.forEach(s => { if (s.on && s.t < 1){ s.t = Math.min(1, s.t + dt / .6); more = true; } });
-    if (!more && !ice.fin && ice.sh.every(s => s.on)) ice.fin = .001;
-    if (ice.fin > 0 && ice.fin < 1){ ice.fin = Math.min(1, ice.fin + dt / 1.1); more = true; $('ice').classList.add('done'); }
-    iceDraw(); if (more) iceRaf = requestAnimationFrame(step); };
-  iceRaf = requestAnimationFrame(step);
-}
-function iceCount(){ const n = ice.sh.filter(s => s.on).length; $('iceN').textContent = `${String(n).padStart(2, '0')} / ${ice.sh.length}`; }
-function iceHit(px, py){
-  if (!ice || ice.fin) return; const s = ice.sh.find(s => s.g.every((v, i) => { const w = s.g[(i + 1) % s.g.length]; return (w[0] - v[0]) * (py - v[1]) - (w[1] - v[1]) * (px - v[0]) >= 0; }));
-  if (!s || s.on) return; s.on = true; s.x = px; s.y = py; $('ice').classList.add('used'); ftHaptic(); iceCount(); iceRun();
-}
-function iceSetup(keep){ // размер, осколки и две картинки; открытые осколки и конец при смене языка или повороте сохраняются
-  const box = $('ice'), W = box.clientWidth, H = box.clientHeight; if (!W || !H || !iceImgs) return;
-  const D = Math.min(2, window.devicePixelRatio || 1), cv = $('iceCv'), old = keep && ice; cv.width = Math.round(W * D); cv.height = Math.round(H * D);
-  ice = { W, H, D, x:cv.getContext('2d'), a:iceScene(W, H, D, false), b:iceScene(W, H, D, true), sh:iceShards(W, H, W < 700 ? 9 : 12), fin:old && old.fin ? 1 : 0, lang };
-  if (old && old.sh.length === ice.sh.length) ice.sh.forEach((s, i) => { s.on = old.sh[i].on; s.t = s.on ? 1 : 0; });
-  box.classList.toggle('done', ice.fin === 1); box.classList.toggle('used', ice.sh.some(s => s.on)); iceCount(); iceDraw(); if (!ice.fin && ice.sh.every(s => s.on)) iceRun();
-}
-function iceLoad(){
-  if (iceSeen) return; iceSeen = true;
-  Promise.all(ICE.layers.map(f => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = ftUrl(f); })).concat(document.fonts ? document.fonts.ready.then(() => 0) : 0))
-    .then(r => { iceImgs = r.slice(0, ICE.layers.length); iceSetup(); }).catch(() => { $('nxIceSec').classList.add('nx-hide'); });
-}
-function buildIce(){
-  const sec = $('nxIceSec'); if (!sec) return; const p = products.find(q => q.id === ICE.id), c = p && !p.hidden && colorsOfN(p).find(q => [q.image].concat(q.images || []).some(u => String(u || '').includes(ICE.k)));
-  sec.classList.toggle('nx-hide', !c); if (!c){ iceP = null; return; } iceP = { p, c };
-  $('iceE').textContent = iceT('e'); $('iceH').textContent = iceT('h'); $('iceS').textContent = iceT('s'); $('iceHint').textContent = iceT('hint'); $('iceSkip').firstElementChild.textContent = iceT('skip'); $('iceBuy').textContent = iceT('buy'); $('iceAgain').textContent = iceT('again');
-  $('iceNm').textContent = nameOf(p); $('icePr').textContent = fmt(effPrice(p));
-  if (ice && ice.lang !== lang) iceSetup(true);
-}
-function wireIce(){
-  const box = $('ice'); if (!box) return; let d = null;
-  const at = e => { const r = box.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-  box.addEventListener('pointerdown', e => { if (e.button > 0 || e.target.closest('button')) return; d = { x:e.clientX, y:e.clientY, on:false }; });
-  box.addEventListener('pointermove', e => { if (!d) return; const dx = Math.abs(e.clientX - d.x), dy = Math.abs(e.clientY - d.y); if (!d.on){ if (dy > 10 && dy > dx){ d = null; return; } if (dx < 12) return; d.on = true; iceHit(...at({ clientX:d.x, clientY:d.y })); } iceHit(...at(e)); }); // можно провести пальцем вбок сразу по нескольким
-  box.addEventListener('pointerup', e => { if (d && !d.on) iceHit(...at(e)); d = null; });
-  ['pointercancel', 'pointerleave'].forEach(n => box.addEventListener(n, () => { d = null; }));
-  $('iceSkip').onclick = () => { if (!ice || ice.fin) return; box.classList.add('used'); ice.sh.forEach((s, i) => setTimeout(() => { if (!s.on){ s.on = true; iceCount(); iceRun(); } }, i * 45)); };
-  $('iceAgain').onclick = () => { if (ice && ice.fin >= 1) iceSetup(); };
-  $('iceBuy').onclick = () => { if (iceP) openProduct(iceP.p.id, iceP.c.name); };
-  let t = 0; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if (ice && (box.clientWidth !== ice.W || box.clientHeight !== ice.H)) iceSetup(true); }, 200); });
-  if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)){ o.disconnect(); iceLoad(); } }, { rootMargin:'500px' }).observe(box); else iceLoad();
+const moThs = () => moL.map((l, k) => `<button type="button" data-i="${k}" class="${k === moI ? 'on' : ''}" aria-label="${escN(moName(l))}"><img src="${moUrl(l.f, 600)}" alt="" loading="lazy" decoding="async"></button>`).join('');
+function wireModels(){
+  const tr = $('moTrack'); if (!tr) return; $('moPrev').innerHTML = $('moNext').innerHTML = ARROW;
+  const use = () => { moUsed = true; }, hap = () => { try{ if (typeof tg !== 'undefined' && tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged(); }catch(e){} };
+  $('mo').addEventListener('pointerdown', use); tr.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) use(); }, { passive:true });
+  $('moPrev').onclick = () => { hap(); moGo(moI - 1, true); }; $('moNext').onclick = () => { hap(); moGo(moI + 1, true); };
+  $('moThs').onclick = e => { const b = e.target.closest('button'); if (b) moGo(+b.dataset.i, true); };
+  $('moIts').onclick = e => { const b = e.target.closest('.mo-it'); if (!b) return; const x = moL[moI].pieces.find(q => q.p.id === b.dataset.id); openProduct(b.dataset.id, x && x.c && x.c.name); };
+  $('moGo').onclick = () => { const l = moL[moI]; if (l) nxOpenLookSheet(0, { fit:true, photo:moUrl(l.f, 900), pieces:l.pieces }); };
+  let st = 0; tr.addEventListener('scroll', () => { clearTimeout(st); st = setTimeout(() => { if (!tr.clientWidth || d) return; const i = Math.round(tr.scrollLeft / tr.clientWidth); if (i !== moI){ if (moUsed) hap(); moShow(i); } }, 90); }, { passive:true });
+  // мышкой на компьютере фото можно тянуть; на телефоне работает обычная прокрутка пальцем
+  let d = null; tr.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; e.preventDefault(); d = { x:e.clientX, l:tr.scrollLeft }; tr.setPointerCapture(e.pointerId); tr.classList.add('drag'); });
+  tr.addEventListener('pointermove', e => { if (d) tr.scrollLeft = d.l - (e.clientX - d.x); });
+  const up = e => { if (!d) return; const dx = e.clientX - d.x; d = null; const to = Math.min(moL.length - 1, Math.max(0, moI + (Math.abs(dx) > 50 ? (dx < 0 ? 1 : -1) : 0)));
+    tr.scrollTo({ left:to * tr.clientWidth, behavior:'smooth' }); moShow(to); setTimeout(() => tr.classList.remove('drag'), 450); };
+  tr.addEventListener('pointerup', up); tr.addEventListener('pointercancel', up);
+  let w = tr.clientWidth; addEventListener('resize', () => { if (!moOn || tr.clientWidth === w) return; w = tr.clientWidth; tr.scrollTo({ left:moI * w, behavior:'instant' }); if (innerWidth >= 900 && !$('moThs').firstChild) $('moThs').innerHTML = moThs(); });
+  // пока покупатель сам ничего не трогал — образы неторопливо сменяются
+  setInterval(() => { if (!moOn || moUsed || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches || !document.getElementById('home').classList.contains('active')) return;
+    const r = tr.getBoundingClientRect(); if (r.bottom < 200 || r.top > innerHeight * .6) return; moGo(moI + 1, true); }, 4500);
 }
 
 /* ---------- 2. категории ---------- */
@@ -8512,7 +8284,7 @@ function nxOpenLookSheet(i, fit){
     : `<div class="nx-ls-collage">${items.map(it => `<div>${picHTML(it.p)}</div>`).join('')}</div>`;
   el.querySelector('.nx-ls-body').innerHTML = `
     <div class="nx-ls-top">${photo}</div>
-    <div class="nx-ls-h"><small>${fit ? escN(FT('look')) : `${escN(T('lsLook'))} ${String(i + 1).padStart(2, '0')} / ${String(looks.length).padStart(2, '0')}`}</small><b>${items.length} ${escN(TP(items.length, 'pcs'))}</b></div>
+    <div class="nx-ls-h"><small>${fit ? escN(MO('look')) : `${escN(T('lsLook'))} ${String(i + 1).padStart(2, '0')} / ${String(looks.length).padStart(2, '0')}`}</small><b>${items.length} ${escN(TP(items.length, 'pcs'))}</b></div>
     <div class="nx-ls-list">${items.map((it, k) => `
       <div class="nx-ls-it${it.opts.length ? '' : ' none'}" data-k="${k}">
         <button type="button" class="nx-ls-chk" aria-label="${escN(T('lsSel'))}"></button>
@@ -8641,11 +8413,11 @@ window.nxRender = function(force){ // перестраиваем только к
   try{
     const sig = JSON.stringify(window.NXHOME || {}) + lang + '|' + (Array.isArray(CATEGORIES) ? CATEGORIES.join(',') : '') + '|' + products.map(p => p.id + ':' + colorsOfN(p).map(c => c.sizeStocks ? Object.keys(c.sizeStocks).filter(k => Number(c.sizeStocks[k]) > 0).join(',') : (Number(c.stock) > 0 ? 1 : 0)).join(';') + ':' + (p.price || 0) + ':' + (p.image || '') + ':' + (p.showcaseImage || '') + ':' + (p.name || '')).join('|');
     if (!force && sig === lastSig) return; lastSig = sig;
-    texts(); buildOrbit(); try{ buildFit(); }catch(e){ ftOn = false; $('nxHero').classList.remove('fit'); console.warn('fit', e); } try{ buildIce(); }catch(e){ $('nxIceSec').classList.add('nx-hide'); console.warn('ice', e); } buildCats(); buildLooks(); buildPhotos(); rescan(); setTimeout(nxExtendAll, 50);
+    texts(); buildOrbit(); try{ buildModels(); }catch(e){ moOn = false; $('nxHero').classList.remove('mod'); console.warn('models', e); } buildCats(); buildLooks(); buildPhotos(); rescan(); setTimeout(nxExtendAll, 50);
   }catch(e){ console.warn('nx', e); }
 };
 window.nxInit = function(){
-  texts(); wireOrbit(); wireFit(); wireIce(); wireLooks(); wireFab(); rescan = revealSetup();
+  texts(); wireOrbit(); wireModels(); wireLooks(); wireFab(); rescan = revealSetup();
   document.querySelectorAll('[data-nxgo]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const g = a.dataset.nxgo;
     if (g.startsWith('#')) nxScrollTo(document.querySelector(g));
     else if (g === 'support'){ e.stopPropagation(); showScreen('profile'); setTimeout(() => { if (!document.body.classList.contains('sf-open')) toggleSupportMenu(); }, 60); } // меню WhatsApp/Telegram видно на экране профиля
