@@ -5552,7 +5552,8 @@ function sizeGridFor(p, own){
 function fullSizeLabels(p, own){
   // показываем ровно те размеры, что отмечены у товара в админке; полная сетка — только если размеров не задано
   const all = own.length ? own.slice() : sizeGridFor(p, own).slice();
-  const ord = v => { const n = parseFloat(v); if (!isNaN(n)) return n; const i = ['XXS','XS','S','M','L','XL','XXL','XXXL'].indexOf(String(v).toUpperCase()); return i < 0 ? 999 : 100 + i; };
+  // буквенные размеры сначала по сетке (3XL/4XL — после XXL, а не в начале: parseFloat('3XL') = 3), потом числа (обувь)
+  const ord = v => { const i = ['XXS','XS','S','M','L','XL','XXL','2XL','XXXL','3XL','XXXXL','4XL','5XL'].indexOf(String(v).toUpperCase().trim()); if (i > -1) return 100 + i; const n = parseFloat(v); return isNaN(n) ? 999 : n; };
   return all.sort((a, b) => ord(a) - ord(b));
 }
 // есть ли у товара хоть один размер в наличии (для значка «В наличии» и фильтра)
