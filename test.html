@@ -1308,6 +1308,25 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   }
   @media (prefers-reduced-motion: reduce){ .ft-p{ transition:opacity .2s; } }
 
+  /* ===== «РАЗБЕЙ ЛЁД»: вещь за осколками ===== */
+  #nxIceSec.nx-hide{ display:none; }
+  .ice{ position:relative; margin-top:18px; border-radius:26px; overflow:hidden; background:#2b2f36; height:min(132vw, 620px); touch-action:pan-y; user-select:none; -webkit-user-select:none; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .ice canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .ice-top{ position:absolute; left:16px; right:16px; top:14px; display:flex; justify-content:space-between; align-items:flex-start; pointer-events:none; transition:opacity .4s; }
+  .ice-n{ font:700 15px 'Space Grotesk','Inter',sans-serif; color:#fff; background:rgba(20,22,28,.62); border-radius:14px; padding:5px 11px; }
+  .ice-skip{ pointer-events:auto; min-height:44px; margin:-8px -6px 0 0; padding:8px 6px; border:0; background:none; cursor:pointer; } .ice-skip span{ display:block; font:600 12px 'Inter',sans-serif; color:#fff; background:rgba(20,22,28,.62); border-radius:14px; padding:7px 12px; }
+  .ice-hint{ position:absolute; left:50%; bottom:20px; transform:translateX(-50%); font:700 13px 'Inter',sans-serif; color:#17110F; background:#fff; border-radius:20px; padding:10px 17px; white-space:nowrap; pointer-events:none; transition:opacity .35s; animation:icePulse 1.8s ease-in-out infinite; }
+  @keyframes icePulse{ 50%{ transform:translateX(-50%) scale(1.05); } }
+  .ice.used .ice-hint, .ice.done .ice-hint{ opacity:0; animation:none; } .ice.done .ice-hint{ visibility:hidden; }
+  .ice.done{ cursor:default; } .ice.done .ice-top{ opacity:0; visibility:hidden; }
+  .ice-end{ position:absolute; left:0; right:0; bottom:0; padding:90px 18px 18px; color:#fff; background:linear-gradient(0deg, rgba(38,6,14,.92) 30%, rgba(38,6,14,0)); opacity:0; visibility:hidden; transform:translateY(24px); transition:opacity .6s .35s, transform .6s .35s cubic-bezier(.2,.8,.2,1), visibility 0s .35s; }
+  .ice.done .ice-end{ opacity:1; visibility:visible; transform:none; }
+  .ice-end b{ display:block; font-size:19px; font-weight:800; line-height:1.25; } .ice-end small{ display:block; font:700 17px 'Space Grotesk','Inter',sans-serif; margin:5px 0 13px; }
+  .ice-act{ display:flex; gap:8px; } .ice-act button{ min-height:48px; border-radius:24px; font:700 14.5px 'Inter',sans-serif; cursor:pointer; padding:0 22px; }
+  .ice-buy{ border:0; background:#fff; color:#17110F; } .ice-again{ border:1px solid rgba(255,255,255,.5); background:transparent; color:#fff; }
+  @media (min-width:900px){ .ice{ height:min(68vh, 640px); min-height:460px; } .ice-end{ padding:0; left:40px; right:auto; bottom:40px; width:290px; background:none; } .ice-end b{ font-size:27px; } .ice-end small{ font-size:20px; margin:8px 0 18px; } .ice-top{ left:22px; right:22px; top:20px; } }
+  @media (prefers-reduced-motion: reduce){ .ice-hint{ animation:none; } .ice-end{ transition:none; } }
+
   /* ===== 2. КАТЕГОРИИ ===== */
   .nx-cats{ display:grid; grid-template-columns:repeat(2, 1fr); gap:12px; }
   @media (min-width:900px){ .nx-cats{ grid-template-columns:repeat(var(--n, 4), minmax(0, 1fr)); gap:16px; } .nx-cats.few{ max-width:820px; } }
@@ -1860,6 +1879,15 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
       <div class="nx-orbit" id="nxOrbit"><svg class="nx-ring"><ellipse/></svg></div>
       <div class="nx-drag"><div class="nx-track" id="nxTrack"><span class="nx-knob" id="nxKnob"></span></div><div class="nx-drag-lbl"><span>01</span><span data-nx="drag">Листай →</span><span id="nxDragTo">07</span></div></div>
       <div class="nx-sizes" id="nxSizes"><div class="nx-sizes-h"><span data-nx="size">Размер</span><button id="nxGuide" data-nx="guide">Таблица размеров</button></div><div class="nx-sz" id="nxSz"></div></div>
+    </section>
+
+    <section class="nx-sec nx-hide" id="nxIceSec">
+      <div class="nx-eyebrow" id="iceE"></div><h2 class="nx-h2" id="iceH"></h2><p class="nx-sub" id="iceS"></p>
+      <div class="ice" id="ice"><canvas id="iceCv" aria-hidden="true"></canvas>
+        <div class="ice-top"><span class="ice-n" id="iceN"></span><button type="button" class="ice-skip" id="iceSkip"><span></span></button></div>
+        <div class="ice-hint" id="iceHint"></div>
+        <div class="ice-end"><b id="iceNm"></b><small id="icePr"></small><div class="ice-act"><button type="button" class="ice-buy" id="iceBuy"></button><button type="button" class="ice-again" id="iceAgain"></button></div></div>
+      </div>
     </section>
 
     <section class="nx-sec" id="nxCatsSec">
@@ -8181,6 +8209,106 @@ function wireFit(){
     let s = show[k++ % show.length]; if (!ftW[s].length || (s === 'bottom' && ftCur('top').fb)) s = 'top'; ftTab = s; ftStep(s, 1); }, 2800);
 }
 
+/* ---------- 1б. «Разбей лёд»: серая картинка за осколками, нажал на осколок — кусок ожил ---------- */
+const ICE = { id:'uUfOU6kYH3WAYJoDLy1y', k:'dvdzpwhl', layers:['jean1', 'fle0', 'head2'] }; // какая вещь за льдом: товар, кусок имени фото цвета, слои примерочной
+const ICE_TX = {
+  ru:{ e:'Зимний выбор', h:'Разбей лёд.', s:'Нажимай на осколки — и вещь оживёт.', hint:'Нажми на осколок', skip:'Показать сразу', buy:'Смотреть вещь', again:'Ещё раз', cold:'ХОЛОДНО', warm:'ТЕПЛО' },
+  uz:{ e:'Qish tanlovi', h:'Muzni sindir.', s:'Parchalarni bosing — kiyim jonlanadi.', hint:'Parchani bosing', skip:'Darhol ko‘rsatish', buy:'Kiyimni ko‘rish', again:'Yana', cold:'SOVUQ', warm:'ISSIQ' },
+  tr:{ e:'Kış seçimi', h:'Buzu kır.', s:'Parçalara dokun — ürün canlansın.', hint:'Bir parçaya dokun', skip:'Hemen göster', buy:'Ürüne bak', again:'Tekrar', cold:'SOĞUK', warm:'SICAK' },
+  az:{ e:'Qış seçimi', h:'Buzu sındır.', s:'Parçalara toxun — geyim canlansın.', hint:'Parçaya toxun', skip:'Dərhal göstər', buy:'Geyimə bax', again:'Yenidən', cold:'SOYUQ', warm:'İSTİ' },
+  en:{ e:'Winter pick', h:'Break the ice.', s:'Tap the shards and bring it to life.', hint:'Tap a shard', skip:'Show it now', buy:'View item', again:'Again', cold:'COLD', warm:'WARM' }
+};
+const iceT = k => (ICE_TX[lang] || ICE_TX.ru)[k];
+const ICE_PTS = { // центры осколков (доли ширины и высоты): телефон и компьютер
+  s:[[.16,.12],[.62,.09],[.9,.27],[.42,.31],[.1,.44],[.7,.5],[.33,.63],[.9,.77],[.14,.86],[.57,.86]],
+  l:[[.08,.16],[.29,.1],[.52,.13],[.77,.08],[.94,.3],[.66,.33],[.4,.42],[.15,.5],[.83,.6],[.57,.68],[.31,.8],[.08,.88],[.74,.92]]
+};
+let ice = null, iceImgs = null, iceRaf = 0, iceSeen = false, iceP = null;
+function iceClip(poly, nx, ny, c){ // часть многоугольника, где nx·x + ny·y <= c
+  const o = []; for (let i = 0; i < poly.length; i++){ const a = poly[i], b = poly[(i + 1) % poly.length], da = nx * a[0] + ny * a[1] - c, db = nx * b[0] + ny * b[1] - c;
+    if (da <= 0) o.push(a); if ((da < 0 && db > 0) || (da > 0 && db < 0)){ const t = da / (da - db); o.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); } } return o; }
+function iceShards(W, H, gap){
+  const P = (W < 700 ? ICE_PTS.s : ICE_PTS.l).map(p => [p[0] * W, p[1] * H]), m = gap;
+  return P.map((p, i) => { let g = [[m, m], [W - m, m], [W - m, H - m], [m, H - m]];
+    P.forEach((q, j) => { if (i === j) return; const dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy), nx = dx / l, ny = dy / l; g = iceClip(g, nx, ny, nx * (p[0] + q[0]) / 2 + ny * (p[1] + q[1]) / 2 - gap / 2); });
+    const c = g.reduce((a, v) => [a[0] + v[0] / g.length, a[1] + v[1] / g.length], [0, 0]);
+    return { g, c, t:0, on:false, x:c[0], y:c[1], r:Math.max(...g.map(v => Math.hypot(v[0] - c[0], v[1] - c[1]))) * 2 }; });
+}
+function icePath(x, g, rad){ x.beginPath(); const n = g.length; for (let i = 0; i < n; i++){ const a = g[(i + n - 1) % n], b = g[i], c = g[(i + 1) % n]; const r = Math.min(rad, Math.hypot(a[0] - b[0], a[1] - b[1]) / 2.2, Math.hypot(c[0] - b[0], c[1] - b[1]) / 2.2);
+  if (i === 0) x.moveTo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); x.arcTo(b[0], b[1], c[0], c[1], r); } x.closePath(); }
+function iceScene(W, H, D, warm){ // рисуем сцену один раз: фон с ковровым узором, слово за моделью, модель
+  const cv = document.createElement('canvas'); cv.width = Math.round(W * D); cv.height = Math.round(H * D); const x = cv.getContext('2d', { willReadFrequently:!warm }); x.scale(D, D);
+  const g = x.createRadialGradient(W / 2, H * .42, 20, W / 2, H * .45, Math.max(W, H) * .72); g.addColorStop(0, '#F08A3C'); g.addColorStop(.38, '#B3283A'); g.addColorStop(1, '#3A0A16'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const u = W < 700 ? 74 : 104; x.lineWidth = 1.6; // ромбы, как на ковре
+  for (let i = -1; i <= W / u + 1; i++) for (let j = -1; j <= H / u + 1; j++){ const cx = i * u + (j & 1 ? u / 2 : 0), cy = j * u * .82; [.5, .34, .17].forEach((k, q) => { x.beginPath(); x.moveTo(cx, cy - u * k * 1.1); x.lineTo(cx + u * k, cy); x.lineTo(cx, cy + u * k * 1.1); x.lineTo(cx - u * k, cy); x.closePath(); x.strokeStyle = ['rgba(255,214,160,.20)', 'rgba(255,170,120,.24)', 'rgba(255,230,190,.32)'][q]; x.stroke(); }); }
+  const word = iceT(warm ? 'warm' : 'cold'), fam = getComputedStyle($('iceH')).fontFamily; let fs = 200; x.font = `900 ${fs}px ${fam}`; fs = Math.min(H * .3, fs * (W * .93) / x.measureText(word).width); x.font = `900 ${fs}px ${fam}`; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillStyle = warm ? '#FFF3E2' : '#fff'; x.fillText(word, W / 2, (W < 700 ? H * .12 : H * .1) + fs * .74);
+  const k = H * (W < 700 ? .84 : .9) / 860, fw = 680 * k, ox = W / 2 - fw / 2 - 6 * k, oy = H * (W < 700 ? .13 : .07) - 40 * k; // модель по пояс и ниже
+  x.save(); x.shadowColor = 'rgba(30,4,10,.45)'; x.shadowBlur = 26 * D; ICE.layers.forEach((f, i) => { const b = FT_BOX[f]; x.drawImage(iceImgs[i], ox + b[0] * k, oy + b[1] * k, b[2] * k, b[3] * k); if (i === 1) x.shadowColor = 'transparent'; }); x.restore();
+  if (!warm){ const im = x.getImageData(0, 0, cv.width, cv.height), d = im.data; for (let i = 0; i < d.length; i += 4){ const v = (d[i] * .35 + d[i + 1] * .5 + d[i + 2] * .15) * .62 + 26; d[i] = v * .92; d[i + 1] = v * .98; d[i + 2] = v * 1.1; } x.putImageData(im, 0, 0);
+    for (let i = 0; i < 90; i++){ const a = Math.sin(i * 127.1) * 43758.5, b = Math.sin(i * 311.7) * 24634.6; x.fillStyle = `rgba(255,255,255,${.12 + (i % 5) * .07})`; x.beginPath(); x.arc((a - Math.floor(a)) * W, (b - Math.floor(b)) * H, 1 + i % 3 * .7, 0, 7); x.fill(); } } // снег
+  return cv;
+}
+function iceDraw(){
+  if (!ice) return; const { W, H, D, x, a, b, sh, fin } = ice; x.setTransform(D, 0, 0, D, 0, 0); const E = t => 1 - Math.pow(1 - t, 3);
+  if (fin > 0) x.drawImage(b, 0, 0, W, H); else { const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#F4F6F8'); g.addColorStop(.5, '#C3C9D1'); g.addColorStop(1, '#EDF0F3'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
+  if (fin >= 1) return;
+  sh.forEach((s, i) => { x.save();
+    if (fin > 0){ const f = Math.max(0, Math.min(1, fin * 1.35 - (i % 5) * .07)), e = f * f; x.globalAlpha = 1 - f; const dx = (s.c[0] - W / 2) * e * .9, dy = (s.c[1] - H / 2) * e * .5 + H * .55 * e; x.translate(s.c[0] + dx, s.c[1] + dy); x.rotate((i % 2 ? 1 : -1) * e * (.5 + i % 3 * .3)); x.scale(1 + .12 * e, 1 + .12 * e); x.translate(-s.c[0], -s.c[1]); }
+    else if (s.on && s.t < 1){ const p = 1 - .045 * Math.sin(s.t * Math.PI); x.translate(s.c[0], s.c[1]); x.scale(p, p); x.translate(-s.c[0], -s.c[1]); } // осколок «пружинит» от нажатия
+    icePath(x, s.g, 12); x.save(); x.clip();
+    const q = 1.035, dw = W * q, dh = H * q, ax = -(s.c[0]) * (q - 1), ay = -(s.c[1]) * (q - 1); // чуть увеличено, как сквозь стекло
+    if (s.t < 1) x.drawImage(a, ax, ay, dw, dh);
+    if (s.t > 0){ if (s.t < 1){ x.beginPath(); x.arc(s.x, s.y, s.r * E(s.t), 0, 7); x.clip(); } x.drawImage(b, ax, ay, dw, dh); }
+    x.restore(); icePath(x, s.g, 12); const g = x.createLinearGradient(s.c[0] - s.r / 3, s.c[1] - s.r / 3, s.c[0] + s.r / 3, s.c[1] + s.r / 3), al = s.t > 0 ? .16 : .3; g.addColorStop(0, `rgba(255,255,255,${al})`); g.addColorStop(.42, 'rgba(255,255,255,.03)'); g.addColorStop(.5, `rgba(255,255,255,${al * .55})`); g.addColorStop(.6, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fill();
+    x.lineWidth = 2.4; const e = x.createLinearGradient(0, s.c[1] - s.r / 2, 0, s.c[1] + s.r / 2); e.addColorStop(0, 'rgba(255,255,255,.95)'); e.addColorStop(1, 'rgba(60,68,80,.75)'); x.strokeStyle = e; x.stroke(); x.restore(); });
+}
+function iceRun(){
+  if (iceRaf) return; let last = performance.now();
+  const step = now => { iceRaf = 0; if (!ice) return; const dt = Math.min(50, now - last) / 1000; last = now; let more = false;
+    ice.sh.forEach(s => { if (s.on && s.t < 1){ s.t = Math.min(1, s.t + dt / .6); more = true; } });
+    if (!more && !ice.fin && ice.sh.every(s => s.on)) ice.fin = .001;
+    if (ice.fin > 0 && ice.fin < 1){ ice.fin = Math.min(1, ice.fin + dt / 1.1); more = true; $('ice').classList.add('done'); }
+    iceDraw(); if (more) iceRaf = requestAnimationFrame(step); };
+  iceRaf = requestAnimationFrame(step);
+}
+function iceCount(){ const n = ice.sh.filter(s => s.on).length; $('iceN').textContent = `${String(n).padStart(2, '0')} / ${ice.sh.length}`; }
+function iceHit(px, py){
+  if (!ice || ice.fin) return; const s = ice.sh.find(s => s.g.every((v, i) => { const w = s.g[(i + 1) % s.g.length]; return (w[0] - v[0]) * (py - v[1]) - (w[1] - v[1]) * (px - v[0]) >= 0; }));
+  if (!s || s.on) return; s.on = true; s.x = px; s.y = py; $('ice').classList.add('used'); ftHaptic(); iceCount(); iceRun();
+}
+function iceSetup(keep){ // размер, осколки и две картинки; открытые осколки и конец при смене языка или повороте сохраняются
+  const box = $('ice'), W = box.clientWidth, H = box.clientHeight; if (!W || !H || !iceImgs) return;
+  const D = Math.min(2, window.devicePixelRatio || 1), cv = $('iceCv'), old = keep && ice; cv.width = Math.round(W * D); cv.height = Math.round(H * D);
+  ice = { W, H, D, x:cv.getContext('2d'), a:iceScene(W, H, D, false), b:iceScene(W, H, D, true), sh:iceShards(W, H, W < 700 ? 9 : 12), fin:old && old.fin ? 1 : 0, lang };
+  if (old && old.sh.length === ice.sh.length) ice.sh.forEach((s, i) => { s.on = old.sh[i].on; s.t = s.on ? 1 : 0; });
+  box.classList.toggle('done', ice.fin === 1); box.classList.toggle('used', ice.sh.some(s => s.on)); iceCount(); iceDraw(); if (!ice.fin && ice.sh.every(s => s.on)) iceRun();
+}
+function iceLoad(){
+  if (iceSeen) return; iceSeen = true;
+  Promise.all(ICE.layers.map(f => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = ftUrl(f); })).concat(document.fonts ? document.fonts.ready.then(() => 0) : 0))
+    .then(r => { iceImgs = r.slice(0, ICE.layers.length); iceSetup(); }).catch(() => { $('nxIceSec').classList.add('nx-hide'); });
+}
+function buildIce(){
+  const sec = $('nxIceSec'); if (!sec) return; const p = products.find(q => q.id === ICE.id), c = p && !p.hidden && colorsOfN(p).find(q => [q.image].concat(q.images || []).some(u => String(u || '').includes(ICE.k)));
+  sec.classList.toggle('nx-hide', !c); if (!c){ iceP = null; return; } iceP = { p, c };
+  $('iceE').textContent = iceT('e'); $('iceH').textContent = iceT('h'); $('iceS').textContent = iceT('s'); $('iceHint').textContent = iceT('hint'); $('iceSkip').firstElementChild.textContent = iceT('skip'); $('iceBuy').textContent = iceT('buy'); $('iceAgain').textContent = iceT('again');
+  $('iceNm').textContent = nameOf(p); $('icePr').textContent = fmt(effPrice(p));
+  if (ice && ice.lang !== lang) iceSetup(true);
+}
+function wireIce(){
+  const box = $('ice'); if (!box) return; let d = null;
+  const at = e => { const r = box.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  box.addEventListener('pointerdown', e => { if (e.button > 0 || e.target.closest('button')) return; d = { x:e.clientX, y:e.clientY, on:false }; });
+  box.addEventListener('pointermove', e => { if (!d) return; const dx = Math.abs(e.clientX - d.x), dy = Math.abs(e.clientY - d.y); if (!d.on){ if (dy > 10 && dy > dx){ d = null; return; } if (dx < 12) return; d.on = true; iceHit(...at({ clientX:d.x, clientY:d.y })); } iceHit(...at(e)); }); // можно провести пальцем вбок сразу по нескольким
+  box.addEventListener('pointerup', e => { if (d && !d.on) iceHit(...at(e)); d = null; });
+  ['pointercancel', 'pointerleave'].forEach(n => box.addEventListener(n, () => { d = null; }));
+  $('iceSkip').onclick = () => { if (!ice || ice.fin) return; box.classList.add('used'); ice.sh.forEach((s, i) => setTimeout(() => { if (!s.on){ s.on = true; iceCount(); iceRun(); } }, i * 45)); };
+  $('iceAgain').onclick = () => { if (ice && ice.fin >= 1) iceSetup(); };
+  $('iceBuy').onclick = () => { if (iceP) openProduct(iceP.p.id, iceP.c.name); };
+  let t = 0; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if (ice && (box.clientWidth !== ice.W || box.clientHeight !== ice.H)) iceSetup(true); }, 200); });
+  if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)){ o.disconnect(); iceLoad(); } }, { rootMargin:'500px' }).observe(box); else iceLoad();
+}
+
 /* ---------- 2. категории ---------- */
 function buildCats(){
   const box = $('nxCats'); if (!box) return;
@@ -8513,11 +8641,11 @@ window.nxRender = function(force){ // перестраиваем только к
   try{
     const sig = JSON.stringify(window.NXHOME || {}) + lang + '|' + (Array.isArray(CATEGORIES) ? CATEGORIES.join(',') : '') + '|' + products.map(p => p.id + ':' + colorsOfN(p).map(c => c.sizeStocks ? Object.keys(c.sizeStocks).filter(k => Number(c.sizeStocks[k]) > 0).join(',') : (Number(c.stock) > 0 ? 1 : 0)).join(';') + ':' + (p.price || 0) + ':' + (p.image || '') + ':' + (p.showcaseImage || '') + ':' + (p.name || '')).join('|');
     if (!force && sig === lastSig) return; lastSig = sig;
-    texts(); buildOrbit(); try{ buildFit(); }catch(e){ ftOn = false; $('nxHero').classList.remove('fit'); console.warn('fit', e); } buildCats(); buildLooks(); buildPhotos(); rescan(); setTimeout(nxExtendAll, 50);
+    texts(); buildOrbit(); try{ buildFit(); }catch(e){ ftOn = false; $('nxHero').classList.remove('fit'); console.warn('fit', e); } try{ buildIce(); }catch(e){ $('nxIceSec').classList.add('nx-hide'); console.warn('ice', e); } buildCats(); buildLooks(); buildPhotos(); rescan(); setTimeout(nxExtendAll, 50);
   }catch(e){ console.warn('nx', e); }
 };
 window.nxInit = function(){
-  texts(); wireOrbit(); wireFit(); wireLooks(); wireFab(); rescan = revealSetup();
+  texts(); wireOrbit(); wireFit(); wireIce(); wireLooks(); wireFab(); rescan = revealSetup();
   document.querySelectorAll('[data-nxgo]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const g = a.dataset.nxgo;
     if (g.startsWith('#')) nxScrollTo(document.querySelector(g));
     else if (g === 'support'){ e.stopPropagation(); showScreen('profile'); setTimeout(() => { if (!document.body.classList.contains('sf-open')) toggleSupportMenu(); }, 60); } // меню WhatsApp/Telegram видно на экране профиля
