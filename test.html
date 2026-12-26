@@ -1245,6 +1245,69 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
     .nx-item{ width:clamp(220px,22vw,340px); }
   }
 
+  /* ===== ПРИМЕРОЧНАЯ (вместо орбиты) ===== */
+  .ft{ display:none; }
+  .nx-hero.fit > *:not(.ft){ display:none !important; }
+  .nx-hero.fit{ display:block; min-height:0; }
+  @media (max-width:767px){ .nx-hero.fit{ padding-bottom:26px; } }
+  .nx-hero.fit .ft{ display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
+  .ft-head h1{ font-size:clamp(26px,7.4vw,34px); color:var(--ink); margin:0; }
+  .ft-head p{ display:none; }
+  .ft-stage{ position:relative; height:min(50vh,460px); height:min(50svh,460px); min-height:320px; touch-action:pan-y; cursor:grab; user-select:none; -webkit-user-select:none; overflow:hidden; border-radius:26px;
+    background:radial-gradient(ellipse 62% 56% at 50% 46%, color-mix(in srgb, var(--surface, #fff) 85%, transparent), transparent 72%), color-mix(in srgb, var(--stone) 62%, var(--bg)); }
+  html[data-theme="dark"] .ft-stage{ background:radial-gradient(ellipse 60% 60% at 50% 46%, #8b93a1, #39424f 78%); }
+  .ft-stage.drag{ cursor:grabbing; }
+  .ft-fig{ position:absolute; left:50%; top:0; height:91%; aspect-ratio:680/1500; transform:translateX(-50%); }
+  .ft-fig::after{ content:''; position:absolute; left:4%; right:4%; bottom:1.6%; height:3.4%; border-radius:50%; background:radial-gradient(ellipse at center, rgba(40,20,10,.34), rgba(40,20,10,0) 70%); z-index:0; }
+  .ft-s{ position:absolute; inset:0; pointer-events:none; }
+  .ft-s[data-s=shoes]{ z-index:1; } .ft-s[data-s=bottom]{ z-index:2; } .ft-s[data-s=top]{ z-index:3; } .ft-s[data-s=scarf]{ z-index:4; } .ft-s[data-s=head]{ z-index:5; } .ft-s[data-s=hat]{ z-index:6; }
+  .ft-p{ position:absolute; inset:0; transition:transform .42s cubic-bezier(.22,.9,.25,1), opacity .32s ease; will-change:transform; }
+  .ft-p.now{ transition:none; }
+  .ft-p img, .ft-mini img{ position:absolute; max-width:none; pointer-events:none; -webkit-user-drag:none; }
+  .ft-p img.sh{ transition:transform .35s ease; }
+  .ft-ar{ position:absolute; z-index:8; width:44px; height:44px; margin-top:-22px; border-radius:50%; border:0; background:transparent; color:var(--ink); display:grid; place-items:center; cursor:pointer; padding:0; -webkit-tap-highlight-color:transparent; }
+  .ft-ar i{ width:32px; height:32px; border-radius:50%; display:grid; place-items:center; background:color-mix(in srgb, var(--bg) 78%, transparent); border:1px solid var(--line); transition:background .2s, color .2s; }
+  .ft-ar svg{ width:14px; height:14px; } .ft-ar.l{ left:6px; } .ft-ar.r{ right:6px; } .ft-ar.l svg{ transform:scaleX(-1); }
+  .ft-ar.on i{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  @media (hover:hover){ .ft-ar:hover i{ background:var(--ink); color:var(--bg); } }
+  .ft-side{ min-width:0; display:flex; flex-direction:column; } .ft-side > *{ flex:none; }
+  .ft-now{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; width:100%; background:none; border:0; padding:4px 0; font:inherit; text-align:left; color:var(--ink); cursor:pointer; min-height:30px; }
+  .ft-now span{ font-weight:700; font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; } .ft-now span small{ color:var(--muted); font-weight:500; font-size:12.5px; }
+  .ft-now b{ font-family:'Space Grotesk','Inter',sans-serif; font-size:15px; white-space:nowrap; }
+  .ft-tabs{ display:flex; gap:4px; margin:4px 0 8px; }
+  .ft-tabs button{ flex:1 1 auto; min-width:0; height:36px; padding:0 6px; border-radius:18px; border:1px solid var(--line); background:transparent; color:var(--ink); font:600 12px 'Inter',sans-serif; cursor:pointer; white-space:nowrap; }
+  .ft-tabs button.on{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .ft-strip{ display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; padding:2px; -webkit-overflow-scrolling:touch; } .ft-strip::-webkit-scrollbar{ display:none; }
+  .ft-th{ flex:none; width:62px; height:66px; border-radius:14px; border:1.5px solid transparent; background:var(--stone); padding:5px; cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--muted); font:600 10.5px 'Inter',sans-serif; }
+  html[data-theme="dark"] .ft-th{ background:#6f7888; color:#fff; }
+  .ft-th.on{ border-color:var(--burgundy, #6A1626); box-shadow:0 0 0 1.5px var(--burgundy, #6A1626); }
+  .ft-th img{ min-width:0; max-width:100%; max-height:100%; object-fit:contain; } .ft-th img + img{ margin-left:3px; } .ft-th img:not(:only-child){ max-width:46%; }
+  .ft-worn{ display:none; }
+  .ft-buy{ display:flex; gap:8px; order:-1; margin:0 0 6px; } /* телефон: кнопка заказа сразу под моделью, её не закрывает нижнее меню */
+  .ft-go{ flex:1; min-width:0; min-height:52px; border-radius:26px; border:0; background:var(--ink); color:var(--bg); font:700 14.5px 'Inter',sans-serif; cursor:pointer; padding:0 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .ft-go b{ font-family:'Space Grotesk','Inter',sans-serif; white-space:nowrap; }
+  .ft-rnd{ flex:none; width:52px; height:52px; border-radius:50%; border:1px solid var(--line); background:transparent; color:var(--ink); display:grid; place-items:center; cursor:pointer; } .ft-rnd svg{ width:20px; height:20px; }
+  .ft-models{ position:absolute; z-index:9; left:10px; bottom:8px; display:flex; gap:6px; }
+  .ft-models button{ width:40px; height:40px; border-radius:50%; border:2px solid transparent; padding:0; overflow:hidden; background:var(--bg); cursor:pointer; position:relative; }
+  .ft-models button.on{ border-color:var(--burgundy, #6A1626); } .ft-models img{ position:absolute; left:14%; top:8%; width:72%; }
+  .ft-hint{ position:absolute; z-index:7; right:10px; bottom:12px; background:color-mix(in srgb, var(--bg) 88%, transparent); color:var(--ink); border-radius:16px; padding:7px 13px; font:600 12px 'Inter',sans-serif; white-space:nowrap; transition:opacity .4s; pointer-events:none; }
+  .ft-stage.used .ft-hint{ opacity:0; }
+  .ft-mini{ position:relative; height:250px; aspect-ratio:680/1500; margin:0 auto; }
+  .nx-ls-sz button.pre{ position:relative; border-color:color-mix(in srgb, var(--accent-strong, #E07A2E) 55%, transparent); }
+  .nx-ls-sz button.pre::after{ content:''; position:absolute; top:3px; right:5px; width:6px; height:6px; border-radius:50%; background:var(--accent-strong, #E07A2E); }
+  .nx-ls-leg{ font-size:12px; color:var(--muted); margin:10px 0 2px; } .nx-ls-leg i{ display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--accent-strong, #E07A2E); margin-right:5px; vertical-align:1px; }
+  @media (min-width:900px){
+    .nx-hero.fit .ft{ grid-template-columns:minmax(230px,.8fr) minmax(360px,1.15fr) minmax(320px,1fr); gap:36px; align-items:center; }
+    .ft-head h1{ font-size:clamp(36px,3.9vw,56px); } .ft-head h1.long{ font-size:clamp(26px,2.6vw,38px); } .ft-head p{ display:block; color:var(--muted); font-size:15px; line-height:1.55; margin:16px 0 0; max-width:30ch; }
+    .ft-stage{ height:min(calc(100vh - 150px), 760px); min-height:520px; }
+    .ft-ar.l{ left:14px; } .ft-ar.r{ right:14px; }
+    .ft-strip{ flex-wrap:wrap; max-height:226px; overflow:auto; }
+    .ft-buy{ order:0; margin:14px 0 0; }
+    .ft-worn{ display:block; margin-top:16px; border-top:1px solid var(--line); }
+    .ft-worn button{ display:flex; justify-content:space-between; gap:12px; width:100%; padding:10px 0; border:0; border-bottom:1px solid var(--line); background:none; color:var(--ink); font:500 13.5px 'Inter',sans-serif; text-align:left; cursor:pointer; } .ft-worn button b{ white-space:nowrap; }
+  }
+  @media (prefers-reduced-motion: reduce){ .ft-p{ transition:opacity .2s; } }
+
   /* ===== 2. КАТЕГОРИИ ===== */
   .nx-cats{ display:grid; grid-template-columns:repeat(2, 1fr); gap:12px; }
   @media (min-width:900px){ .nx-cats{ grid-template-columns:repeat(var(--n, 4), minmax(0, 1fr)); gap:16px; } .nx-cats.few{ max-width:820px; } }
@@ -1774,6 +1837,19 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
 
     <!-- ===== новая главная ===== -->
     <section class="nx-hero" id="nxHero">
+      <div class="ft" id="ft">
+        <div class="ft-head"><h1 class="nx-display" id="ftH"></h1><p id="ftSub"></p></div>
+        <div class="ft-stage" id="ftStage"><div class="ft-fig" id="ftFig">
+          <div class="ft-s" data-s="shoes"></div><div class="ft-s" data-s="bottom"></div><div class="ft-s" data-s="top"></div><div class="ft-s" data-s="scarf"></div><div class="ft-s" data-s="head"></div><div class="ft-s" data-s="hat"></div></div>
+          <div class="ft-models" id="ftModels"></div><div class="ft-hint" id="ftHint"></div></div>
+        <div class="ft-side">
+          <button type="button" class="ft-now" id="ftNow"></button>
+          <div class="ft-tabs" id="ftTabs"></div>
+          <div class="ft-strip" id="ftStrip"></div>
+          <div class="ft-worn" id="ftWorn"></div>
+          <div class="ft-buy"><button type="button" class="ft-rnd" id="ftRnd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h4v4M4 20L20 4M20 16v4h-4M14.5 14.5L20 20M4 4l5.5 5.5"/></svg></button><button type="button" class="ft-go" id="ftGo"></button></div>
+        </div>
+      </div>
       <div class="nx-hero-info">
         <div class="nx-idx" id="nxIdx">01 / 07</div>
         <h1 class="nx-title nx-display" id="nxTitle"><span>milaisss</span></h1>
@@ -7955,13 +8031,154 @@ function wireOrbit(){
   szBox.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') idleUntil = Date.now() + 4000; });
   szBox.addEventListener('pointerdown', () => { idleUntil = Date.now() + 5000; });
   setInterval(() => {
-    if (!orb.length || orb.length < 2 || drag || td || document.hidden || Date.now() < idleUntil) return;
+    if (ftOn || !orb.length || orb.length < 2 || drag || td || document.hidden || Date.now() < idleUntil) return;
     const home = document.getElementById('home'); if (!home || !home.classList.contains('active')) return;
     const r = box.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
     goStep(1); // после последнего — дальше по кругу первый, без прокрутки назад
   }, 3200);
   addEventListener('resize', layout);
-  addEventListener('keydown', e => { const tg = e.target; if (tg && (tg.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))) return; if (!document.getElementById('home').classList.contains('active')) return; const sgm = document.getElementById('nxSizeGuide'); if (sgm && sgm.classList.contains('show')) return; const r = $('nxHero').getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; if (e.key === 'ArrowRight') goStep(1); if (e.key === 'ArrowLeft') goStep(-1); });
+  addEventListener('keydown', e => { const tg = e.target; if (tg && (tg.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))) return; if (!document.getElementById('home').classList.contains('active')) return; const sgm = document.getElementById('nxSizeGuide'); if (sgm && sgm.classList.contains('show')) return; const r = $('nxHero').getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; if (ftOn){ const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0, ls = document.getElementById('nxLs'); if (d && !(ls && ls.classList.contains('open'))){ ftUse(); ftStep(ftTab, d); } return; } if (e.key === 'ArrowRight') goStep(1); if (e.key === 'ArrowLeft') goStep(-1); });
+}
+
+/* ---------- 1а. примерочная: модель, на которой листают вещи (слои img/fit, холст 680×1500) ---------- */
+const FT_BOX = {"bean0":[263,21,150,127],"bean1":[262,21,151,127],"bean2":[263,21,150,127],"bean3":[263,22,150,126],"bomber":[131,233,444,669],"card0":[86,244,490,626],"card1":[85,239,494,631],"card2":[97,242,491,628],"fle0":[90,244,497,630],"fle1":[86,244,506,630],"fle2":[90,244,499,630],"head1":[269,62,143,222],"head2":[269,61,140,227],"hood1":[116,232,454,681],"hood2":[119,236,447,673],"jean0":[192,726,293,669],"jean1":[179,745,307,633],"por":[88,257,499,605],"s_bamL":[196,1365,104,99],"s_bamR":[392,1365,108,99],"s_dunkL":[184,1346,111,117],"s_dunkR":[404,1344,105,120],"s_lowL":[176,1354,127,110],"s_lowR":[380,1356,107,108],"s_midL":[205,1352,102,113],"s_midR":[415,1352,99,112],"scarf0":[235,209,210,363],"scarf1":[234,208,212,359],"scarf2":[235,209,210,363],"set0b":[100,626,483,774],"set0t":[92,204,500,546],"set1b":[105,626,478,768],"set1t":[92,204,498,546],"tee":[128,242,432,640],"vod0":[89,261,495,625],"vod1":[89,261,495,625],"vod2":[89,261,495,625],"vod3":[89,261,495,625]};
+// s — часть тела, f — слой, id — товар (в тесте у шапки свой номер), k — кусок имени фото нужного цвета, sh — сдвиг обуви под эти штаны
+const FT_ITEMS = [
+  { s:'top', f:'bomber', id:['pTE32OFBVdwz4T3AeD21'] }, { s:'top', f:'hood1', id:['FxPBiqHmpBO2tVfVqeoF'] }, { s:'top', f:'tee', id:['jTM7PnRI6KxGMyYhYChE'] },
+  { s:'top', f:'card1', id:['K614z7pN9f6bY7UYEfvC'], k:'3rbczvt8' }, { s:'top', f:'fle0', id:['uUfOU6kYH3WAYJoDLy1y'], k:'dvdzpwhl' }, { s:'top', f:'hood2', id:['FxPBiqHmpBO2tVfVqeoF'] },
+  { s:'top', f:'vod0', id:['b5EvEcG10HIfN2EwTHSj'], k:'vodolazka-molochnyy' }, { s:'top', f:'set1t', fb:'set1b', sh:[-24,26,-12], id:['VQI9hv2KH0gRixFYjJdp'], k:'hnppxbpm' }, { s:'top', f:'por', id:['l0gxm1Llts8RSTdj6JLP'] },
+  { s:'top', f:'card0', id:['K614z7pN9f6bY7UYEfvC'], k:'chmmcns0' }, { s:'top', f:'vod3', id:['b5EvEcG10HIfN2EwTHSj'], k:'vodolazka-kofeynyy' }, { s:'top', f:'fle1', id:['uUfOU6kYH3WAYJoDLy1y'], k:'cxdnxspr' },
+  { s:'top', f:'set0t', fb:'set0b', sh:[-24,26,-3], id:['VQI9hv2KH0gRixFYjJdp'], k:'3nbkmnf1' }, { s:'top', f:'vod2', id:['b5EvEcG10HIfN2EwTHSj'], k:'vodolazka-temno-seryy' }, { s:'top', f:'card2', id:['K614z7pN9f6bY7UYEfvC'], k:'qr0xng9z' },
+  { s:'top', f:'fle2', id:['uUfOU6kYH3WAYJoDLy1y'], k:'mgh1jbxc' }, { s:'top', f:'vod1', id:['b5EvEcG10HIfN2EwTHSj'], k:'vodolazka-chernyy' },
+  { s:'bottom', f:'jean1', sh:[13,-5,-18], id:['pBKfz2ksLeF8CYF8drbH'], k:'fyn0pj8p' }, { s:'bottom', f:'jean0', sh:[20,8,-12], id:['pBKfz2ksLeF8CYF8drbH'], k:'2ydbtf0p' },
+  { s:'shoes', f:'s_low', id:['a2P0fWBDXtnpQTQO9iLn'] }, { s:'shoes', f:'s_bam', id:['2S68std2EsNdsSo4XXwD'] }, { s:'shoes', f:'s_dunk', id:['FMa06fdSKxcueq7mG8fy'] }, { s:'shoes', f:'s_mid', id:['Y1SlgCkCoqAhqo63WJ6I'] },
+  { s:'hat', f:'bean0', id:['6sL6mIKKGBBM9j2IiBRB', 'mDtTh5tmFl76PibU9Iwj'], k:'shapka-361' }, { s:'hat', f:'bean3', id:['6sL6mIKKGBBM9j2IiBRB', 'mDtTh5tmFl76PibU9Iwj'], k:'shapka-molochnyy' }, { s:'hat', f:'bean1', id:['6sL6mIKKGBBM9j2IiBRB', 'mDtTh5tmFl76PibU9Iwj'], k:'shapka-svetlo' }, { s:'hat', f:'bean2', id:['6sL6mIKKGBBM9j2IiBRB', 'mDtTh5tmFl76PibU9Iwj'], k:'shapka-temno' },
+  { s:'scarf', f:'scarf0', id:['KRaPhV28wAsLgUsuglyG'], k:'sharf-seryy' }, { s:'scarf', f:'scarf1', id:['KRaPhV28wAsLgUsuglyG'], k:'sharf-chernyy' }, { s:'scarf', f:'scarf2', id:['KRaPhV28wAsLgUsuglyG'], k:'sharf-ovsyanyy' }
+];
+const FT_TX = {
+  ru:{ h:'Собери свой образ.', sub:'Листай вещи прямо на модели: шапку, верх, низ и обувь. Понравилось — закажи всё сразу.', hint:'Листай вещи пальцем ← →', hat:'Шапка', scarf:'Шарф', top:'Верх', bottom:'Низ', shoes:'Обувь', none:'Без', go:'Заказать образ', rnd:'Случайный образ', model:'Модель', prev:'назад', next:'дальше', look:'Твой образ' },
+  uz:{ h:'O‘z obrazingni yig‘.', sub:'Kiyimlarni modelning o‘zida almashtiring: shapka, ust, past va oyoq kiyim. Yoqdimi — hammasini birdan buyurtma qiling.', hint:'Kiyimlarni suring ← →', hat:'Shapka', scarf:'Sharf', top:'Ust', bottom:'Past', shoes:'Oyoq', none:'Yo‘q', go:'Obrazga buyurtma', rnd:'Tasodifiy obraz', model:'Model', prev:'orqaga', next:'oldinga', look:'Sizning obrazingiz' },
+  tr:{ h:'Kombinini oluştur.', sub:'Parçaları model üzerinde değiştir: bere, üst, alt ve ayakkabı. Beğendin mi — hepsini birden sipariş et.', hint:'Parçaları kaydır ← →', hat:'Bere', scarf:'Atkı', top:'Üst', bottom:'Alt', shoes:'Ayakkabı', none:'Yok', go:'Kombini sipariş et', rnd:'Rastgele kombin', model:'Model', prev:'geri', next:'ileri', look:'Senin kombinin' },
+  az:{ h:'Öz obrazını yığ.', sub:'Geyimləri modelin üzərində dəyiş: papaq, üst, alt və ayaqqabı. Bəyəndin — hamısını birdən sifariş et.', hint:'Geyimləri sürüşdür ← →', hat:'Papaq', scarf:'Şərf', top:'Üst', bottom:'Alt', shoes:'Ayaqqabı', none:'Yox', go:'Obrazı sifariş et', rnd:'Təsadüfi obraz', model:'Model', prev:'geri', next:'irəli', look:'Sənin obrazın' },
+  en:{ h:'Build your look.', sub:'Swipe pieces right on the model: hat, top, bottom and shoes. Like it? Order the whole look at once.', hint:'Swipe the clothes ← →', hat:'Hat', scarf:'Scarf', top:'Top', bottom:'Bottom', shoes:'Shoes', none:'None', go:'Order the look', rnd:'Random look', model:'Model', prev:'back', next:'next', look:'Your look' }
+};
+const FT = k => (FT_TX[lang] || FT_TX.ru)[k];
+const FT_SLOTS = ['hat', 'scarf', 'top', 'bottom', 'shoes'], FT_KEY = 'milaisss_fit';
+let ftW = { hat:[], scarf:[], top:[], bottom:[], shoes:[] }, ftSt = null, ftTab = 'top', ftModel = 1, ftUsed = false, ftOn = false, ftSeq = {};
+const ftUrl = f => 'img/fit/' + f + '.webp';
+function ftImg(f, sh){ const b = FT_BOX[f]; const pc = (v, t) => (v / t * 100).toFixed(3) + '%'; return `<img src="${ftUrl(f)}" alt="" decoding="async"${sh ? ' class="sh"' : ''} style="left:${pc(b[0], 680)};top:${pc(b[1], 1500)};width:${pc(b[2], 680)};height:${pc(b[3], 1500)}">`; }
+const ftFiles = it => !it ? [] : it.s === 'shoes' ? [it.f + 'L', it.f + 'R'] : [it.f];
+const ftCur = s => ftW[s][ftSt[s]] || null;
+const ftBottom = () => { const t = ftCur('top'); return t && t.fb ? { s:'bottom', f:t.fb, sh:t.sh, p:t.p, c:t.c, set:true } : ftCur('bottom'); };
+const ftWorn = () => { const t = ftCur('top'); return [ftCur('hat'), ftCur('scarf'), t, t && t.fb ? null : ftCur('bottom'), ftCur('shoes')].filter(Boolean); };
+function ftPreload(it){ if (it) ftFiles(it).concat(it.fb || []).forEach(f => { if (!ftPreload[f]){ const im = ftPreload[f] = new Image(); im.src = ftUrl(f); } }); }
+function ftNeighbors(s){ const n = ftW[s].length; if (n) [1, -1].forEach(d => ftPreload(ftW[s][(ftSt[s] + d + n) % n])); }
+function ftPiece(it){ const d = document.createElement('div'); d.className = 'ft-p'; d.innerHTML = ftFiles(it).map(f => ftImg(f, it.s === 'shoes')).join(''); if (it && it.s === 'shoes') ftShoePos(d); return d; }
+function ftShoePos(root){ const b = ftBottom(), sh = (b && b.sh) || [0, 0, 0]; root.querySelectorAll('img.sh').forEach((im, k) => { const bx = FT_BOX[im.getAttribute('src').slice(8, -5)]; im.style.transform = `translate(${(sh[k] * 2 / bx[2] * 100).toFixed(2)}%, ${(sh[2] * 2 / bx[3] * 100).toFixed(2)}%)`; }); }
+// показать вещь в части s; dir — с какой стороны приезжает (0 — без движения); from — уже созданный при перетаскивании элемент
+function ftShow(s, it, dir, from){
+  const box = document.querySelector(`#ftFig .ft-s[data-s="${s}"]`), old = [...box.children].filter(e => e !== from), el = from || ftPiece(it), my = ftSeq[s] = (ftSeq[s] || 0) + 1;
+  if (!from){ el.classList.add('now'); el.style.opacity = 0; el.style.transform = dir ? `translateX(${dir * 60}%)` : 'none'; box.appendChild(el); }
+  const imgs = [...el.querySelectorAll('img')];
+  const ready = Promise.race([Promise.all(imgs.map(i => i.decode ? i.decode().catch(() => {}) : 0)), new Promise(r => setTimeout(r, 2500))]);
+  ready.then(() => { // старую вещь убираем, только когда новая загрузилась, — модель не остаётся раздетой
+    if (ftSeq[s] !== my){ el.remove(); return; }
+    void el.offsetWidth; el.classList.remove('now'); el.style.opacity = 1; el.style.transform = 'none';
+    old.forEach(o => { o.classList.remove('now'); if (!it && dir) o.style.transform = `translateX(${-dir * 60}%)`; setTimeout(() => { o.style.opacity = 0; }, it ? 170 : 0); setTimeout(() => o.remove(), 520); }); // новая вещь надевается поверх старой
+  });
+}
+function ftSet(s, i, dir, from){
+  const n = ftW[s].length; if (!n) return; i = (i % n + n) % n;
+  const wasB = (ftBottom() || {}).f, t0 = ftCur('top'); ftSt[s] = i;
+  if (s === 'bottom' && t0 && t0.fb){ // был комплект, а человек выбирает другой низ — верх меняем на обычный
+    const k = ftW.top.findIndex(x => !x.fb); ftSt.top = ftSt.lastTop != null && ftW.top[ftSt.lastTop] && !ftW.top[ftSt.lastTop].fb ? ftSt.lastTop : Math.max(0, k); ftShow('top', ftCur('top'), 0);
+  }
+  const t = ftCur('top'); if (t && !t.fb) ftSt.lastTop = ftSt.top;
+  ftShow(s, s === 'bottom' ? ftBottom() : ftCur(s), dir, from);
+  if (s === 'top' && (ftBottom() || {}).f !== wasB) ftShow('bottom', ftBottom(), dir);
+  ftShoePos(document.querySelector('#ftFig .ft-s[data-s=shoes]'));
+  ftNeighbors(s); ftUI();
+  try{ localStorage.setItem(FT_KEY, JSON.stringify({ m:ftModel, w:Object.fromEntries(FT_SLOTS.map(k => [k, (ftCur(k) || {}).f || ''])) })); }catch(e){}
+}
+const ftStep = (s, d, from) => { const t = ftCur('top'); if (s === 'bottom' && t && t.fb) d = 0; ftSet(s, ftSt[s] + d, d || 1, from); };
+function ftHaptic(){ try{ if (typeof tg !== 'undefined' && tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged(); }catch(e){} }
+function ftUse(){ if (!ftUsed){ ftUsed = true; $('ftStage').classList.add('used'); } }
+function ftUI(){
+  const it = ftTab === 'bottom' ? ftBottom() : ftCur(ftTab), col = it && it.c && it.c.name && it.c.name !== 'Стандарт' ? it.c.name : '';
+  $('ftNow').innerHTML = it ? `<span>${escN(nameOf(it.p))}${col ? ` <small>· ${escN(col)}</small>` : ''}</span><b>${fmt(effPrice(it.p))}</b>` : `<span><small>${escN(FT(ftTab))} — ${escN(FT('none').toLowerCase())}</small></span>`;
+  $('ftNow').dataset.id = it ? it.p.id : '';
+  $('ftTabs').innerHTML = FT_SLOTS.filter(s => ftW[s].length).map(s => `<button type="button" data-s="${s}" class="${s === ftTab ? 'on' : ''}" aria-pressed="${s === ftTab}">${escN(FT(s))}</button>`).join('');
+  const strip = $('ftStrip'), sig = ftTab + lang + ftW[ftTab].map(x => x && x.f).join();
+  if (strip._sig !== sig){ strip._sig = sig; strip.innerHTML = ftW[ftTab].map((x, i) => `<button type="button" class="ft-th" data-i="${i}" aria-label="${escN(x ? nameOf(x.p) + ' ' + ((x.c || {}).name || '') : FT('none'))}">${x ? ftFiles(x).map(f => `<img src="${ftUrl(f)}" alt="" loading="lazy" decoding="async">`).join('') : escN(FT('none'))}</button>`).join(''); strip.scrollLeft = 0; }
+  const setB = ftTab === 'bottom' && it && it.set;
+  strip.querySelectorAll('.ft-th').forEach(b => { const on = !setB && +b.dataset.i === ftSt[ftTab]; b.classList.toggle('on', on); if (on && ftOn){ const x = b.offsetLeft - strip.offsetLeft; if (x < strip.scrollLeft || x + 70 > strip.scrollLeft + strip.clientWidth) strip.scrollTo({ left:x - strip.clientWidth / 2 + 31, behavior:'smooth' }); } });
+  const worn = ftWorn(), sum = worn.reduce((a, x) => a + effPrice(x.p), 0);
+  $('ftWorn').innerHTML = worn.map(x => `<button type="button" data-id="${escN(x.p.id)}"><span>${escN(nameOf(x.p))}</span><b>${fmt(effPrice(x.p))}</b></button>`).join('');
+  $('ftGo').innerHTML = `<span>${escN(FT('go'))}</span><b>${fmt(sum)}</b>`;
+  document.querySelectorAll('#ftStage .ft-ar').forEach(a => { a.classList.toggle('on', a.dataset.s === ftTab); a.setAttribute('aria-label', FT(a.dataset.s) + ': ' + FT(a.dataset.d > 0 ? 'next' : 'prev')); });
+  $('ftModels').innerHTML = [1, 2].map(m => `<button type="button" data-m="${m}" class="${m === ftModel ? 'on' : ''}" aria-label="${escN(FT('model'))} ${m}"><img src="${ftUrl('head' + m)}" alt=""></button>`).join('');
+}
+function buildFit(){
+  const hero = $('nxHero'); if (!hero || !$('ft')) return;
+  const keep = ftSt ? Object.fromEntries(FT_SLOTS.map(k => [k, (ftCur(k) || {}).f || ''])) : null;
+  const W = { hat:[], scarf:[], top:[], bottom:[], shoes:[] };
+  FT_ITEMS.forEach(x => { const p = products.find(q => x.id.includes(q.id)); if (!p || p.hidden) return;
+    const cs = colorsOfN(p), c = x.k ? cs.find(q => [q.image].concat(q.images || []).some(u => String(u || '').includes(x.k))) : cs[0]; if (c) W[x.s].push(Object.assign({}, x, { p, c })); });
+  const ok = W.top.length > 1 && W.bottom.length && W.shoes.length; // вещей не хватает — остаётся обычная орбита
+  ftOn = !!ok; hero.classList.toggle('fit', ftOn); if (!ok) return;
+  if (W.hat.length) W.hat.unshift(null); if (W.scarf.length) W.scarf.unshift(null);
+  let sv = keep; if (!sv) try{ const j = JSON.parse(localStorage.getItem(FT_KEY) || 'null'); if (j && j.w){ sv = j.w; ftModel = j.m === 2 ? 2 : 1; } }catch(e){}
+  const at = s => { const i = sv ? W[s].findIndex(x => (x ? x.f : '') === sv[s]) : 0; return Math.max(0, i); };
+  const same = keep && FT_SLOTS.every(s => ((W[s][at(s)] || {}).f || '') === keep[s]);
+  ftW = W; ftSt = Object.fromEntries(FT_SLOTS.map(s => [s, at(s)])); if (!W[ftTab].length) ftTab = 'top';
+  $('ftH').textContent = FT('h'); $('ftH').classList.toggle('long', FT('h').split(' ').some(w => w.length > 8)); $('ftSub').textContent = FT('sub'); $('ftHint').textContent = FT('hint'); $('ftRnd').setAttribute('aria-label', FT('rnd')); $('ftRnd').title = FT('rnd');
+  if (!same){ FT_SLOTS.forEach(s => { ftShow(s, s === 'bottom' ? ftBottom() : ftCur(s), 0); }); ftHead(); FT_SLOTS.forEach(ftNeighbors); }
+  ftUI();
+}
+function ftHead(){ ftShow('head', { s:'head', f:'head' + ftModel }, 0); }
+function ftOrder(){
+  if (!ftOn) return; const pieces = ftWorn().map(x => ({ p:x.p, c:x.c })); if (!pieces.length) return;
+  const fig = [...document.querySelectorAll('#ftFig .ft-s')].map(b => b.lastElementChild ? b.lastElementChild.innerHTML : '').join('');
+  nxOpenLookSheet(0, { fit:true, pieces, html:`<div class="ft-mini">${fig}</div>` });
+}
+function wireFit(){
+  const st = $('ftStage'), fig = $('ftFig'); if (!st) return;
+  const Y = { hat:.07, top:.36, bottom:.66, shoes:.92 }; // высота стрелок — напротив своей части тела
+  st.insertAdjacentHTML('beforeend', Object.keys(Y).map(s => [-1, 1].map(d => `<button type="button" class="ft-ar ${d < 0 ? 'l' : 'r'}" data-s="${s}" data-d="${d}" style="top:${Y[s] * 91}%"><i>${ARROW}</i></button>`).join('')).join(''));
+  const slotAt = y => { const r = fig.getBoundingClientRect(), k = (y - r.top) / r.height; return k < .15 ? 'hat' : k < .53 ? 'top' : k < .89 ? 'bottom' : 'shoes'; };
+  $('ft').addEventListener('pointerdown', ftUse);
+  let g = null;
+  st.addEventListener('pointerdown', e => { if (e.button > 0 || !ftOn || g || e.target.closest('button')) return; g = { x:e.clientX, y:e.clientY, id:e.pointerId, s:slotAt(e.clientY), on:false, lx:e.clientX, lt:performance.now(), v:0, nb:{} }; });
+  st.addEventListener('pointermove', e => { if (!g || e.pointerId !== g.id) return; const dx = e.clientX - g.x;
+    if (!g.on){ if (Math.abs(e.clientY - g.y) > 10 && Math.abs(e.clientY - g.y) > Math.abs(dx)){ g = null; return; } if (Math.abs(dx) < 8) return;
+      if (!ftW[g.s].length){ g = null; return; }
+      g.on = true; try{ st.setPointerCapture(g.id); }catch(_){} st.classList.add('drag'); if (ftTab !== g.s){ ftTab = g.s; ftUI(); }
+      g.box = fig.querySelector(`.ft-s[data-s="${g.s}"]`); g.cur = g.box.lastElementChild; if (g.cur) g.cur.classList.add('now'); }
+    const now = performance.now(); g.v = g.v * .6 + (e.clientX - g.lx) / Math.max(1, now - g.lt) * .4; g.lx = e.clientX; g.lt = now;
+    const w = fig.clientWidth, q = dx / w, d = dx < 0 ? 1 : -1, n = ftW[g.s].length, tp = ftCur('top'), isSet = g.s === 'bottom' && tp && tp.fb;
+    if (!g.nb[d]){ const el = ftPiece(ftW[g.s][isSet ? ftSt.bottom : (ftSt[g.s] + d + n) % n]); el.classList.add('now'); g.nb[d] = el; g.box.appendChild(el); }
+    if (g.cur && !g.nb[d].firstChild){ g.cur.style.transform = `translateX(${q * 100}%)`; g.cur.style.opacity = Math.max(0, 1 - Math.abs(q) * 1.1); } // снимаем шапку/шарф
+    else if (g.cur){ g.cur.style.transform = 'none'; g.cur.style.opacity = 1; } // новая вещь едет поверх старой — модель не остаётся раздетой
+    [1, -1].forEach(k => { const el = g.nb[k]; if (!el) return; el.style.transform = `translateX(${(q + k) * 100}%)`; el.style.opacity = k === d ? Math.min(1, Math.abs(q) * 1.4) : 0; }); });
+  const end = (e, cancel) => { if (!g || e.pointerId !== g.id) return; const w = g; g = null; st.classList.remove('drag');
+    if (!w.on){ if (!cancel){ const s = slotAt(e.clientY); if (ftW[s].length){ ftTab = s; ftUI(); } } return; } // нажали на вещь — открыли её полку
+    const dx = e.clientX - w.x, d = dx < 0 ? 1 : -1, go = !cancel && w.nb[d] && (Math.abs(dx) > fig.clientWidth * .2 || (Math.abs(w.v) > .35 && w.v * dx > 0));
+    if (w.nb[-d]) w.nb[-d].remove();
+    if (go){ ftHaptic(); ftStep(w.s, d, w.nb[d]); }
+    else { if (w.cur){ w.cur.classList.remove('now'); w.cur.style.transform = 'none'; w.cur.style.opacity = 1; } const el = w.nb[d]; if (el){ el.classList.remove('now'); el.style.opacity = 0; el.style.transform = `translateX(${d * 100}%)`; setTimeout(() => el.remove(), 430); } } };
+  st.addEventListener('pointerup', e => end(e)); st.addEventListener('pointercancel', e => end(e, true)); st.addEventListener('lostpointercapture', e => end(e, true));
+  st.addEventListener('click', e => { const a = e.target.closest('.ft-ar'); if (a){ ftTab = a.dataset.s; ftHaptic(); ftStep(a.dataset.s, +a.dataset.d); return; } const m = e.target.closest('[data-m]'); if (m && +m.dataset.m !== ftModel){ ftModel = +m.dataset.m; ftHead(); ftUI(); } });
+  $('ftTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b){ ftTab = b.dataset.s; ftUI(); } });
+  $('ftStrip').addEventListener('click', e => { const b = e.target.closest('.ft-th'); if (b && ftOn){ const i = +b.dataset.i, d = i === ftSt[ftTab] ? 1 : i > ftSt[ftTab] ? 1 : -1; if (i === ftSt[ftTab] && !(ftTab === 'bottom' && ftBottom().set)) return; ftHaptic(); ftSet(ftTab, i, d); } });
+  $('ftNow').onclick = () => { const id = $('ftNow').dataset.id; if (id) openProduct(id); };
+  $('ftWorn').onclick = e => { const b = e.target.closest('button'); if (b) openProduct(b.dataset.id); };
+  $('ftGo').onclick = ftOrder;
+  $('ftRnd').onclick = () => { if (!ftOn) return; ftHaptic(); const rnd = s => { const n = ftW[s].length; return n < 2 ? 0 : (ftSt[s] + 1 + Math.floor(Math.random() * (n - 1))) % n; };
+    ['top', 'shoes', 'hat', 'scarf'].forEach((s, k) => { if (ftW[s].length) ftSet(s, rnd(s), k % 2 ? -1 : 1); }); if (!ftCur('top').fb) ftSet('bottom', rnd('bottom'), 1); };
+  // пока покупатель сам ничего не трогал — вещи на модели меняются сами, чтобы было понятно, что это примерочная
+  const show = ['top', 'shoes', 'top', 'bottom', 'top', 'hat']; let k = 0;
+  setInterval(() => { if (!ftOn || ftUsed || document.hidden || !document.getElementById('home').classList.contains('active')) return; const r = st.getBoundingClientRect(); if (r.bottom < 120 || r.top > innerHeight) return;
+    let s = show[k++ % show.length]; if (!ftW[s].length || (s === 'bottom' && ftCur('top').fb)) s = 'top'; ftTab = s; ftStep(s, 1); }, 2800);
 }
 
 /* ---------- 2. категории ---------- */
@@ -8114,6 +8331,12 @@ function nxPutInCart(p, c, size){ // тот же формат позиции, ч
   updateCartBadge(); if (typeof tg !== 'undefined' && tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
   showToast(t('addedCart')); return true;
 }
+function nxPutPre(p, c, size){ // то же, но под заказ (как addPreToCart в карточке)
+  if (p.hidden) return false;
+  if (!cart.some(x => x.pre === true && x.productId === p.id && x.size === size && x.colorName === c.name))
+    cart.push({ productId:p.id, name:p.name, image:c.image || p.image || '', emoji:p.emoji || '👟', price:effPrice(p), oldPrice:Number(p.price || 0), discount:discOf(p), size, colorName:c.name, qty:1, pre:true });
+  updateCartBadge(); return true;
+}
 function nxTogglePiece(id){
   const p = products.find(x => x.id === id); if (!p) return;
   const box = document.querySelector(`#nxPieces .nx-szpick[data-for="${CSS.escape(id)}"]`);
@@ -8137,11 +8360,12 @@ function nxTogglePiece(id){
 
 /* ---------- «Смотреть вещи образа»: окно с этим образом, всеми его вещами, итоговой суммой и оформлением ---------- */
 let _ls = null;
-function nxOpenLookSheet(i){
-  const l = looks[i]; if (!l) return;
-  const items = l.pieces.map(pc => pc.p).filter(Boolean).map(p => {
-    const colors = colorsOfN(p), sizes = sizesOfN(p), opts = [];
-    if (sizes.length) colors.forEach(c => sizes.forEach(sz => { if (getSizeStock(p, c, sz) > 0) opts.push({ c, sz }); }));
+function nxOpenLookSheet(i, fit){
+  const l = fit || looks[i]; if (!l) return;
+  const items = l.pieces.filter(pc => pc.p).map(pc => { const p = pc.p;
+    const colors = fit ? [pc.c] : colorsOfN(p), sizes = sizesOfN(p), opts = [];
+    if (fit) (sizes.length ? sizes : [undefined]).forEach(sz => { const pre = getSizeStock(p, pc.c, sz) <= 0; if (!pre || !p.hidden) opts.push({ c:pc.c, sz, pre }); }); // из примерочной можно и под заказ
+    else if (sizes.length) colors.forEach(c => sizes.forEach(sz => { if (getSizeStock(p, c, sz) > 0) opts.push({ c, sz }); }));
     else colors.forEach(c => { if (getSizeStock(p, c, undefined) > 0) opts.push({ c, sz: undefined }); });
     const multi = new Set(opts.map(o => o.c.name)).size > 1;
     return { p, opts, multi, on: opts.length > 0, pick: opts.length === 1 ? 0 : -1 };
@@ -8156,21 +8380,21 @@ function nxOpenLookSheet(i){
     el.querySelector('.nx-ls-x').onclick = nxCloseLookSheet;
     el.querySelector('.nx-ls-go').onclick = nxLookCheckout;
   }
-  const photo = l.photo ? `<img class="nx-ls-photo" src="${escN(l.photo)}" alt="">`
+  const photo = l.html ? l.html : l.photo ? `<img class="nx-ls-photo" src="${escN(l.photo)}" alt="">`
     : `<div class="nx-ls-collage">${items.map(it => `<div>${picHTML(it.p)}</div>`).join('')}</div>`;
   el.querySelector('.nx-ls-body').innerHTML = `
     <div class="nx-ls-top">${photo}</div>
-    <div class="nx-ls-h"><small>${escN(T('lsLook'))} ${String(i + 1).padStart(2, '0')} / ${String(looks.length).padStart(2, '0')}</small><b>${items.length} ${escN(TP(items.length, 'pcs'))}</b></div>
+    <div class="nx-ls-h"><small>${fit ? escN(FT('look')) : `${escN(T('lsLook'))} ${String(i + 1).padStart(2, '0')} / ${String(looks.length).padStart(2, '0')}`}</small><b>${items.length} ${escN(TP(items.length, 'pcs'))}</b></div>
     <div class="nx-ls-list">${items.map((it, k) => `
       <div class="nx-ls-it${it.opts.length ? '' : ' none'}" data-k="${k}">
         <button type="button" class="nx-ls-chk" aria-label="${escN(T('lsSel'))}"></button>
-        <div class="nx-ls-th">${picHTML(it.p)}</div>
+        <div class="nx-ls-th">${fit && it.opts[0] && okUrl((it.opts[0].c.images || [])[0] || it.opts[0].c.image) ? picHTML({ image:okUrl((it.opts[0].c.images || [])[0] || it.opts[0].c.image) }) : picHTML(it.p)}</div>
         <div class="nx-ls-info">
           <div class="nx-ls-nm">${escN(nameOf(it.p))}</div>
           <div class="nx-ls-pr">${priceHTML(it.p)}</div>
-          <div class="nx-ls-sz">${it.opts.length ? it.opts.map((o, j) => `<button type="button" data-j="${j}">${escN(o.sz == null ? '—' : o.sz)}${it.multi ? ' · ' + escN(o.c.name) : ''}</button>`).join('') : `<span class="nx-ls-no">${escN(T('lsNone'))}</span>`}</div>
+          <div class="nx-ls-sz">${it.opts.length ? it.opts.map((o, j) => `<button type="button" data-j="${j}"${o.pre ? ` class="pre" aria-label="${escN((o.sz == null ? '' : o.sz + ' — ') + t('preBadge'))}"` : ''}>${escN(o.sz == null ? '—' : o.sz)}${it.multi ? ' · ' + escN(o.c.name) : ''}</button>`).join('') : `<span class="nx-ls-no">${escN(T('lsNone'))}</span>`}</div>
         </div>
-      </div>`).join('')}</div>`;
+      </div>`).join('')}</div>${items.some(it => it.opts.some(o => o.pre)) ? `<div class="nx-ls-leg"><i></i>${escN(t('preLegend'))}</div>` : ''}`;
   el.querySelectorAll('.nx-ls-it').forEach(row => {
     const it = _ls.items[+row.dataset.k];
     row.querySelector('.nx-ls-chk').onclick = () => { if (!it.opts.length) return; it.on = !it.on; nxLsSync(); };
@@ -8212,7 +8436,7 @@ function nxLookCheckout(){
     showToast(T('lsPick')); return;
   }
   let ok = 0;
-  chosen.forEach(it => { const o = it.opts[it.pick]; if (o && nxPutInCart(it.p, o.c, o.sz)) ok++; });
+  chosen.forEach(it => { const o = it.opts[it.pick]; if (o && (o.pre ? nxPutPre(it.p, o.c, o.sz) : nxPutInCart(it.p, o.c, o.sz))) ok++; });
   if (!ok) return;
   nxPieceStates(); nxCloseLookSheet();
   goToCheckoutFlow(); // дальше — обычное оформление заказа, как из корзины
@@ -8289,11 +8513,11 @@ window.nxRender = function(force){ // перестраиваем только к
   try{
     const sig = JSON.stringify(window.NXHOME || {}) + lang + '|' + (Array.isArray(CATEGORIES) ? CATEGORIES.join(',') : '') + '|' + products.map(p => p.id + ':' + colorsOfN(p).map(c => c.sizeStocks ? Object.keys(c.sizeStocks).filter(k => Number(c.sizeStocks[k]) > 0).join(',') : (Number(c.stock) > 0 ? 1 : 0)).join(';') + ':' + (p.price || 0) + ':' + (p.image || '') + ':' + (p.showcaseImage || '') + ':' + (p.name || '')).join('|');
     if (!force && sig === lastSig) return; lastSig = sig;
-    texts(); buildOrbit(); buildCats(); buildLooks(); buildPhotos(); rescan(); setTimeout(nxExtendAll, 50);
+    texts(); buildOrbit(); try{ buildFit(); }catch(e){ ftOn = false; $('nxHero').classList.remove('fit'); console.warn('fit', e); } buildCats(); buildLooks(); buildPhotos(); rescan(); setTimeout(nxExtendAll, 50);
   }catch(e){ console.warn('nx', e); }
 };
 window.nxInit = function(){
-  texts(); wireOrbit(); wireLooks(); wireFab(); rescan = revealSetup();
+  texts(); wireOrbit(); wireFit(); wireLooks(); wireFab(); rescan = revealSetup();
   document.querySelectorAll('[data-nxgo]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const g = a.dataset.nxgo;
     if (g.startsWith('#')) nxScrollTo(document.querySelector(g));
     else if (g === 'support'){ e.stopPropagation(); showScreen('profile'); setTimeout(() => { if (!document.body.classList.contains('sf-open')) toggleSupportMenu(); }, 60); } // меню WhatsApp/Telegram видно на экране профиля
