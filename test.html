@@ -13,7 +13,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F2E9DF" id="themeColorMeta">
-<script>/* светлая (кремовая) тема по умолчанию; тёмно-синяя — если выбрана, или «как в системе» и телефон в тёмном режиме */try{ var _t = localStorage.getItem('milaisss_theme'); if (_t === 'dark' || (_t === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)){ document.documentElement.setAttribute('data-theme','dark'); var _m = document.getElementById('themeColorMeta'); if (_m) _m.setAttribute('content','#0F1B2D'); } }catch(e){}</script>
+<script>/* светлая (кремовая) тема по умолчанию; тёмно-синяя — если выбрана, или «как в системе» и телефон в тёмном режиме */try{ var _t = localStorage.getItem('milaisss_theme'); if (_t === 'dark' || (_t === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)){ document.documentElement.setAttribute('data-theme','dark'); var _m = document.getElementById('themeColorMeta'); if (_m) _m.setAttribute('content','#0E0E10'); } }catch(e){}</script>
 <title>milaisss shop — интернет-магазин кроссовок</title>
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -955,13 +955,6 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   html[data-theme="dark"] .card .imgwrap.oos::before{ background:rgba(14,14,16,.78); }
 
   .settings-block{ padding:6px 20px 0; }
-  .theme-switch{ display:flex; gap:10px; }
-  .theme-switch button{ flex:1; display:flex; align-items:center; justify-content:center; gap:8px; padding:16px 10px; border-radius:16px; border:1.5px solid var(--line); background:var(--bg); color:var(--ink); font-family:inherit; font-size:14px; font-weight:700; cursor:pointer;
-    transition:border-color .35s ease, background-color .35s ease, transform .25s cubic-bezier(.22,1,.36,1); }
-  .theme-switch button:active{ transform:scale(.97); }
-  .theme-switch button.active{ border-color:var(--ink); background:#fbf6ec; }
-  html[data-theme="dark"] .theme-switch button.active{ background:var(--stone); border-color:#f3f1ee; }
-  html[data-theme="dark"] .theme-switch button svg[stroke="#444444"]{ stroke:#c9c6c0; }
 
   /* ---------- адаптивность: планшеты, ноутбуки, большие мониторы ---------- */
   .app{ min-height:100vh; min-height:100dvh; }
@@ -1286,24 +1279,9 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   @media (prefers-reduced-motion: reduce){ .mo.sw .mo-nm, .mo.sw .mo-its{ animation:none; } }
 
   /* ===== переключатель темы «Затмение»: солнце закрывается луной, свет на всём сайте гаснет и загорается ===== */
-  @media (max-width:339px){ .site-header .sh-theme{ display:none; } } /* совсем узкий экран: переключатель остаётся в настройках */
+  @media (max-width:339px){ .site-header .logo{ font-size:18px; } .site-header .sh-btn:not(.sh-lang){ width:30px !important; } .site-header .sh-lang{ padding:0 6px; } }
   @media (max-width:374px){ .site-header .sh-actions{ gap:0; } .site-header .sh-btn:not(.sh-lang){ width:34px; } .site-header .sh-theme canvas{ margin:0 -3px; } }
   .sh-theme canvas{ width:40px; height:40px; display:block; flex:none; }
-  .ecl-scene{ position:relative; height:208px; border-radius:24px; overflow:hidden; isolation:isolate; background:#d9d2ca; box-shadow:0 10px 30px rgba(0,0,0,.10); }
-  .ecl-scene > svg{ position:absolute; inset:0; width:100%; height:100%; display:block; }
-  .ecl-pill{ position:absolute; left:50%; top:50%; width:172px; height:62px; margin:-31px 0 0 -86px; padding:0; border:0; background:none; cursor:pointer; font:500 21px 'Inter',sans-serif; -webkit-tap-highlight-color:transparent; }
-  .ecl-pill:focus-visible{ outline:2px solid #fff; outline-offset:30px; border-radius:31px; }
-  .ecl-trk{ position:absolute; inset:0; border-radius:31px; background:var(--et); border:1.5px solid var(--eb); box-shadow:0 0 14px var(--eg), 0 14px 26px rgba(20,14,12,.28); }
-  .ecl-lb{ position:absolute; top:0; line-height:62px; white-space:nowrap; } .ecl-lb.l{ left:84px; right:8px; text-align:center; color:#fff; } .ecl-lb.d{ left:8px; right:84px; text-align:center; color:#B9B4B0; }
-  .ecl-lb{ font-size:17px; }
-  .ecl-knb{ position:absolute; left:-14px; top:-24px; width:92px; height:110px; border-radius:40px / 44px; border:1.5px solid var(--eb); background:var(--ek); overflow:hidden; will-change:transform;
-    -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px); box-shadow:inset 0 0 14px var(--eg), inset 0 -8px 16px rgba(0,0,0,.08), 0 14px 28px rgba(20,14,12,.30); }
-  .ecl-knb::before, .ecl-knb::after{ content:''; position:absolute; left:13%; right:13%; height:22%; border:1.5px solid var(--eb); background:var(--ec); }
-  .ecl-knb::before{ top:-2px; border-top:0; border-radius:26px 26px 12px 12px; } .ecl-knb::after{ bottom:-2px; border-bottom:0; border-radius:12px 12px 26px 26px; }
-  .ecl-knb canvas{ position:absolute; left:50%; top:50%; width:88px; height:88px; margin:-44px 0 0 -44px; }
-  .ecl-sys{ display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; margin-top:10px; padding:14px 4px; border:0; background:none; color:var(--ink); font:600 14px 'Inter',sans-serif; text-align:left; cursor:pointer; }
-  .ecl-sys i{ position:relative; flex:none; width:46px; height:28px; border-radius:14px; background:var(--line); transition:background .3s; } .ecl-sys i::after{ content:''; position:absolute; left:3px; top:3px; width:22px; height:22px; border-radius:50%; background:#fff; box-shadow:0 1px 4px rgba(0,0,0,.3); transition:transform .35s cubic-bezier(.22,1,.36,1); }
-  .ecl-sys.active i{ background:var(--burgundy, #6A1626); } .ecl-sys.active i::after{ transform:translateX(18px); }
   .ecl-lay{ position:fixed; inset:0; z-index:9000; overflow:hidden; } .ecl-lay > *{ position:absolute; }
   .ecl-veil{ inset:0; background:#050609; opacity:0; will-change:opacity; }
   .ecl-dawn{ width:200vmax; height:200vmax; margin:-100vmax 0 0 -100vmax; border-radius:50%; background:radial-gradient(circle, rgba(255,236,206,.85), rgba(255,214,160,.32) 26%, rgba(255,214,160,0) 62%); opacity:0; will-change:transform,opacity; }
@@ -1624,21 +1602,21 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
     #nxLookSec, #ratingSummary{ scroll-margin-top:calc(100px + env(safe-area-inset-top)); }
   }
 
-  /* ===== тёмная тема = тёмно-синяя (вместо чёрной) ===== */
+  /* ===== тёмная тема = графит-чёрная, текст молочный (выбор SMM-агента, 29.12.2026) ===== */
   html[data-theme="dark"]{
-    --bg:#0F1B2D; --surface:#16243A; --stone:#1D2D47; --line:#2B3F5F; --ink:#EAF0F8; --muted:#9DADC6; --text-soft:#CAD5E6;
-    --on-ink:#0F1B2D; --icon-cat:#EAF0F8; --colordot-border:#EAF0F8; --on-stone:#EAF0F8; --catcolor:#DCE5F2; --pmr-selected-bg:#33304A;
-    --support-bg:#16243A; --support-admin-bg:#23365A; --support-admin-text:#EAF0F8;
+    --bg:#0E0E10; --surface:#18181B; --stone:#232327; --line:#323238; --ink:#F4F1EC; --muted:#A19D98; --text-soft:#D0CCC6; --orange:#C2414F; --accent-strong:#EE929B;
+    --on-ink:#0E0E10; --icon-cat:#F4F1EC; --colordot-border:#F4F1EC; --on-stone:#F4F1EC; --catcolor:#D0CCC6; --pmr-selected-bg:#2A1D20;
+    --support-bg:#18181B; --support-admin-bg:#2A1D20; --support-admin-text:#F4F1EC;
   }
-  html[data-theme="dark"] .bottomnav{ background:linear-gradient(135deg, rgba(48,72,112,.6), rgba(15,27,45,.4)) !important; }
+  html[data-theme="dark"] .bottomnav{ background:linear-gradient(135deg, rgba(58,58,64,.62), rgba(20,20,23,.5)) !important; }
   html[data-theme="dark"] .site-header.solid #langBtn, html[data-theme="dark"] .site-header.solid #menuBtn, html[data-theme="dark"] .drawer-panel #langBtn{ box-shadow:0 0 0 1px var(--line); color:var(--ink); }
-  html[data-theme="dark"] .card .imgwrap.oos::before{ background:rgba(15,27,45,.8); }
-  html[data-theme="dark"] .trk{ --ic-off:#3A4E6E; }
-  html[data-theme="dark"] .size-pill.oos{ color:#8E9DB5; }
-  html[data-theme="dark"] .ship-opt small.ship-soon, html[data-theme="dark"] .nx-rav{ color:#0F1B2D; }
-  html[data-theme="dark"] .theme-switch button.active{ border-color:var(--ink); }
+  html[data-theme="dark"] .card .imgwrap.oos::before{ background:rgba(14,14,16,.8); }
+  html[data-theme="dark"] .trk{ --ic-off:#5C5C66; }
+  html[data-theme="dark"] .size-pill.oos{ color:#A19D98; }
+  html[data-theme="dark"] .ship-opt small.ship-soon, html[data-theme="dark"] .nx-rav{ color:#0E0E10; }
+  html[data-theme="dark"] .phone-pill-ico, html[data-theme="dark"] .nx-eyebrow, html[data-theme="dark"] .review-btn, html[data-theme="dark"] .offer-note a, html[data-theme="dark"] .field-err-msg{ color:var(--accent-strong); }
+  html[data-theme="dark"] .nx-ls-go{ background:var(--ink); color:var(--on-ink); }
   /* ===== настройки: 3 темы, доставка, уведомления ===== */
-  .theme-switch button{ flex-direction:column; gap:6px; padding:14px 6px; font-size:13px; text-align:center; line-height:1.2; }
   .settings-block + .settings-block{ margin-top:22px; }
   .settings-block:last-child{ padding-bottom:30px; }
   .set-card{ background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:16px; }
@@ -2207,31 +2185,6 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
       <div></div>
     </div>
     <div class="cart-title"><h2 class="display" data-i18n="settingsTitle">Настройки</h2></div>
-    <div class="settings-block">
-      <div class="block-label" data-i18n="themeLabel">Тема оформления</div>
-      <div class="ecl-scene" id="eclScene">
-        <svg viewBox="0 0 400 208" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <radialGradient id="eclA" cx=".42" cy="0" r="1"><stop offset="0" stop-color="#FFFDF8"/><stop offset=".55" stop-color="#F3ECE3"/><stop offset="1" stop-color="#CFC6BC"/></radialGradient>
-            <linearGradient id="eclB" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#E4DCD2"/><stop offset=".4" stop-color="#C3B9AE"/><stop offset="1" stop-color="#D8D0C6"/></linearGradient>
-            <linearGradient id="eclC" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFE3C2"/><stop offset=".35" stop-color="#C98F63" stop-opacity=".85"/><stop offset=".6" stop-color="#6B4630" stop-opacity=".25"/><stop offset="1" stop-color="#E7B48A"/></linearGradient>
-            <linearGradient id="eclD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A3326" stop-opacity=".85"/><stop offset=".5" stop-color="#120D0B" stop-opacity="0"/></linearGradient>
-            <filter id="eclF" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
-          </defs>
-          <rect width="400" height="208" fill="url(#eclA)"/>
-          <path d="M-10 22C40 92 74 104 112 98C210 82 300 58 410 6V218H-10Z" fill="url(#eclB)"/>
-          <path d="M-10 22C40 92 74 104 112 98C210 82 300 58 410 6" fill="none" stroke="#fff" stroke-width="7" opacity=".9" filter="url(#eclF)"/><path d="M-10 22C40 92 74 104 112 98C210 82 300 58 410 6" fill="none" stroke="#fff" stroke-width="1.6"/>
-          <path d="M-10 214C70 168 150 142 196 92" fill="none" stroke="#fff" stroke-width="12" opacity=".8" filter="url(#eclF)"/><path d="M-10 214C70 168 150 142 196 92" fill="none" stroke="#fff" stroke-width="1.6"/>
-          <g data-e="dark"><rect width="400" height="208" fill="#060607"/><path d="M-10 22C40 92 74 104 112 98C210 82 300 58 410 6V218H-10Z" fill="#0B0A0A"/>
-            <g data-e="rim"><path d="M-10 22C40 92 74 104 112 98C210 82 300 58 410 6V70C300 104 200 122 112 128C70 128 30 110 -10 60Z" fill="url(#eclD)"/>
-            <path d="M-10 22C40 92 74 104 112 98C210 82 300 58 410 6" fill="none" stroke="url(#eclC)" stroke-width="8" opacity=".6" filter="url(#eclF)"/><path d="M-10 22C40 92 74 104 112 98C210 82 300 58 410 6" fill="none" stroke="url(#eclC)" stroke-width="1.4"/>
-            <path d="M-10 214C70 168 150 142 196 92" fill="none" stroke="url(#eclC)" stroke-width="14" opacity=".75" filter="url(#eclF)"/><path d="M-10 214C70 168 150 142 196 92" fill="none" stroke="url(#eclC)" stroke-width="1.6"/></g></g>
-        </svg>
-        <button type="button" class="ecl-pill" id="eclPill" role="switch" onclick="toggleTheme(this)" data-i18n-aria="themeLabel" aria-label="Theme"><span class="ecl-trk"></span><span class="ecl-lb l"></span><span class="ecl-lb d"></span><span class="ecl-knb"><canvas></canvas></span></button>
-      </div>
-      <button type="button" class="ecl-sys" id="eclSys" role="switch" onclick="setTheme(themePref() === 'system' ? currentTheme() : 'system', document.getElementById('eclPill'))"><span data-i18n="themeSystem">Как в системе</span><i></i></button>
-    </div>
-
     <div class="settings-block">
       <div class="block-label" data-i18n="sdTitle">Данные для доставки</div>
       <div class="set-card">
@@ -3544,9 +3497,9 @@ function updateThemeButtons(){
   const p = themePref();
   try{ ECL.sync(); }catch(e){}
   const meta = document.getElementById('themeColorMeta');
-  if (meta) meta.setAttribute('content', currentTheme() === 'dark' ? '#0F1B2D' : '#F2E9DF');
+  if (meta) meta.setAttribute('content', currentTheme() === 'dark' ? '#0E0E10' : '#F2E9DF');
 }
-/* «Затмение»: p = 0 — солнце, 1 — луна. По p рисуются значок, ручка, надписи и складки света. */
+/* «Затмение»: p = 0 — солнце, 1 — луна. По p рисуется значок в шапке и большое солнце по центру экрана. */
 const ECL = (() => {
   const seg = (x, a, b) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
   const mix = (a, b, k) => 'rgba(' + a.map((v, i) => i < 3 ? Math.round(v + (b[i] - v) * k) : +(v + (b[i] - v) * k).toFixed(3)).join() + ')';
@@ -3578,38 +3531,28 @@ const ECL = (() => {
       if (d > 0){ g.globalAlpha = d; c = g.createRadialGradient(x, -x, 0, x, -x, R); c.addColorStop(0, '#fff'); c.addColorStop(.18, 'rgba(255,240,214,.8)'); c.addColorStop(1, 'rgba(255,200,130,0)'); g.fillStyle = c; g.beginPath(); g.arc(x, -x, R, 0, T); g.fill(); }
       g.globalAlpha = 1; }
   }
-  // n — кнопка в шапке или сцена в настройках; v — насколько погашен свет вокруг (0…1)
+  const ink = () => getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#17110F'; // цвет текста темы сразу, не дожидаясь плавной смены цвета шапки
+  // n — кнопка в шапке; v — насколько погашен свет вокруг (0…1)
   function draw(n, p, v){
-    if (!n) return;
-    if (!n.classList.contains('ecl-scene')){ const c = n.querySelector('canvas'); if (!c) return; const k = v === undefined ? null : seg(v, .1, .7); glyph(c, 40, p, k === null ? getComputedStyle(n).color : k > .5 ? '#fff' : n._c || '#17110F'); return; }
-    const dk = seg(p, .08, .42), late = seg(p, .6, .92), q = e => n.querySelector(e), pill = q('.ecl-pill').style;
-    q('[data-e=dark]').style.opacity = dk; q('[data-e=rim]').style.opacity = .22 + .78 * late;
-    pill.setProperty('--et', mix([122, 113, 114, .74], [17, 16, 20, .82], dk)); pill.setProperty('--ek', mix([176, 168, 168, .34], [30, 27, 28, .5], dk)); pill.setProperty('--ec', mix([255, 255, 255, .3], [70, 58, 50, .2], dk));
-    pill.setProperty('--eb', mix([255, 255, 255, .92], [150, 138, 132, .42], dk)); pill.setProperty('--eg', mix([255, 255, 255, .55], [255, 190, 120, .05], dk));
-    q('.ecl-lb.l').style.opacity = 1 - seg(p, .1, .3); q('.ecl-lb.d').style.opacity = seg(p, .68, .9);
-    q('.ecl-knb').style.transform = `translateX(${108 * (.42 * seg(p, .02, .42) + .58 * seg(p, .55, .95))}px)`;
-    glyph(q('.ecl-knb canvas'), 88, p, '#fff');
+    const c = n && n.querySelector('canvas'); if (!c) return; const k = v === undefined ? null : seg(v, .1, .7);
+    glyph(c, 40, p, k === null ? ink() : k > .5 ? '#fff' : n._c || '#17110F');
   }
-  function sync(){ const p = currentTheme() === 'dark' ? 1 : 0, sc = document.getElementById('eclScene'), b = document.getElementById('themeBtn');
-    if (sc){ sc.querySelector('.ecl-lb.l').textContent = t('themeLight'); sc.querySelector('.ecl-lb.d').textContent = DARK[lang] || DARK.ru; }
-    if (busy) return; draw(sc, p); draw(b, p);
-    [b, document.getElementById('eclPill')].forEach(e => e && e.setAttribute('aria-checked', p ? 'true' : 'false'));
-    const y = document.getElementById('eclSys'); if (y){ const on = themePref() === 'system'; y.classList.toggle('active', on); y.setAttribute('aria-checked', on ? 'true' : 'false'); } }
+  function sync(){ const b = document.getElementById('themeBtn'); if (busy || !b) return; const p = currentTheme() === 'dark' ? 1 : 0; draw(b, p); b.setAttribute('aria-checked', p ? 'true' : 'false'); }
   let busy = false;
   function run(toDark, el, swap){
-    const src = el && (el.closest('.ecl-scene') || el), box = src && src.getBoundingClientRect();
+    const src = el, box = src && src.getBoundingClientRect();
     if (!box || !box.width || matchMedia('(prefers-reduced-motion: reduce)').matches){ const h = document.documentElement; h.classList.add('theme-anim'); swap(); setTimeout(() => h.classList.remove('theme-anim'), 600); return; }
-    busy = true; const lay = document.createElement('div'), scene = src.classList.contains('ecl-scene'); lay.className = 'ecl-lay'; lay.setAttribute('aria-hidden', 'true');
-    const cx = scene ? box.left + box.width / 2 : innerWidth / 2, cy = scene ? box.top + box.height / 2 : innerHeight * .46;
-    lay.innerHTML = `<div class="ecl-veil"></div><div class="ecl-dawn" style="left:${cx}px;top:${cy}px"></div>${scene ? '' : '<canvas class="ecl-big"></canvas>'}`;
-    const cl = src.cloneNode(true); cl.removeAttribute('id'); cl.classList.add('ecl-cl'); cl._c = getComputedStyle(src).color; cl.style.cssText += `;left:${box.left}px;top:${box.top}px;width:${box.width}px;height:${box.height}px`; lay.appendChild(cl); document.body.appendChild(lay);
-    const veil = lay.children[0], dawn = lay.children[1], big = scene ? null : lay.children[2], D = 2100; let t0 = 0, last = 0, done = false, swapped = false;
+    busy = true; const lay = document.createElement('div'); lay.className = 'ecl-lay'; lay.setAttribute('aria-hidden', 'true');
+    const cx = innerWidth / 2, cy = innerHeight * .46;
+    lay.innerHTML = `<div class="ecl-veil"></div><div class="ecl-dawn" style="left:${cx}px;top:${cy}px"></div><canvas class="ecl-big"></canvas>`;
+    const cl = src.cloneNode(true); cl.removeAttribute('id'); cl.classList.add('ecl-cl'); cl._c = ink(); cl.style.cssText += `;left:${box.left}px;top:${box.top}px;width:${box.width}px;height:${box.height}px`; lay.appendChild(cl); document.body.appendChild(lay);
+    const veil = lay.children[0], dawn = lay.children[1], big = lay.children[2], D = 2100; let t0 = 0, last = 0, done = false, swapped = false;
     const sw = () => { if (!swapped){ swapped = true; swap(); } };
     const end = () => { if (done) return; done = true; sw(); busy = false; sync(); lay.remove(); };
     const fr = now => { if (done) return; if (!t0) t0 = last = now; if (now - last > 50) t0 += now - last - 16; last = now; /* телефон задумался — продолжаем с того же места, без рывка */ const x = Math.min(1, (now - t0) / D), p = toDark ? x : 1 - x, v = seg(x, .04, .42) * (1 - seg(x, .6, 1));
       veil.style.opacity = v; if (x >= .47) sw();
-      draw(cl, p, v); if (scene) draw(src, p);
-      if (big){ glyph(big, 380, p, '#fff', true); big.style.opacity = seg(x, .2, .38) * (1 - seg(x, .6, .8)); big.style.transform = `scale(${.9 + .16 * x})`; }
+      draw(cl, p, v);
+      glyph(big, 380, p, '#fff', true); big.style.opacity = seg(x, .2, .38) * (1 - seg(x, .6, .8)); big.style.transform = `scale(${.9 + .16 * x})`;
       const dw = toDark ? 0 : seg(x, .56, .74) * (1 - seg(x, .74, 1)); dawn.style.opacity = dw * .8; dawn.style.transform = `scale(${.12 + 1.1 * seg(x, .52, 1)})`;
       if (x < 1) requestAnimationFrame(fr); else end(); };
     requestAnimationFrame(fr); setTimeout(end, D + 1500); // если вкладку свернули посреди анимации — всё равно закончим
