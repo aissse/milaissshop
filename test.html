@@ -1238,55 +1238,60 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
     .nx-item{ width:clamp(220px,22vw,340px); }
   }
 
-  /* ===== ПЕРВЫЙ ЭКРАН «ВЫХОД НА СВЕТ»: тёмная сцена, образы на моделях; цвета сцены одинаковы в обеих темах ===== */
+  /* ===== ПЕРВЫЙ ЭКРАН «ВЫХОД НА СВЕТ»: образы на моделях; на светлой теме — молочная сцена вровень со страницей, на тёмной — тёмная студия ===== */
   :root{ --e-out:cubic-bezier(.22,1,.36,1); --e-in:cubic-bezier(.4,0,1,1); }
   .mo{ display:none; }
   .nx-hero.mod > *:not(.mo){ display:none !important; }
-  .nx-hero.mod{ display:block; height:auto; min-height:0; max-height:none; max-width:none; background:#0E0E10; }
-  .nx-hero.mod .mo{ --bg:#0E0E10; --surface:#18181B; --stone:#232327; --line:#323238; --ink:#F4F1EC; --muted:#A19D98; --text-soft:#D0CCC6; display:grid; grid-template-columns:minmax(0,1fr); color:var(--ink); }
+  .nx-hero.mod{ display:block; height:auto; min-height:0; max-height:none; max-width:none; background:var(--sc); }
+  /* цвета сцены: --sc фон, --sc0 он же прозрачный, --sc9 вуаль, --glow мягкий свет, --go кнопка, --ring рамка выбранной миниатюры */
+  .nx-hero.mod{ --sc:#F2E9DF; --sc0:rgba(242,233,223,0); --sc9:rgba(242,233,223,.96); --glow:rgba(251,246,239,.5); --go:#7A1C2B; --go-on:#fff; --go-dn:#5E1420; --ring:#7A1C2B; --th:.7; --ar:#F7F0E8; --ar-h:#fff; --ar-l:#D8C9B8; --hov:#B9A592; --tag:#6E6259; --surface:#F7F0E8; --stone:#E9DDCF; --line:#D8C9B8; --ink:#151112; --muted:#6E6259; --text-soft:#4A403A; }
+  html[data-theme="dark"] .nx-hero.mod{ --sc:#0E0E10; --sc0:rgba(14,14,16,0); --sc9:rgba(14,14,16,.95); --glow:rgba(14,14,16,.3); --go:#F4F1EC; --go-on:#0E0E10; --go-dn:#DAD6D0; --ring:#F4F1EC; --th:.55; --ar:rgba(244,241,236,.12); --ar-h:rgba(244,241,236,.22); --ar-l:transparent; --hov:#55555C; --tag:#D0CCC6; --surface:#18181B; --stone:#232327; --line:#323238; --ink:#F4F1EC; --muted:#A19D98; --text-soft:#D0CCC6; }
+  .nx-hero.mod .mo{ display:grid; grid-template-columns:minmax(0,1fr); color:var(--ink); }
   .mo-head{ grid-area:1/1; align-self:start; z-index:3; padding:12px 16px; pointer-events:none; }
   .mo-head h1{ font-size:17px; font-weight:600; letter-spacing:-.01em; line-height:1.2; color:var(--ink); margin:0; }
   .mo-head p{ display:none; }
-  .mo-stage{ grid-area:1/1; position:relative; overflow:hidden; background:#0E0E10; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+  .mo-stage{ grid-area:1/1; position:relative; overflow:hidden; background:var(--sc); touch-action:pan-y; user-select:none; -webkit-user-select:none; }
   .mo-fr{ position:absolute; top:0; bottom:0; left:50%; aspect-ratio:3/4; transform:translateX(-50%); overflow:hidden; }
   .mo-fr img, .mo-fr video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; -webkit-user-drag:none; transition:opacity .42s var(--e-out); }
   .mo-fr video{ opacity:0; transition:opacity .25s linear; } .mo-fr video.on{ opacity:1; }
-  .mo-fr::after{ content:''; position:absolute; inset:-2px; background:linear-gradient(90deg,#0E0E10 1%,rgba(14,14,16,0) 14%,rgba(14,14,16,0) 86%,#0E0E10 99%),linear-gradient(#0E0E10 1%,rgba(14,14,16,0) 8%,rgba(14,14,16,0) 95%,#0E0E10 99%); pointer-events:none; } /* края кадра тают в фоне на любом экране */
-  .mo-dk{ position:absolute; left:-2px; right:-2px; top:-2px; height:250%; background:linear-gradient(rgba(14,14,16,0) 42%, rgba(14,14,16,.95) 60%); pointer-events:none; }
+  .mo-fr::after{ content:''; position:absolute; inset:-2px; background:linear-gradient(90deg,var(--sc) 1%,var(--sc0) 14%,var(--sc0) 86%,var(--sc) 99%),linear-gradient(var(--sc) 1%,var(--sc0) 8%,var(--sc0) 95%,var(--sc) 99%); pointer-events:none; } /* края кадра тают в фоне на любом экране */
+  .mo-dk{ position:absolute; left:-2px; right:-2px; top:-2px; height:250%; background:linear-gradient(var(--sc0) 42%, var(--glow) 49%, var(--sc9) 60%); pointer-events:none; }
   .mo.lit .mo-dk{ animation:moLit .9s cubic-bezier(.45,.05,.3,1) both; } .mo.lit.first .mo-dk{ animation-duration:1.6s; }
+  html:not([data-theme="dark"]) .mo.lit .mo-dk{ animation-duration:.6s; animation-timing-function:var(--e-out); } html:not([data-theme="dark"]) .mo.lit.first .mo-dk{ animation-duration:1s; }
   @keyframes moLit{ from{ transform:translateY(-60%); } to{ transform:none; } }
   .mo.off .mo-fr img, .mo.off .mo-fr video, .mo.off .mo-nm, .mo.off .mo-its, .mo.off .mo-tee{ opacity:0; transition:opacity .18s var(--e-in); }
   .mo.lit .mo-nm > *, .mo.lit .mo-it, .mo.lit .mo-tee{ animation:moUp .24s var(--e-out) both; animation-delay:calc(.2s + var(--k,0) * .04s); }
   @keyframes moUp{ from{ opacity:0; transform:translateY(8px); } }
-  .mo-tag{ position:absolute; right:16px; top:13px; z-index:3; color:#D0CCC6; font-size:13px; font-weight:500; line-height:1.4; font-variant-numeric:tabular-nums; pointer-events:none; }
-  .mo-ar{ position:absolute; top:50%; z-index:3; width:40px; height:40px; margin-top:-20px; border:0; border-radius:50%; background:rgba(244,241,236,.12); color:#F4F1EC; display:grid; place-items:center; cursor:pointer; transition:background-color .2s, scale .18s var(--e-out); }
+  .mo-tag{ position:absolute; right:16px; top:13px; z-index:3; color:var(--tag); font-size:13px; font-weight:500; line-height:1.4; font-variant-numeric:tabular-nums; pointer-events:none; }
+  .mo-ar{ position:absolute; top:50%; z-index:3; width:40px; height:40px; margin-top:-20px; border:1px solid var(--ar-l); border-radius:50%; background:var(--ar); color:var(--ink); display:grid; place-items:center; cursor:pointer; transition:background-color .2s, scale .18s var(--e-out); }
   .mo-ar::after{ content:''; position:absolute; inset:-4px; }
   .mo-ar svg{ width:16px; height:16px; transition:translate .18s var(--e-out); } .mo-ar.l{ left:12px; } .mo-ar.r{ right:12px; } .mo-ar.l svg{ transform:scaleX(-1); }
   .mo-side{ min-width:0; padding:12px 16px 0; display:flex; flex-direction:column; }
   .mo-nm{ min-height:44px; display:flex; align-items:center; justify-content:space-between; gap:12px; } .mo-nm b{ font-size:19px; font-weight:600; letter-spacing:-.015em; line-height:1.2; } .mo-nm span{ font-size:20px; font-weight:700; letter-spacing:-.02em; white-space:nowrap; font-variant-numeric:tabular-nums lining-nums; }
-  .mo-go{ width:100%; min-height:52px; margin:12px 0; border:0; border-radius:26px; background:#F4F1EC; color:#0E0E10; font:600 16px 'Inter',sans-serif; cursor:pointer; }
+  .mo-go{ width:100%; min-height:52px; margin:12px 0; border:0; border-radius:26px; background:var(--go); color:var(--go-on); font:600 16px 'Inter',sans-serif; cursor:pointer; }
+  .mo-go:active{ background:var(--go-dn); }
   .mo-ths{ display:flex; gap:8px; margin:4px -16px 0; padding:0 16px 4px; overflow-x:auto; scrollbar-width:none; overscroll-behavior-x:contain; } .mo-ths::-webkit-scrollbar{ display:none; }
-  .mo-ths button{ flex:none; padding:0; width:48px; height:60px; border-radius:10px; overflow:hidden; border:0; background:#18181B; cursor:pointer; opacity:.55; transition:opacity .2s, box-shadow .2s, scale .1s; } .mo-ths button.on{ opacity:1; box-shadow:0 0 0 1.5px #0E0E10, 0 0 0 3px #F4F1EC; }
+  .mo-ths button{ flex:none; padding:0; width:48px; height:60px; border-radius:10px; overflow:hidden; border:0; background:var(--stone); cursor:pointer; opacity:var(--th); transition:opacity .2s, box-shadow .2s, scale .1s; } .mo-ths button.on{ opacity:1; box-shadow:0 0 0 1.5px var(--sc), 0 0 0 3px var(--ring); }
   .mo-ths{ padding-top:4px; } .mo-ths img{ width:100%; height:100%; object-fit:cover; display:block; }
   .mo-its{ margin-top:12px; display:grid; gap:8px; }
   .mo-it{ display:grid; grid-template-columns:52px minmax(0,1fr) auto; gap:12px; align-items:center; width:100%; padding:8px 14px 8px 8px; border:1px solid var(--line); border-radius:14px; background:var(--surface); color:var(--ink); font:500 14px/1.35 'Inter',sans-serif; text-align:left; cursor:pointer; transition:scale .18s var(--e-out), border-color .2s; }
   .mo-it > i{ display:block; width:52px; height:52px; border-radius:9px; overflow:hidden; background:var(--stone); } .mo-it img{ width:100%; height:100%; object-fit:cover; display:block; }
   .mo-it > span{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; } .mo-it > b{ font-weight:700; font-size:14px; letter-spacing:-.01em; white-space:nowrap; font-variant-numeric:tabular-nums lining-nums; }
-  .mo-tee, .mo-note{ margin:10px 0 0; font-size:12px; line-height:1.4; color:var(--muted); } .mo-tee{ color:#D0CCC6; } .mo-tee:empty{ display:none; } .mo-tee + .mo-note{ margin-top:4px; }
+  .mo-tee, .mo-note{ margin:10px 0 0; font-size:12px; line-height:1.4; color:var(--muted); } .mo-tee{ color:var(--text-soft); } .mo-tee:empty{ display:none; } .mo-tee + .mo-note{ margin-top:4px; }
   @media (max-width:899px){
     .nx-hero.mod{ padding:calc(97px + env(safe-area-inset-top)) 0 24px; }
     .mo-stage{ height:clamp(240px, calc(100vh - 312px), 560px); height:clamp(240px, calc(100svh - 312px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 560px); }
     .site-header:not(.solid){ background:var(--bg) !important; }
   }
   @media (min-width:900px){
-    .nx-hero.mod{ background:var(--bg); padding:calc(76px + env(safe-area-inset-top)) 24px 0; }
-    .nx-hero.mod .mo{ max-width:1320px; margin:0 auto; height:min(calc(100vh - 100px), 720px); height:min(calc(100svh - 100px), 720px); min-height:560px; padding:0 32px; border-radius:26px; background:#0E0E10; grid-template-columns:280px minmax(0,1fr) 360px; gap:32px; align-items:center; overflow:hidden; }
-    .mo-head{ grid-area:auto; align-self:center; padding:0; pointer-events:auto; } .mo-head h1{ font-size:40px; letter-spacing:-.03em; line-height:1.05; } .mo-head p{ display:block; color:#D0CCC6; font-size:16px; line-height:1.5; margin:14px 0 24px; }
+    .nx-hero.mod{ padding:calc(76px + env(safe-area-inset-top)) 24px 0; }
+    .nx-hero.mod .mo{ max-width:1320px; margin:0 auto; height:min(calc(100vh - 100px), 720px); height:min(calc(100svh - 100px), 720px); min-height:560px; padding:0 32px; grid-template-columns:280px minmax(0,1fr) 360px; gap:32px; align-items:center; overflow:hidden; }
+    .mo-head{ grid-area:auto; align-self:center; padding:0; pointer-events:auto; } .mo-head h1{ font-size:40px; letter-spacing:-.03em; line-height:1.05; } .mo-head p{ display:block; color:var(--text-soft); font-size:16px; line-height:1.5; margin:14px 0 24px; }
     .mo-stage{ grid-area:auto; height:100%; } .mo-side{ padding:0; }
     .mo-ths{ display:grid; grid-template-columns:repeat(4,58px); gap:10px; margin:0; padding:3px; overflow:visible; } .mo-ths button{ width:58px; height:74px; }
     .mo-nm{ min-height:0; flex-direction:column; align-items:flex-start; gap:6px; } .mo-nm b{ font-size:26px; } .mo-nm span{ font-size:24px; } .mo-go{ margin:16px 0 8px; }
   }
-  @media (hover:hover){ .mo-ar:hover{ background:rgba(244,241,236,.22); } .mo-ar.r:hover svg{ translate:4px 0; } .mo-ar.l:hover svg{ translate:-4px 0; } .mo-ths button:hover{ opacity:1; } .mo-it:hover{ border-color:#55555C; } }
+  @media (hover:hover){ .mo-ar:hover{ background:var(--ar-h); } .mo-ar.r:hover svg{ translate:4px 0; } .mo-ar.l:hover svg{ translate:-4px 0; } .mo-ths button:hover{ opacity:1; } .mo-it:hover{ border-color:var(--hov); } }
   @media (prefers-reduced-motion: reduce){ .mo .mo-dk, .mo .mo-nm > *, .mo .mo-it, .mo .mo-tee{ animation:none !important; } }
   .nx-ls-sz button.pre{ position:relative; border-color:color-mix(in srgb, var(--accent-strong, #E07A2E) 55%, transparent); }
   .nx-ls-sz button.pre::after{ content:''; position:absolute; top:3px; right:5px; width:6px; height:6px; border-radius:50%; background:var(--accent-strong, #E07A2E); }
@@ -1331,7 +1336,6 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .nx-ls-body{ overflow-y:auto; -webkit-overflow-scrolling:touch; padding:14px 18px 8px; flex:1; }
   .nx-ls-top{ display:flex; justify-content:center; margin:6px 0 10px; }
   .nx-ls-photo{ max-height:42vh; max-width:100%; object-fit:contain; display:block; border-radius:18px; }
-  html:not([data-theme="dark"]) .nx-ls-photo{ mix-blend-mode:multiply; }
   .nx-ls-collage{ display:flex; gap:8px; justify-content:center; width:100%; }
   .nx-ls-collage > div{ flex:1; max-width:160px; aspect-ratio:3/4; position:relative; }
   .nx-ls-collage .nx-pic, .nx-ls-th .nx-pic{ position:absolute; inset:0; }
@@ -8029,14 +8033,14 @@ function wireOrbit(){
 }
 
 /* ---------- 1а. готовые образы на моделях: одно фото — весь образ, листается вбок ---------- */
-// f — фото img/looks/d-<f>-900.webp, v — есть ролик d-<f>.mp4, t — футболка на модели не продаётся, it — куски имён фото нужного цвета (по ним находим товар и цвет)
+// f — фото img/looks/l-<f>-900.webp (светлая тема) и d-<f>-900.webp (тёмная), v — для каких тем есть ролик ('l', 'd', 'ld': l-<f>.mp4, d-<f>.mp4), t — футболка на модели не продаётся, it — куски имён фото нужного цвета (по ним находим товар и цвет)
 const MO_LOOKS = [
-  { f:'pesok', v:1, t:1, n:{ ru:'Синий и песок', uz:'Ko‘k va qum', tr:'Lacivert ve kum', az:'Göy və qum', en:'Navy & sand' }, it:['qr0xng9z', 'qmlwfbsn', 'g26fnxkv', 'qm4jpsmz'] },
-  { f:'vishnya', t:1, n:{ ru:'Вишня и чёрный', uz:'Olcha va qora', tr:'Vişne ve siyah', az:'Albalı və qara', en:'Cherry & black' }, it:['x876xfqp', 'xqbypc20', '3r36stjq', '5t7swptp'] },
-  { f:'nebo', n:{ ru:'Чистое небо', uz:'Musaffo osmon', tr:'Açık gökyüzü', az:'Təmiz səma', en:'Clear sky' }, it:['65pc98g0', 'j2bj1q8t', '0qmg2cjy'] },
-  { f:'tuman', t:1, n:{ ru:'Серый туман', uz:'Kulrang tuman', tr:'Gri sis', az:'Boz duman', en:'Grey mist' }, it:['hnppxbpm', '3jgrffwn', 'wvw5zvsf'] },
-  { f:'gory', t:1, n:{ ru:'Горы', uz:'Tog‘lar', tr:'Dağlar', az:'Dağlar', en:'Mountains' }, it:['mgh1jbxc', 'xqbypc20', 'd1sqy9t5'] },
+  { f:'vishnya', v:'l', t:1, n:{ ru:'Вишня и чёрный', uz:'Olcha va qora', tr:'Vişne ve siyah', az:'Albalı və qara', en:'Cherry & black' }, it:['x876xfqp', 'xqbypc20', '3r36stjq', '5t7swptp'] },
+  { f:'pesok', v:'d', t:1, n:{ ru:'Синий и песок', uz:'Ko‘k va qum', tr:'Lacivert ve kum', az:'Göy və qum', en:'Navy & sand' }, it:['qr0xng9z', 'qmlwfbsn', 'g26fnxkv', 'qm4jpsmz'] },
   { f:'krasny', t:1, n:{ ru:'Красный акцент', uz:'Qizil urg‘u', tr:'Kırmızı vurgu', az:'Qırmızı vurğu', en:'Red accent' }, it:['3nbkmnf1', 'g28phqt4'] },
+  { f:'gory', t:1, n:{ ru:'Горы', uz:'Tog‘lar', tr:'Dağlar', az:'Dağlar', en:'Mountains' }, it:['mgh1jbxc', 'xqbypc20', 'd1sqy9t5'] },
+  { f:'nebo', n:{ ru:'Чистое небо', uz:'Musaffo osmon', tr:'Açık gökyüzü', az:'Təmiz səma', en:'Clear sky' }, it:['65pc98g0', 'j2bj1q8t', '0qmg2cjy'] },
+  { f:'tuman', v:'d', t:1, n:{ ru:'Серый туман', uz:'Kulrang tuman', tr:'Gri sis', az:'Boz duman', en:'Grey mist' }, it:['hnppxbpm', '3jgrffwn', 'wvw5zvsf'] },
   { f:'bordo', n:{ ru:'Бордо с чёрным', uz:'Bordo va qora', tr:'Bordo ve siyah', az:'Bordo və qara', en:'Burgundy & black' }, it:['dvdzpwhl', 'rp63fjgn', 'rsd4pnnf', 'tqbtjpgk'] },
   { f:'kofe', n:{ ru:'Кофе', uz:'Qahva', tr:'Kahve', az:'Qəhvə', en:'Coffee' }, it:['pvc6b0cr', 'xdrh6rgv', 'ydghyvxl', 'n0jk1b0j'] }
 ];
@@ -8047,13 +8051,14 @@ const MO_TX = {
   az:{ h:'Hazır obrazlar', tee:'Futbolka obraza daxil deyil', sub:'Obrazları vərəqlə. Bəyəndin — hamısını və ya tək bir geyimi sifariş et.', go:'Obrazı sifariş et', look:'Sənin obrazın', note:'Modellər süni intellektlə yaradılıb, geyimlər mağazamızdandır.', prev:'Əvvəlki obraz', next:'Növbəti obraz' },
   en:{ h:'Ready looks', tee:'T-shirt is not included', sub:'Swipe through the looks. Like one? Order all of it or just a single piece.', go:'Order the look', look:'Your look', note:'Models are AI-generated, the clothes are from our store.', prev:'Previous look', next:'Next look' }
 };
-const MO = k => (MO_TX[lang] || MO_TX.ru)[k], moName = l => l.n[lang] || l.n.ru, moUrl = (f, w) => `img/looks/d-${f}-${w}.webp`;
+const MO = k => (MO_TX[lang] || MO_TX.ru)[k], moName = l => l.n[lang] || l.n.ru, moTh = () => nxIsDark() ? 'd' : 'l', moUrl = (f, w) => `img/looks/${moTh()}-${f}-${w}.webp`;
 let moL = [], moI = 0, moOn = false, moSig = '', moTok = 0, moSeen = true;
 function moPiece(k){ for (const p of products){ if (p.hidden) continue; const c = colorsOfN(p).find(q => [q.image].concat(q.images || []).some(u => String(u || '').includes(k))); if (c) return { p, c, k }; } return null; }
 const moPic = x => okUrl([x.c.image].concat(x.c.images || []).find(u => String(u || '').includes(x.k))) || imgOf(x.p);
 const moStill = () => matchMedia('(prefers-reduced-motion: reduce)').matches, moWait = ms => new Promise(r => setTimeout(r, ms));
 const MO_SZ = '(min-width:900px) 540px, 75vh', moSet = f => [600, 900, 1300].map(w => `${moUrl(f, w)} ${w}w`).join(', ');
 function moLoad(l){ if (!l) return Promise.resolve(); const im = new Image(); im.sizes = MO_SZ; im.srcset = moSet(l.f); im.src = moUrl(l.f, 900); return im.decode().catch(() => {}); }
+function moImgSet(l){ const im = $('moImg'); im.sizes = MO_SZ; im.srcset = moSet(l.f); im.src = moUrl(l.f, 900); im.alt = moName(l); }
 // смена образа: свет гаснет (180 мс) → темнота → загорается следующий; быстрые нажатия — показываем только последний
 async function moShow(i, first){
   const n = moL.length; if (!n) return; i = (i + n) % n; const m = $('mo'), l = moL[i], tok = ++moTok, v = $('moVid'); moI = i;
@@ -8064,7 +8069,7 @@ async function moShow(i, first){
   await Promise.all([moWait(first ? 0 : 240), Promise.race([moLoad(l), moWait(2500)])]);
   if (tok !== moTok) return;
   v.classList.remove('on'); v.removeAttribute('src'); v.load();
-  const im = $('moImg'); im.sizes = MO_SZ; im.srcset = moSet(l.f); im.src = moUrl(l.f, 900); im.alt = moName(l);
+  moImgSet(l);
   $('moNm').innerHTML = `<b>${escN(moName(l))}</b><span style="--k:1">${fmt(l.pieces.reduce((s, x) => s + effPrice(x.p), 0))}</span>`;
   $('moIts').innerHTML = l.pieces.map((x, k) => `<button type="button" class="mo-it" style="--k:${k + 2}" data-id="${escN(x.p.id)}"><i><img src="${escN(moPic(x))}" alt="" loading="lazy" decoding="async"></i><span>${escN(nameOf(x.p))}</span><b>${fmt(effPrice(x.p))}</b></button>`).join('');
   $('moTee').textContent = l.t ? MO('tee') : ''; $('moTee').style.setProperty('--k', l.pieces.length + 2);
@@ -8073,8 +8078,8 @@ async function moShow(i, first){
 }
 // ролик: сначала фото, поверх плавно проступает видео, играет один раз и замирает на последнем кадре
 function moPlay(l, tok){
-  const v = $('moVid'), c = navigator.connection; if (!l.v || moStill() || (c && (c.saveData || /2g/.test(c.effectiveType || '')))) return;
-  v.muted = true; v.src = `img/looks/d-${l.f}.mp4`; v.preload = 'auto';
+  const v = $('moVid'), c = navigator.connection; if (!l.v || !l.v.includes(moTh()) || moStill() || (c && (c.saveData || /2g/.test(c.effectiveType || '')))) return;
+  v.muted = true; v.src = `img/looks/${moTh()}-${l.f}.mp4`; v.preload = 'auto';
   v.oncanplay = () => { v.oncanplay = null; if (tok === moTok && moSeen) v.play().catch(() => {}); };
   v.onplaying = () => { if (tok === moTok) v.classList.add('on'); };
   v.load();
@@ -8106,6 +8111,12 @@ function wireModels(){
   addEventListener('pointercancel', () => { if (d) back(); });
   new IntersectionObserver(es => { moSeen = es[es.length - 1].isIntersecting; if (!v.getAttribute('src') || v.ended) return; if (moSeen) v.play().catch(() => {}); else v.pause(); }, { threshold:.25 }).observe(st);
   addEventListener('resize', moPlace);
+  // сменили тему — тот же образ, но в светлой или тёмной студии
+  let th = moTh(); new MutationObserver(() => {
+    if (th === moTh()) return; th = moTh(); const l = moL[moI]; if (!l) return; const tok = ++moTok;
+    [...$('moThs').children].forEach((b, k) => { b.firstElementChild.src = moUrl(moL[k].f, 't'); });
+    v.pause(); v.classList.remove('on'); v.removeAttribute('src'); v.load(); moImgSet(l); $('mo').classList.remove('off'); moPlay(l, tok);
+  }).observe(document.documentElement, { attributes:true, attributeFilter:['data-theme'] });
 }
 
 /* ---------- 2. категории ---------- */
