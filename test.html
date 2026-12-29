@@ -954,7 +954,6 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   html[data-theme="dark"] .pay-card-logo{ background:#ffffff; }
   html[data-theme="dark"] .card .imgwrap.oos::before{ background:rgba(14,14,16,.78); }
 
-  /* настройки: переключатель темы */
   .settings-block{ padding:6px 20px 0; }
   .theme-switch{ display:flex; gap:10px; }
   .theme-switch button{ flex:1; display:flex; align-items:center; justify-content:center; gap:8px; padding:16px 10px; border-radius:16px; border:1.5px solid var(--line); background:var(--bg); color:var(--ink); font-family:inherit; font-size:14px; font-weight:700; cursor:pointer;
@@ -1285,6 +1284,31 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
     .mo-nm b{ font-size:26px; } .mo-side .mo-go{ order:3; margin:16px 0 0; } .mo-note{ order:4; } .mo-its{ margin-top:12px; }
   }
   @media (prefers-reduced-motion: reduce){ .mo.sw .mo-nm, .mo.sw .mo-its{ animation:none; } }
+
+  /* ===== переключатель темы «Затмение»: солнце закрывается луной, свет на всём сайте гаснет и загорается ===== */
+  @media (max-width:339px){ .site-header .sh-theme{ display:none; } } /* совсем узкий экран: переключатель остаётся в настройках */
+  @media (max-width:374px){ .site-header .sh-actions{ gap:0; } .site-header .sh-btn:not(.sh-lang){ width:34px; } .site-header .sh-theme canvas{ margin:0 -3px; } }
+  .sh-theme canvas{ width:40px; height:40px; display:block; flex:none; }
+  .ecl-scene{ position:relative; height:208px; border-radius:24px; overflow:hidden; isolation:isolate; background:#d9d2ca; box-shadow:0 10px 30px rgba(0,0,0,.10); }
+  .ecl-scene > svg{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .ecl-pill{ position:absolute; left:50%; top:50%; width:172px; height:62px; margin:-31px 0 0 -86px; padding:0; border:0; background:none; cursor:pointer; font:500 21px 'Inter',sans-serif; -webkit-tap-highlight-color:transparent; }
+  .ecl-pill:focus-visible{ outline:2px solid #fff; outline-offset:30px; border-radius:31px; }
+  .ecl-trk{ position:absolute; inset:0; border-radius:31px; background:var(--et); border:1.5px solid var(--eb); box-shadow:0 0 14px var(--eg), 0 14px 26px rgba(20,14,12,.28); }
+  .ecl-lb{ position:absolute; top:0; line-height:62px; white-space:nowrap; } .ecl-lb.l{ left:84px; right:8px; text-align:center; color:#fff; } .ecl-lb.d{ left:8px; right:84px; text-align:center; color:#B9B4B0; }
+  .ecl-lb{ font-size:17px; }
+  .ecl-knb{ position:absolute; left:-14px; top:-24px; width:92px; height:110px; border-radius:40px / 44px; border:1.5px solid var(--eb); background:var(--ek); overflow:hidden; will-change:transform;
+    -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px); box-shadow:inset 0 0 14px var(--eg), inset 0 -8px 16px rgba(0,0,0,.08), 0 14px 28px rgba(20,14,12,.30); }
+  .ecl-knb::before, .ecl-knb::after{ content:''; position:absolute; left:13%; right:13%; height:22%; border:1.5px solid var(--eb); background:var(--ec); }
+  .ecl-knb::before{ top:-2px; border-top:0; border-radius:26px 26px 12px 12px; } .ecl-knb::after{ bottom:-2px; border-bottom:0; border-radius:12px 12px 26px 26px; }
+  .ecl-knb canvas{ position:absolute; left:50%; top:50%; width:88px; height:88px; margin:-44px 0 0 -44px; }
+  .ecl-sys{ display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; margin-top:10px; padding:14px 4px; border:0; background:none; color:var(--ink); font:600 14px 'Inter',sans-serif; text-align:left; cursor:pointer; }
+  .ecl-sys i{ position:relative; flex:none; width:46px; height:28px; border-radius:14px; background:var(--line); transition:background .3s; } .ecl-sys i::after{ content:''; position:absolute; left:3px; top:3px; width:22px; height:22px; border-radius:50%; background:#fff; box-shadow:0 1px 4px rgba(0,0,0,.3); transition:transform .35s cubic-bezier(.22,1,.36,1); }
+  .ecl-sys.active i{ background:var(--burgundy, #6A1626); } .ecl-sys.active i::after{ transform:translateX(18px); }
+  .ecl-lay{ position:fixed; inset:0; z-index:9000; overflow:hidden; } .ecl-lay > *{ position:absolute; }
+  .ecl-veil{ inset:0; background:#050609; opacity:0; will-change:opacity; }
+  .ecl-dawn{ width:200vmax; height:200vmax; margin:-100vmax 0 0 -100vmax; border-radius:50%; background:radial-gradient(circle, rgba(255,236,206,.85), rgba(255,214,160,.32) 26%, rgba(255,214,160,0) 62%); opacity:0; will-change:transform,opacity; }
+  .ecl-big{ left:50%; top:46%; width:380px; height:380px; margin:-190px 0 0 -190px; opacity:0; will-change:opacity,transform; }
+  .ecl-lay .ecl-cl{ margin:0; }
 
   /* ===== 2. КАТЕГОРИИ ===== */
   .nx-cats{ display:grid; grid-template-columns:repeat(2, 1fr); gap:12px; }
@@ -1786,6 +1810,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
       <nav class="nx-nav"><a data-nxgo="#productsAnchor" data-nx="nav1">Каталог</a><a data-nxgo="#nxHero" data-nx="nav2">Новинки</a><a data-nxgo="#nxLookSec" data-nx="nav3">Образы</a><a data-nxgo="#ratingSummary" data-nx="nav5" class="nx-revnav" style="display:none">Отзывы</a><a data-nxgo="#faqSection" data-nx="nav4">Вопросы</a></nav>
       <div class="sh-actions">
         <button type="button" class="sh-btn" id="searchBtn" onclick="openSearch()" aria-label="Search" data-i18n-aria="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
+        <button type="button" class="sh-btn sh-theme" id="themeBtn" onclick="toggleTheme(this)" role="switch" aria-label="Theme" data-i18n-aria="themeLabel"><canvas></canvas></button>
         <div class="sh-btn sh-lang" id="langBtn" onclick="toggleLangMenu(event)" role="button" aria-label="Language">
           <span id="langFlag" style="display:inline-flex; align-items:center;"><span class="lang-code">RU</span></span><span style="font-size:10px; line-height:1; display:inline-flex; align-items:center;">⌄</span>
           <div class="lang-menu" id="langMenu" onclick="event.stopPropagation()">
@@ -2184,11 +2209,27 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
     <div class="cart-title"><h2 class="display" data-i18n="settingsTitle">Настройки</h2></div>
     <div class="settings-block">
       <div class="block-label" data-i18n="themeLabel">Тема оформления</div>
-      <div class="theme-switch" id="themeSwitch">
-        <button type="button" data-theme="system" onclick="setTheme('system')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 6v10"/><path d="M12 6a5 5 0 0 1 0 10"/></svg> <span data-i18n="themeSystem">Как в системе</span></button>
-        <button type="button" data-theme="light" onclick="setTheme('light')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffaa00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg> <span data-i18n="themeLight">Светлая</span></button>
-        <button type="button" data-theme="dark" onclick="setTheme('dark')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A7BD0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg> <span data-i18n="themeDark">Тёмно-синяя</span></button>
+      <div class="ecl-scene" id="eclScene">
+        <svg viewBox="0 0 400 208" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <radialGradient id="eclA" cx=".42" cy="0" r="1"><stop offset="0" stop-color="#FFFDF8"/><stop offset=".55" stop-color="#F3ECE3"/><stop offset="1" stop-color="#CFC6BC"/></radialGradient>
+            <linearGradient id="eclB" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#E4DCD2"/><stop offset=".4" stop-color="#C3B9AE"/><stop offset="1" stop-color="#D8D0C6"/></linearGradient>
+            <linearGradient id="eclC" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFE3C2"/><stop offset=".35" stop-color="#C98F63" stop-opacity=".85"/><stop offset=".6" stop-color="#6B4630" stop-opacity=".25"/><stop offset="1" stop-color="#E7B48A"/></linearGradient>
+            <linearGradient id="eclD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A3326" stop-opacity=".85"/><stop offset=".5" stop-color="#120D0B" stop-opacity="0"/></linearGradient>
+            <filter id="eclF" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+          </defs>
+          <rect width="400" height="208" fill="url(#eclA)"/>
+          <path d="M-10 22C40 92 74 104 112 98C210 82 300 58 410 6V218H-10Z" fill="url(#eclB)"/>
+          <path d="M-10 22C40 92 74 104 112 98C210 82 300 58 410 6" fill="none" stroke="#fff" stroke-width="7" opacity=".9" filter="url(#eclF)"/><path d="M-10 22C40 92 74 104 112 98C210 82 300 58 410 6" fill="none" stroke="#fff" stroke-width="1.6"/>
+          <path d="M-10 214C70 168 150 142 196 92" fill="none" stroke="#fff" stroke-width="12" opacity=".8" filter="url(#eclF)"/><path d="M-10 214C70 168 150 142 196 92" fill="none" stroke="#fff" stroke-width="1.6"/>
+          <g data-e="dark"><rect width="400" height="208" fill="#060607"/><path d="M-10 22C40 92 74 104 112 98C210 82 300 58 410 6V218H-10Z" fill="#0B0A0A"/>
+            <g data-e="rim"><path d="M-10 22C40 92 74 104 112 98C210 82 300 58 410 6V70C300 104 200 122 112 128C70 128 30 110 -10 60Z" fill="url(#eclD)"/>
+            <path d="M-10 22C40 92 74 104 112 98C210 82 300 58 410 6" fill="none" stroke="url(#eclC)" stroke-width="8" opacity=".6" filter="url(#eclF)"/><path d="M-10 22C40 92 74 104 112 98C210 82 300 58 410 6" fill="none" stroke="url(#eclC)" stroke-width="1.4"/>
+            <path d="M-10 214C70 168 150 142 196 92" fill="none" stroke="url(#eclC)" stroke-width="14" opacity=".75" filter="url(#eclF)"/><path d="M-10 214C70 168 150 142 196 92" fill="none" stroke="url(#eclC)" stroke-width="1.6"/></g></g>
+        </svg>
+        <button type="button" class="ecl-pill" id="eclPill" role="switch" onclick="toggleTheme(this)" data-i18n-aria="themeLabel" aria-label="Theme"><span class="ecl-trk"></span><span class="ecl-lb l"></span><span class="ecl-lb d"></span><span class="ecl-knb"><canvas></canvas></span></button>
       </div>
+      <button type="button" class="ecl-sys" id="eclSys" role="switch" onclick="setTheme(themePref() === 'system' ? currentTheme() : 'system', document.getElementById('eclPill'))"><span data-i18n="themeSystem">Как в системе</span><i></i></button>
     </div>
 
     <div class="settings-block">
@@ -3501,17 +3542,88 @@ function applyThemePref(){
 }
 function updateThemeButtons(){
   const p = themePref();
-  document.querySelectorAll('#themeSwitch button').forEach(b => b.classList.toggle('active', b.dataset.theme === p));
+  try{ ECL.sync(); }catch(e){}
   const meta = document.getElementById('themeColorMeta');
   if (meta) meta.setAttribute('content', currentTheme() === 'dark' ? '#0F1B2D' : '#F2E9DF');
 }
-function setTheme(theme){
-  const root = document.documentElement;
-  root.classList.add('theme-anim');
+/* «Затмение»: p = 0 — солнце, 1 — луна. По p рисуются значок, ручка, надписи и складки света. */
+const ECL = (() => {
+  const seg = (x, a, b) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const mix = (a, b, k) => 'rgba(' + a.map((v, i) => i < 3 ? Math.round(v + (b[i] - v) * k) : +(v + (b[i] - v) * k).toFixed(3)).join() + ')';
+  const DARK = { ru:'Тёмная', uz:'To‘q', tr:'Koyu', az:'Tünd', en:'Dark' };
+  const off = document.createElement('canvas');
+  function glyph(cv, S, p, col, big){
+    const dpr = Math.min(3, window.devicePixelRatio || 1), W = Math.round(S * dpr); if (cv.width !== W) cv.width = cv.height = W;
+    if (off.width !== W) off.width = off.height = W;
+    const G = cv.getContext('2d'); let g = off.getContext('2d'); [G, g].forEach(q => { q.setTransform(dpr, 0, 0, dpr, 0, 0); q.globalAlpha = 1; q.shadowBlur = 0; q.clearRect(0, 0, S, S); q.translate(S / 2, S / 2); });
+    const u = big ? .15 : S < 50 ? .14 : .125, r = S * (u + (big ? 0 : (S < 50 ? .06 : .045) * seg(p, .1, .9))), T = Math.PI * 2;
+    const tot = seg(p, .33, .43) * (1 - seg(p, .57, .67)), vis = 1 - tot;
+    g.fillStyle = col;
+    if (vis > .01){ g.globalAlpha = vis; g.beginPath(); g.arc(0, 0, r, 0, T); g.fill(); }
+    const ray = big ? 0 : 1 - seg(p, .06, .22);
+    if (ray > .01){ g.globalAlpha = ray; g.strokeStyle = col; g.lineCap = 'round'; g.lineWidth = r * .28; g.beginPath();
+      for (let i = 0; i < 8; i++){ const a = i * T / 8, x = Math.cos(a), y = Math.sin(a), q = r * 1.58, e = q + r * .52 * ray; g.moveTo(x * q, y * q); g.lineTo(x * e, y * e); } g.stroke(); }
+    g.globalAlpha = 1; g.shadowBlur = 0;
+    if (p > .1){ const o = p < .5 ? -(1 - seg(p, .1, .43)) * 2.3 * r : seg(p, .57, .92) * .62 * r, k = Math.SQRT1_2;
+      g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(o * k, -o * k, p < .5 ? r * 1.01 : r * (1.01 - .11 * seg(p, .57, .92)), 0, T); g.fill(); g.globalCompositeOperation = 'source-over'; }
+    // сияние идёт от готового серпа, поэтому вокруг луны не видно лишнего круга
+    g = G; g.shadowColor = col; g.shadowBlur = big ? r * dpr * .8 : S < 50 ? 0 : r * dpr * .5; g.drawImage(off, -S / 2, -S / 2, S, S); g.shadowBlur = 0;
+    if (tot > .01){
+      g.globalAlpha = tot; let c = g.createRadialGradient(0, 0, r * .9, 0, 0, r * 3.1);
+      c.addColorStop(0, 'rgba(255,224,170,.85)'); c.addColorStop(.12, 'rgba(255,190,110,.42)'); c.addColorStop(.4, 'rgba(214,130,60,.13)'); c.addColorStop(1, 'rgba(180,90,40,0)');
+      g.fillStyle = c; g.beginPath(); g.arc(0, 0, r * 3.1, 0, T); g.fill();
+      g.fillStyle = '#040405'; g.beginPath(); g.arc(0, 0, r, 0, T); g.fill();
+      g.strokeStyle = '#FFE7BF'; g.lineWidth = Math.max(1, r * .07); g.shadowColor = '#FFC27A'; g.shadowBlur = r * dpr * .5; g.beginPath(); g.arc(0, 0, r, 0, T); g.stroke(); g.shadowBlur = 0;
+      const d = Math.max(0, 1 - Math.abs(p - .47) / .07), x = r * Math.SQRT1_2, R = r * (.18 + .5 * d); // «бриллиантовое кольцо» — вспышка на краю
+      if (d > 0){ g.globalAlpha = d; c = g.createRadialGradient(x, -x, 0, x, -x, R); c.addColorStop(0, '#fff'); c.addColorStop(.18, 'rgba(255,240,214,.8)'); c.addColorStop(1, 'rgba(255,200,130,0)'); g.fillStyle = c; g.beginPath(); g.arc(x, -x, R, 0, T); g.fill(); }
+      g.globalAlpha = 1; }
+  }
+  // n — кнопка в шапке или сцена в настройках; v — насколько погашен свет вокруг (0…1)
+  function draw(n, p, v){
+    if (!n) return;
+    if (!n.classList.contains('ecl-scene')){ const c = n.querySelector('canvas'); if (!c) return; const k = v === undefined ? null : seg(v, .1, .7); glyph(c, 40, p, k === null ? getComputedStyle(n).color : k > .5 ? '#fff' : n._c || '#17110F'); return; }
+    const dk = seg(p, .08, .42), late = seg(p, .6, .92), q = e => n.querySelector(e), pill = q('.ecl-pill').style;
+    q('[data-e=dark]').style.opacity = dk; q('[data-e=rim]').style.opacity = .22 + .78 * late;
+    pill.setProperty('--et', mix([122, 113, 114, .74], [17, 16, 20, .82], dk)); pill.setProperty('--ek', mix([176, 168, 168, .34], [30, 27, 28, .5], dk)); pill.setProperty('--ec', mix([255, 255, 255, .3], [70, 58, 50, .2], dk));
+    pill.setProperty('--eb', mix([255, 255, 255, .92], [150, 138, 132, .42], dk)); pill.setProperty('--eg', mix([255, 255, 255, .55], [255, 190, 120, .05], dk));
+    q('.ecl-lb.l').style.opacity = 1 - seg(p, .1, .3); q('.ecl-lb.d').style.opacity = seg(p, .68, .9);
+    q('.ecl-knb').style.transform = `translateX(${108 * (.42 * seg(p, .02, .42) + .58 * seg(p, .55, .95))}px)`;
+    glyph(q('.ecl-knb canvas'), 88, p, '#fff');
+  }
+  function sync(){ const p = currentTheme() === 'dark' ? 1 : 0, sc = document.getElementById('eclScene'), b = document.getElementById('themeBtn');
+    if (sc){ sc.querySelector('.ecl-lb.l').textContent = t('themeLight'); sc.querySelector('.ecl-lb.d').textContent = DARK[lang] || DARK.ru; }
+    if (busy) return; draw(sc, p); draw(b, p);
+    [b, document.getElementById('eclPill')].forEach(e => e && e.setAttribute('aria-checked', p ? 'true' : 'false'));
+    const y = document.getElementById('eclSys'); if (y){ const on = themePref() === 'system'; y.classList.toggle('active', on); y.setAttribute('aria-checked', on ? 'true' : 'false'); } }
+  let busy = false;
+  function run(toDark, el, swap){
+    const src = el && (el.closest('.ecl-scene') || el), box = src && src.getBoundingClientRect();
+    if (!box || !box.width || matchMedia('(prefers-reduced-motion: reduce)').matches){ const h = document.documentElement; h.classList.add('theme-anim'); swap(); setTimeout(() => h.classList.remove('theme-anim'), 600); return; }
+    busy = true; const lay = document.createElement('div'), scene = src.classList.contains('ecl-scene'); lay.className = 'ecl-lay'; lay.setAttribute('aria-hidden', 'true');
+    const cx = scene ? box.left + box.width / 2 : innerWidth / 2, cy = scene ? box.top + box.height / 2 : innerHeight * .46;
+    lay.innerHTML = `<div class="ecl-veil"></div><div class="ecl-dawn" style="left:${cx}px;top:${cy}px"></div>${scene ? '' : '<canvas class="ecl-big"></canvas>'}`;
+    const cl = src.cloneNode(true); cl.removeAttribute('id'); cl.classList.add('ecl-cl'); cl._c = getComputedStyle(src).color; cl.style.cssText += `;left:${box.left}px;top:${box.top}px;width:${box.width}px;height:${box.height}px`; lay.appendChild(cl); document.body.appendChild(lay);
+    const veil = lay.children[0], dawn = lay.children[1], big = scene ? null : lay.children[2], D = 2100; let t0 = 0, last = 0, done = false, swapped = false;
+    const sw = () => { if (!swapped){ swapped = true; swap(); } };
+    const end = () => { if (done) return; done = true; sw(); busy = false; sync(); lay.remove(); };
+    const fr = now => { if (done) return; if (!t0) t0 = last = now; if (now - last > 50) t0 += now - last - 16; last = now; /* телефон задумался — продолжаем с того же места, без рывка */ const x = Math.min(1, (now - t0) / D), p = toDark ? x : 1 - x, v = seg(x, .04, .42) * (1 - seg(x, .6, 1));
+      veil.style.opacity = v; if (x >= .47) sw();
+      draw(cl, p, v); if (scene) draw(src, p);
+      if (big){ glyph(big, 380, p, '#fff', true); big.style.opacity = seg(x, .2, .38) * (1 - seg(x, .6, .8)); big.style.transform = `scale(${.9 + .16 * x})`; }
+      const dw = toDark ? 0 : seg(x, .56, .74) * (1 - seg(x, .74, 1)); dawn.style.opacity = dw * .8; dawn.style.transform = `scale(${.12 + 1.1 * seg(x, .52, 1)})`;
+      if (x < 1) requestAnimationFrame(fr); else end(); };
+    requestAnimationFrame(fr); setTimeout(end, D + 1500); // если вкладку свернули посреди анимации — всё равно закончим
+  }
+  return { sync, run, busy:() => busy };
+})();
+function toggleTheme(el){ setTheme(currentTheme() === 'dark' ? 'light' : 'dark', el); }
+function setTheme(theme, el){
+  if (ECL.busy()) return;
+  const was = currentTheme() === 'dark', will = theme === 'dark' || (theme === 'system' && _mqDark.matches);
   try { localStorage.setItem('milaisss_theme', theme); } catch(e){}
-  applyThemePref();
-  clearTimeout(setTheme._t);
-  setTheme._t = setTimeout(() => root.classList.remove('theme-anim'), 600);
+  try{ if (typeof tg !== 'undefined' && tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light'); }catch(e){}
+  if (was === will){ applyThemePref(); return; }
+  ECL.run(will, el || document.getElementById('themeBtn'), applyThemePref);
 }
 (function(){ // телефон сам переключил светлый/тёмный режим — сайт следом, если выбрано «Как в системе»
   const on = () => { if (themePref() !== 'system') return; const r = document.documentElement; r.classList.add('theme-anim'); applyThemePref(); setTimeout(() => r.classList.remove('theme-anim'), 600); };
@@ -3527,6 +3639,7 @@ const META_BY_LANG = {
   en:["milaisss shop — online sneaker store","en_US"]
 };
 function applyLang(){
+  setTimeout(() => { try{ ECL.sync(); }catch(e){} }, 0); // надписи на переключателе темы
   try{ document.documentElement.lang = lang; const m = META_BY_LANG[lang] || META_BY_LANG.ru; document.title = m[0];
     const og = document.querySelector('meta[property="og:locale"]'); if (og) og.setAttribute('content', m[1]); }catch(e){}
   document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.getAttribute('data-i18n')));
