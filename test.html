@@ -1252,15 +1252,16 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .mo-head p{ display:none; }
   .mo-stage{ grid-area:1/1; position:relative; overflow:hidden; background:var(--sc); touch-action:pan-y; user-select:none; -webkit-user-select:none; }
   .mo-fr{ position:absolute; top:0; bottom:0; left:50%; aspect-ratio:3/4; transform:translateX(-50%); overflow:hidden; }
-  .mo-fr img, .mo-fr video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; -webkit-user-drag:none; transition:opacity .42s var(--e-out); }
+  .mo-fr img, .mo-fr video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; -webkit-user-drag:none; transition:opacity .6s var(--e-out); }
+  .mo.lit .mo-fr img{ animation:moZoom 6s linear both; transform-origin:50% 100%; } /* фото чуть приближается, обувь на месте */
+  @keyframes moZoom{ from{ transform:scale(1); } to{ transform:scale(1.036); } }
   .mo-fr video{ opacity:0; transition:opacity .25s linear; } .mo-fr video.on{ opacity:1; }
   .mo-fr::after{ content:''; position:absolute; inset:-2px; background:linear-gradient(90deg,var(--sc) 1%,var(--sc0) 14%,var(--sc0) 86%,var(--sc) 99%),linear-gradient(var(--sc) 1%,var(--sc0) 8%,var(--sc0) 95%,var(--sc) 99%); pointer-events:none; } /* края кадра тают в фоне на любом экране */
   .mo-dk{ position:absolute; left:-2px; right:-2px; top:-2px; height:250%; background:linear-gradient(var(--sc0) 42%, var(--glow) 49%, var(--sc9) 60%); pointer-events:none; }
-  .mo.lit .mo-dk{ animation:moLit .9s cubic-bezier(.45,.05,.3,1) both; } .mo.lit.first .mo-dk{ animation-duration:1.6s; }
-  html:not([data-theme="dark"]) .mo.lit .mo-dk{ animation-duration:.6s; animation-timing-function:var(--e-out); } html:not([data-theme="dark"]) .mo.lit.first .mo-dk{ animation-duration:1s; }
+  .mo-dk{ transform:none; } .mo.lit.first .mo-dk{ animation:moLit 1.6s cubic-bezier(.45,.05,.3,1) both; } html:not([data-theme="dark"]) .mo.lit.first .mo-dk{ animation-duration:1s; animation-timing-function:var(--e-out); }
   @keyframes moLit{ from{ transform:translateY(-60%); } to{ transform:none; } }
-  .mo.off .mo-fr img, .mo.off .mo-fr video, .mo.off .mo-nm, .mo.off .mo-its, .mo.off .mo-tee{ opacity:0; transition:opacity .18s var(--e-in); }
-  .mo.lit .mo-nm > *, .mo.lit .mo-it, .mo.lit .mo-tee{ animation:moUp .24s var(--e-out) both; animation-delay:calc(.2s + var(--k,0) * .04s); }
+  .mo.off .mo-fr img, .mo.off .mo-fr video, .mo.off .mo-nm, .mo.off .mo-its{ opacity:0; transition:opacity .18s var(--e-in); }
+  .mo.lit .mo-nm > *, .mo.lit .mo-it{ animation:moUp .24s var(--e-out) both; animation-delay:calc(.2s + var(--k,0) * .04s); }
   @keyframes moUp{ from{ opacity:0; transform:translateY(8px); } }
   .mo-tag{ position:absolute; right:16px; top:13px; z-index:3; color:var(--tag); font-size:13px; font-weight:500; line-height:1.4; font-variant-numeric:tabular-nums; pointer-events:none; }
   .mo-ar{ position:absolute; top:50%; z-index:3; width:40px; height:40px; margin-top:-20px; border:1px solid var(--ar-l); border-radius:50%; background:var(--ar); color:var(--ink); display:grid; place-items:center; cursor:pointer; transition:background-color .2s, scale .18s var(--e-out); }
@@ -1277,7 +1278,6 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .mo-it{ display:grid; grid-template-columns:52px minmax(0,1fr) auto; gap:12px; align-items:center; width:100%; padding:8px 14px 8px 8px; border:1px solid var(--line); border-radius:14px; background:var(--surface); color:var(--ink); font:500 14px/1.35 'Inter',sans-serif; text-align:left; cursor:pointer; transition:scale .18s var(--e-out), border-color .2s; }
   .mo-it > i{ display:block; width:52px; height:52px; border-radius:9px; overflow:hidden; background:var(--stone); } .mo-it img{ width:100%; height:100%; object-fit:cover; display:block; }
   .mo-it > span{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; } .mo-it > b{ font-weight:700; font-size:14px; letter-spacing:-.01em; white-space:nowrap; font-variant-numeric:tabular-nums lining-nums; }
-  .mo-tee, .mo-note{ margin:10px 0 0; font-size:12px; line-height:1.4; color:var(--muted); } .mo-tee{ color:var(--text-soft); } .mo-tee:empty{ display:none; } .mo-tee + .mo-note{ margin-top:4px; }
   @media (max-width:899px){
     .nx-hero.mod{ padding:calc(97px + env(safe-area-inset-top)) 0 24px; }
     .mo-stage{ height:clamp(240px, calc(100vh - 312px), 560px); height:clamp(240px, calc(100svh - 312px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 560px); }
@@ -1289,10 +1289,17 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
     .mo-head{ grid-area:auto; align-self:center; padding:0; pointer-events:auto; } .mo-head h1{ font-size:40px; letter-spacing:-.03em; line-height:1.05; } .mo-head p{ display:block; color:var(--text-soft); font-size:16px; line-height:1.5; margin:14px 0 24px; }
     .mo-stage{ grid-area:auto; height:100%; } .mo-side{ padding:0; }
     .mo-ths{ display:grid; grid-template-columns:repeat(4,58px); gap:10px; margin:0; padding:3px; overflow:visible; } .mo-ths button{ width:58px; height:74px; }
-    .mo-nm{ min-height:0; flex-direction:column; align-items:flex-start; gap:6px; } .mo-nm b{ font-size:26px; } .mo-nm span{ font-size:24px; } .mo-go{ margin:16px 0 8px; }
+    .mo-nm{ min-height:0; flex-direction:column; align-items:flex-start; gap:6px; } .mo-nm b{ font-size:26px; } .mo-nm span{ font-size:24px; } .mo-go{ margin:16px 0 8px; } .mo-its{ min-height:304px; align-content:start; } /* место под 4 вещи: при смене образа кнопка не прыгает */
+  }
+  @media (min-width:900px) and (max-width:1179px){ /* планшет набок, маленький ноутбук: модель слева, всё остальное справа */
+    .nx-hero.mod .mo{ grid-template-columns:minmax(0,1fr) 360px; grid-template-rows:auto auto; align-content:center; gap:14px 24px; min-height:640px; padding:0 12px; }
+    .mo-stage{ grid-column:1; grid-row:1 / 3; height:min(calc(100vh - 100px), 720px); height:min(calc(100svh - 100px), 720px); min-height:560px; }
+    .mo-head{ grid-column:2; grid-row:1; align-self:end; } .mo-head h1{ font-size:26px; margin-bottom:12px; } .mo-head p{ display:none; }
+    .mo-side{ grid-column:2; grid-row:2; align-self:start; } .mo-ths{ grid-template-columns:repeat(4,44px); } .mo-ths button{ width:44px; height:56px; }
+    .mo-nm b{ font-size:22px; } .mo-nm span{ font-size:20px; } .mo-go{ margin:12px 0 0; }
   }
   @media (hover:hover){ .mo-ar:hover{ background:var(--ar-h); } .mo-ar.r:hover svg{ translate:4px 0; } .mo-ar.l:hover svg{ translate:-4px 0; } .mo-ths button:hover{ opacity:1; } .mo-it:hover{ border-color:var(--hov); } }
-  @media (prefers-reduced-motion: reduce){ .mo .mo-dk, .mo .mo-nm > *, .mo .mo-it, .mo .mo-tee{ animation:none !important; } }
+  @media (prefers-reduced-motion: reduce){ .mo .mo-fr img, .mo .mo-dk, .mo .mo-nm > *, .mo .mo-it{ animation:none !important; } }
   .nx-ls-sz button.pre{ position:relative; border-color:color-mix(in srgb, var(--accent-strong, #E07A2E) 55%, transparent); }
   .nx-ls-sz button.pre::after{ content:''; position:absolute; top:3px; right:5px; width:6px; height:6px; border-radius:50%; background:var(--accent-strong, #E07A2E); }
   .nx-ls-leg{ font-size:12px; color:var(--muted); margin:10px 0 2px; } .nx-ls-leg i{ display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--accent-strong, #E07A2E); margin-right:5px; vertical-align:1px; }
@@ -1301,11 +1308,6 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   @media (max-width:339px){ .site-header .logo{ font-size:18px; } .site-header .sh-btn:not(.sh-lang){ width:30px !important; } .site-header .sh-lang{ padding:0 6px; } }
   @media (max-width:374px){ .site-header .sh-actions{ gap:0; } .site-header .sh-btn:not(.sh-lang){ width:34px; } .site-header .sh-theme canvas{ margin:0 -3px; } }
   .sh-theme canvas{ width:40px; height:40px; display:block; flex:none; }
-  .ecl-lay{ position:fixed; inset:0; z-index:9000; overflow:hidden; } .ecl-lay > *{ position:absolute; }
-  .ecl-veil{ inset:0; background:#050609; opacity:0; will-change:opacity; }
-  .ecl-dawn{ width:200vmax; height:200vmax; margin:-100vmax 0 0 -100vmax; border-radius:50%; background:radial-gradient(circle, rgba(255,236,206,.85), rgba(255,214,160,.32) 26%, rgba(255,214,160,0) 62%); opacity:0; will-change:transform,opacity; }
-  .ecl-big{ left:50%; top:46%; width:380px; height:380px; margin:-190px 0 0 -190px; opacity:0; will-change:opacity,transform; }
-  .ecl-lay .ecl-cl{ margin:0; }
 
   /* ===== 2. КАТЕГОРИИ ===== */
   .nx-cats{ display:grid; grid-template-columns:repeat(2, 1fr); gap:12px; }
@@ -1692,11 +1694,18 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   #promoField.open .promo-toggle{ display:none; }
 
   /* шапка: на компьютере — избранное и профиль (нижнее меню там не показываем) */
-  .site-header .sh-desk{ display:none; }
+  .site-header .sh-desk, .site-header .sh-menu-l{ display:none; }
   @media (min-width:900px){
     .site-header .sh-desk{ display:flex; }
-    body[data-screen="home"] #bottomNav, body[data-screen="detail"] #bottomNav, body[data-screen="cart"] #bottomNav, body[data-screen="checkoutFlow"] #bottomNav{ display:none !important; } /* на главной есть шапка с избранным и профилем */
-    body[data-screen="home"] .app{ padding-bottom:calc(32px + env(safe-area-inset-bottom)); }
+    body .site-header{ display:flex; padding-left:24px; } /* шапка одна на всех вкладках, нижнего меню на широком экране нет */
+    .site-header .sh-menu-l{ display:flex; width:44px; height:44px; margin-left:-11px; } .site-header .sh-menu-l:hover{ background:var(--stone); } .site-header #menuBtn{ display:none; }
+    .site-header .logo{ margin-right:auto; } body.on-home .site-header .sh-home{ display:none; }
+    .site-header .sh-btn[aria-current]{ color:var(--orange); }
+    #bottomNav{ display:none !important; }
+    @media (max-width:1099px){ .nx-nav{ left:200px; transform:translateY(-50%); gap:18px; } }
+    .screen > .topbar, .detail-top .cart-circle{ display:none; }
+    .app{ padding-bottom:calc(32px + env(safe-area-inset-bottom)); }
+    body:not(.on-home) .app{ padding-top:calc(76px + env(safe-area-inset-top)); }
   }
 
   /* телефон: нижнее меню прячем в товаре, корзине и оформлении; кнопки покупки всегда видны внизу */
@@ -1763,9 +1772,9 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
 
 <div class="app" id="appRoot" style="opacity:0;">
 
-  <div class="screen active" id="home">
     <div class="site-header" id="siteHeader">
-      <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">mila<span class="slash">/</span>isss</div>
+      <button type="button" class="sh-btn sh-menu-l" onclick="toggleDrawer()" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h16M4 15h16"/></svg></button>
+      <div class="logo" onclick="if (_curScreen === 'home') window.scrollTo({top:0,behavior:'smooth'}); else showScreen('home')">mila<span class="slash">/</span>isss</div>
       <nav class="nx-nav"><a data-nxgo="#productsAnchor" data-nx="nav1">Каталог</a><a data-nxgo="#nxHero" data-nx="nav3">Образы</a><a data-nxgo="#ratingSummary" data-nx="nav5" class="nx-revnav" style="display:none">Отзывы</a><a data-nxgo="#faqSection" data-nx="nav4">Вопросы</a></nav>
       <div class="sh-actions">
         <button type="button" class="sh-btn" id="searchBtn" onclick="openSearch()" aria-label="Search" data-i18n-aria="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
@@ -1780,12 +1789,14 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
           <div onclick="setLang('en')" style="display:flex; align-items:center; gap:8px;"><span class="lang-code">EN</span> English</div>
         </div>
         </div>
-        <button type="button" class="sh-btn sh-desk" onclick="showScreen('favorites')" data-i18n-aria="navFav" aria-label="Favorites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.6-7.5 10-7.5 10z"/></svg></button>
-        <button type="button" class="sh-btn sh-desk" id="hdrProfile" onclick="showScreen('profile')" data-i18n-aria="navProfile" aria-label="Profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></button>
-        <button type="button" class="sh-btn" id="cartBtn" onclick="showScreen('cart')" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cart-badge js-cart-count" id="cartCount">0</span></button>
+        <button type="button" class="sh-btn sh-desk sh-home" data-go="home" onclick="showScreen('home')" data-i18n-aria="navHome" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/></svg></button>
+        <button type="button" class="sh-btn sh-desk" data-go="favorites" onclick="showScreen('favorites')" data-i18n-aria="navFav" aria-label="Favorites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.6-7.5 10-7.5 10z"/></svg></button>
+        <button type="button" class="sh-btn sh-desk" id="hdrProfile" data-go="profile" onclick="showScreen('profile')" data-i18n-aria="navProfile" aria-label="Profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></button>
+        <button type="button" class="sh-btn" id="cartBtn" data-go="cart" onclick="showScreen('cart')" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cart-badge js-cart-count" id="cartCount">0</span></button>
         <button type="button" class="sh-btn" id="menuBtn" onclick="toggleDrawer()" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h16M4 15h16"/></svg></button>
       </div>
     </div>
+  <div class="screen active" id="home">
     <div class="search-pop" id="searchPop">
       <div class="search-box">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
@@ -1803,7 +1814,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
         <div class="mo-head" id="moHead"><h1 id="moH"></h1><p id="moSub"></p></div>
         <div class="mo-stage" id="moStage"><div class="mo-fr" id="moFr"><img id="moImg" alt="" decoding="async"><video id="moVid" muted playsinline webkit-playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i class="mo-dk"></i></div><span class="mo-tag" id="moTag"></span>
           <button type="button" class="mo-ar l" id="moPrev"></button><button type="button" class="mo-ar r" id="moNext"></button></div>
-        <div class="mo-side" id="moSide"><div class="mo-nm" id="moNm" aria-live="polite"></div><button type="button" class="mo-go" id="moGo"></button><div class="mo-ths" id="moThs"></div><div class="mo-its" id="moIts"></div><p class="mo-tee" id="moTee"></p><p class="mo-note" id="moNote"></p></div>
+        <div class="mo-side" id="moSide"><div class="mo-nm" id="moNm"></div><button type="button" class="mo-go" id="moGo"></button><div class="mo-ths" id="moThs"></div><div class="mo-its" id="moIts"></div></div>
       </div>
       <div class="nx-hero-info">
         <div class="nx-idx" id="nxIdx">01 / 07</div>
@@ -3503,20 +3514,10 @@ const ECL = (() => {
   function run(toDark, el, swap){
     const src = el, box = src && src.getBoundingClientRect();
     if (!box || !box.width || matchMedia('(prefers-reduced-motion: reduce)').matches){ const h = document.documentElement; h.classList.add('theme-anim'); swap(); setTimeout(() => h.classList.remove('theme-anim'), 600); return; }
-    busy = true; const lay = document.createElement('div'); lay.className = 'ecl-lay'; lay.setAttribute('aria-hidden', 'true');
-    const cx = innerWidth / 2, cy = innerHeight * .46;
-    lay.innerHTML = `<div class="ecl-veil"></div><div class="ecl-dawn" style="left:${cx}px;top:${cy}px"></div><canvas class="ecl-big"></canvas>`;
-    const cl = src.cloneNode(true); cl.removeAttribute('id'); cl.classList.add('ecl-cl'); cl._c = ink(); cl.style.cssText += `;left:${box.left}px;top:${box.top}px;width:${box.width}px;height:${box.height}px`; lay.appendChild(cl); document.body.appendChild(lay);
-    const veil = lay.children[0], dawn = lay.children[1], big = lay.children[2], D = 2100; let t0 = 0, last = 0, done = false, swapped = false;
-    const sw = () => { if (!swapped){ swapped = true; swap(); } };
-    const end = () => { if (done) return; done = true; sw(); busy = false; sync(); lay.remove(); };
-    const fr = now => { if (done) return; if (!t0) t0 = last = now; if (now - last > 50) t0 += now - last - 16; last = now; /* телефон задумался — продолжаем с того же места, без рывка */ const x = Math.min(1, (now - t0) / D), p = toDark ? x : 1 - x, v = seg(x, .04, .42) * (1 - seg(x, .6, 1));
-      veil.style.opacity = v; if (x >= .47) sw();
-      draw(cl, p, v);
-      glyph(big, 380, p, '#fff', true); big.style.opacity = seg(x, .2, .38) * (1 - seg(x, .6, .8)); big.style.transform = `scale(${.9 + .16 * x})`;
-      const dw = toDark ? 0 : seg(x, .56, .74) * (1 - seg(x, .74, 1)); dawn.style.opacity = dw * .8; dawn.style.transform = `scale(${.12 + 1.1 * seg(x, .52, 1)})`;
-      if (x < 1) requestAnimationFrame(fr); else end(); };
-    requestAnimationFrame(fr); setTimeout(end, D + 1500); // если вкладку свернули посреди анимации — всё равно закончим
+    busy = true; swap(); const D = 900; let t0 = 0, done = false; // страница меняет цвет сразу, солнце закрывается луной только на самой кнопке
+    const end = () => { if (done) return; done = true; busy = false; sync(); };
+    const fr = now => { if (done) return; if (!t0) t0 = now; const x = Math.min(1, (now - t0) / D); draw(src, toDark ? x : 1 - x); if (x < 1) requestAnimationFrame(fr); else end(); };
+    draw(src, toDark ? 0 : 1); requestAnimationFrame(fr); setTimeout(end, D + 600);
   }
   return { sync, run, busy:() => busy };
 })();
@@ -3709,6 +3710,8 @@ function setLang(l){
   document.getElementById('langMenu').classList.remove('open');
   applyLang();
   try{ if (document.getElementById('settings').classList.contains('active')) renderNotifSettings(); }catch(e){}
+  // на компьютере язык меняется на любой вкладке — перерисовываем открытую
+  try{ if (_curScreen === 'cart') renderCart(); else if (_curScreen === 'shopAll'){ renderShopAllCats(); renderShopAllGrid(); } else if (_curScreen === 'reviewsScreen') openReviews(); else if (_curScreen === 'profile') renderOrders(); }catch(e){}
 }
 
 /* ---------- toast ---------- */
@@ -4122,6 +4125,7 @@ function updateHeaderState(){
   h.classList.toggle('solid', _searchOpen || window.scrollY > 24);
 }
 function openSearch(){
+  if (_curScreen !== 'home') showScreen('home'); // поиск живёт на главной
   _searchOpen = true;
   const _pop = document.getElementById('searchPop'), _hd = document.getElementById('siteHeader');
   if (_hd) _pop.style.paddingTop = (Math.ceil(_hd.getBoundingClientRect().bottom) + 8) + 'px';
@@ -4723,6 +4727,7 @@ function showScreen(name, fromPop){
   closeSupportMenu();
   document.querySelectorAll('.sf-opt').forEach(o => o.classList.toggle('on', name === 'profile'));
   document.body.classList.toggle('on-home', name === 'home');
+  document.querySelectorAll('#siteHeader [data-go]').forEach(b => { if (b.dataset.go === name) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   document.body.dataset.screen = name; // нижнее меню прячем в карточке товара, корзине и оформлении
   if (name !== 'home') closeSearch(true);
   window.scrollTo(0,0);
@@ -8033,23 +8038,25 @@ function wireOrbit(){
 }
 
 /* ---------- 1а. готовые образы на моделях: одно фото — весь образ, листается вбок ---------- */
-// f — фото img/looks/l-<f>-900.webp (светлая тема) и d-<f>-900.webp (тёмная), v — для каких тем есть ролик ('l', 'd', 'ld': l-<f>.mp4, d-<f>.mp4), t — футболка на модели не продаётся, it — куски имён фото нужного цвета (по ним находим товар и цвет)
+// f — фото img/looks/l-<f>-900.webp (светлая тема) и d-<f>-900.webp (тёмная), v — для каких тем есть ролик ('l', 'd', 'ld': l-<f>.mp4, d-<f>.mp4), it — куски имён фото нужного цвета (по ним находим товар и цвет)
 const MO_LOOKS = [
-  { f:'vishnya', v:'l', t:1, n:{ ru:'Вишня и чёрный', uz:'Olcha va qora', tr:'Vişne ve siyah', az:'Albalı və qara', en:'Cherry & black' }, it:['x876xfqp', 'xqbypc20', '3r36stjq', '5t7swptp'] },
-  { f:'pesok', v:'d', t:1, n:{ ru:'Синий и песок', uz:'Ko‘k va qum', tr:'Lacivert ve kum', az:'Göy və qum', en:'Navy & sand' }, it:['qr0xng9z', 'qmlwfbsn', 'g26fnxkv', 'qm4jpsmz'] },
-  { f:'krasny', t:1, n:{ ru:'Красный акцент', uz:'Qizil urg‘u', tr:'Kırmızı vurgu', az:'Qırmızı vurğu', en:'Red accent' }, it:['3nbkmnf1', 'g28phqt4'] },
-  { f:'gory', t:1, n:{ ru:'Горы', uz:'Tog‘lar', tr:'Dağlar', az:'Dağlar', en:'Mountains' }, it:['mgh1jbxc', 'xqbypc20', 'd1sqy9t5'] },
+  { f:'vishnya', v:'l', n:{ ru:'Вишня и чёрный', uz:'Olcha va qora', tr:'Vişne ve siyah', az:'Albalı və qara', en:'Cherry & black' }, it:['x876xfqp', 'xqbypc20', '3r36stjq', '5t7swptp'] },
+  { f:'pesok', v:'d', n:{ ru:'Синий и песок', uz:'Ko‘k va qum', tr:'Lacivert ve kum', az:'Göy və qum', en:'Navy & sand' }, it:['qr0xng9z', 'qmlwfbsn', 'g26fnxkv', 'qm4jpsmz'] },
+  { f:'krasny', n:{ ru:'Красный акцент', uz:'Qizil urg‘u', tr:'Kırmızı vurgu', az:'Qırmızı vurğu', en:'Red accent' }, it:['3nbkmnf1', 'g28phqt4'] },
+  { f:'gory', n:{ ru:'Горы', uz:'Tog‘lar', tr:'Dağlar', az:'Dağlar', en:'Mountains' }, it:['mgh1jbxc', 'xqbypc20', 'd1sqy9t5'] },
   { f:'nebo', n:{ ru:'Чистое небо', uz:'Musaffo osmon', tr:'Açık gökyüzü', az:'Təmiz səma', en:'Clear sky' }, it:['65pc98g0', 'j2bj1q8t', '0qmg2cjy'] },
-  { f:'tuman', v:'d', t:1, n:{ ru:'Серый туман', uz:'Kulrang tuman', tr:'Gri sis', az:'Boz duman', en:'Grey mist' }, it:['hnppxbpm', '3jgrffwn', 'wvw5zvsf'] },
+  { f:'tuman', v:'d', n:{ ru:'Серый туман', uz:'Kulrang tuman', tr:'Gri sis', az:'Boz duman', en:'Grey mist' }, it:['hnppxbpm', '3jgrffwn', 'wvw5zvsf'] },
   { f:'bordo', n:{ ru:'Бордо с чёрным', uz:'Bordo va qora', tr:'Bordo ve siyah', az:'Bordo və qara', en:'Burgundy & black' }, it:['dvdzpwhl', 'rp63fjgn', 'rsd4pnnf', 'tqbtjpgk'] },
   { f:'kofe', n:{ ru:'Кофе', uz:'Qahva', tr:'Kahve', az:'Qəhvə', en:'Coffee' }, it:['pvc6b0cr', 'xdrh6rgv', 'ydghyvxl', 'n0jk1b0j'] }
 ];
+// порядок образов: первым — тот, у кого в этой теме есть ролик
+const MO_ORD = { l:'vishnya kofe pesok krasny gory nebo tuman bordo'.split(' '), d:'pesok kofe tuman vishnya krasny gory nebo bordo'.split(' ') };
 const MO_TX = {
-  ru:{ h:'Готовые образы', tee:'Футболка не входит в образ', sub:'Листай образы. Понравился — закажи его целиком или выбери отдельную вещь.', go:'Заказать образ', look:'Твой образ', note:'Модели созданы с помощью ИИ, вещи — из нашего магазина.', prev:'Предыдущий образ', next:'Следующий образ' },
-  uz:{ h:'Tayyor obrazlar', tee:'Futbolka to‘plamga kirmaydi', sub:'Obrazlarni varaqlang. Yoqdimi — hammasini birdan yoki bitta kiyimni buyurtma qiling.', go:'Obrazga buyurtma', look:'Sizning obrazingiz', note:'Modellar sun’iy intellekt yordamida yaratilgan, kiyimlar — do‘konimizdan.', prev:'Oldingi obraz', next:'Keyingi obraz' },
-  tr:{ h:'Hazır kombinler', tee:'Tişört kombine dahil değil', sub:'Kombinleri kaydır. Beğendin mi — hepsini ya da tek bir parçayı sipariş et.', go:'Kombini sipariş et', look:'Senin kombinin', note:'Modeller yapay zekâ ile oluşturuldu, ürünler mağazamızdan.', prev:'Önceki kombin', next:'Sonraki kombin' },
-  az:{ h:'Hazır obrazlar', tee:'Futbolka obraza daxil deyil', sub:'Obrazları vərəqlə. Bəyəndin — hamısını və ya tək bir geyimi sifariş et.', go:'Obrazı sifariş et', look:'Sənin obrazın', note:'Modellər süni intellektlə yaradılıb, geyimlər mağazamızdandır.', prev:'Əvvəlki obraz', next:'Növbəti obraz' },
-  en:{ h:'Ready looks', tee:'T-shirt is not included', sub:'Swipe through the looks. Like one? Order all of it or just a single piece.', go:'Order the look', look:'Your look', note:'Models are AI-generated, the clothes are from our store.', prev:'Previous look', next:'Next look' }
+  ru:{ h:'Готовые образы', sub:'Листай образы. Понравился — закажи его целиком или выбери отдельную вещь.', go:'Заказать образ', look:'Твой образ', prev:'Предыдущий образ', next:'Следующий образ' },
+  uz:{ h:'Tayyor obrazlar', sub:'Obrazlarni varaqlang. Yoqdimi — hammasini birdan yoki bitta kiyimni buyurtma qiling.', go:'Obrazga buyurtma', look:'Sizning obrazingiz', prev:'Oldingi obraz', next:'Keyingi obraz' },
+  tr:{ h:'Hazır kombinler', sub:'Kombinleri kaydır. Beğendin mi — hepsini ya da tek bir parçayı sipariş et.', go:'Kombini sipariş et', look:'Senin kombinin', prev:'Önceki kombin', next:'Sonraki kombin' },
+  az:{ h:'Hazır obrazlar', sub:'Obrazları vərəqlə. Bəyəndin — hamısını və ya tək bir geyimi sifariş et.', go:'Obrazı sifariş et', look:'Sənin obrazın', prev:'Əvvəlki obraz', next:'Növbəti obraz' },
+  en:{ h:'Ready looks', sub:'Swipe through the looks. Like one? Order all of it or just a single piece.', go:'Order the look', look:'Your look', prev:'Previous look', next:'Next look' }
 };
 const MO = k => (MO_TX[lang] || MO_TX.ru)[k], moName = l => l.n[lang] || l.n.ru, moTh = () => nxIsDark() ? 'd' : 'l', moUrl = (f, w) => `img/looks/${moTh()}-${f}-${w}.webp`;
 let moL = [], moI = 0, moOn = false, moSig = '', moTok = 0, moSeen = true;
@@ -8060,11 +8067,9 @@ const MO_SZ = '(min-width:900px) 540px, 75vh', moSet = f => [600, 900, 1300].map
 function moLoad(l){ if (!l) return Promise.resolve(); const im = new Image(); im.sizes = MO_SZ; im.srcset = moSet(l.f); im.src = moUrl(l.f, 900); return im.decode().catch(() => {}); }
 function moImgSet(l){ const im = $('moImg'); im.sizes = MO_SZ; im.srcset = moSet(l.f); im.src = moUrl(l.f, 900); im.alt = moName(l); }
 // смена образа: свет гаснет (180 мс) → темнота → загорается следующий; быстрые нажатия — показываем только последний
-async function moShow(i, first){
-  const n = moL.length; if (!n) return; i = (i + n) % n; const m = $('mo'), l = moL[i], tok = ++moTok, v = $('moVid'); moI = i;
-  $('moTag').textContent = `${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
-  [...$('moThs').children].forEach((e, k) => { e.classList.toggle('on', k === i); e.setAttribute('aria-pressed', k === i); });
-  const box = $('moThs'), th = box.children[i]; if (th && box.scrollWidth > box.clientWidth) box.scrollTo({ left:th.offsetLeft - box.offsetLeft - box.clientWidth / 2 + 24, behavior:first || moStill() ? 'instant' : 'smooth' });
+async function moShow(i, first, auto){
+  const n = moL.length; if (!n) return; i = (i + n) % n; const m = $('mo'), l = moL[i], tok = ++moTok, v = $('moVid'); moI = i; clearTimeout(moTm);
+  moMark(first);
   m.classList.add('off'); v.pause();
   await Promise.all([moWait(first ? 0 : 240), Promise.race([moLoad(l), moWait(2500)])]);
   if (tok !== moTok) return;
@@ -8072,9 +8077,8 @@ async function moShow(i, first){
   moImgSet(l);
   $('moNm').innerHTML = `<b>${escN(moName(l))}</b><span style="--k:1">${fmt(l.pieces.reduce((s, x) => s + effPrice(x.p), 0))}</span>`;
   $('moIts').innerHTML = l.pieces.map((x, k) => `<button type="button" class="mo-it" style="--k:${k + 2}" data-id="${escN(x.p.id)}"><i><img src="${escN(moPic(x))}" alt="" loading="lazy" decoding="async"></i><span>${escN(nameOf(x.p))}</span><b>${fmt(effPrice(x.p))}</b></button>`).join('');
-  $('moTee').textContent = l.t ? MO('tee') : ''; $('moTee').style.setProperty('--k', l.pieces.length + 2);
   m.classList.remove('lit', 'first'); void m.offsetWidth; m.classList.add('lit'); if (first) m.classList.add('first'); m.classList.remove('off');
-  moPlay(l, tok); setTimeout(() => { if (tok === moTok) moLoad(moL[(i + 1) % n]); }, 1200);
+  moPlay(l, tok); setTimeout(() => { if (tok === moTok) moLoad(moL[(i + 1) % n]); }, 1200); moAuto(first || auto ? 4760 : 8000);
 }
 // ролик: сначала фото, поверх плавно проступает видео, играет один раз и замирает на последнем кадре
 function moPlay(l, tok){
@@ -8084,15 +8088,30 @@ function moPlay(l, tok){
   v.onplaying = () => { if (tok === moTok) v.classList.add('on'); };
   v.load();
 }
+const moSort = L => { const o = MO_ORD[moTh()]; return L.sort((a, b) => o.indexOf(a.f) - o.indexOf(b.f)); };
+function moThumbs(){ $('moThs').innerHTML = moL.map((l, k) => `<button type="button" data-i="${k}" aria-label="${escN(moName(l))}"><img src="${moUrl(l.f, 't')}" alt="" decoding="async"></button>`).join(''); }
+function moMark(first){ // номер образа и рамка на миниатюре
+  const n = moL.length, i = moI; $('moTag').textContent = `${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
+  [...$('moThs').children].forEach((e, k) => { e.classList.toggle('on', k === i); e.setAttribute('aria-pressed', k === i); });
+  const box = $('moThs'), th = box.children[i]; if (th && box.scrollWidth > box.clientWidth) box.scrollTo({ left:th.offsetLeft - box.offsetLeft - box.clientWidth / 2 + 24, behavior:first || moStill() ? 'instant' : 'smooth' });
+}
+// образы сменяются сами каждые 5 секунд; ждём, пока покупатель смотрит вещи, листает, открыл окно или ушёл со сцены
+let moTm = 0, moHold = false;
+function moBusy(){
+  const open = id => { const e = $(id); return !!e && /\b(open|show)\b/.test(e.className); }, a = document.activeElement;
+  return moHold || !moSeen || document.hidden || !$('home').classList.contains('active') || open('nxLs') || open('drawerOverlay') || open('searchPop') || open('nxSizeGuide')
+    || (matchMedia('(hover:hover)').matches && $('moSide').matches(':hover')) || (a && $('mo').contains(a) && a.matches(':focus-visible'));
+}
+function moAuto(ms){ clearTimeout(moTm); if (moStill() || moL.length < 2) return; moTm = setTimeout(async () => { if (moBusy()) return moAuto(1000); const t = moTok; await moLoad(moL[(moI + 1) % moL.length]); if (t !== moTok) return; if (moBusy()) return moAuto(1000); moShow(moI + 1, false, true); }, ms); }
 function buildModels(){
   const hero = $('nxHero'); if (!hero || !$('mo')) return;
   // образ показываем, только если все его вещи есть в магазине; меньше двух образов — остаётся обычная орбита
-  const L = MO_LOOKS.map(l => Object.assign({}, l, { pieces:l.it.map(moPiece) })).filter(l => l.pieces.every(Boolean));
+  const L = MO_LOOKS.map(l => Object.assign({}, l, { pieces:l.it.map(moPiece) })).filter(l => l.pieces.every(Boolean)); moSort(L);
   moOn = L.length > 1; hero.classList.toggle('mod', moOn); if (!moOn){ moSig = ''; return; }
   const sig = lang + L.map(l => l.f + l.pieces.map(x => x.p.id + effPrice(x.p))).join(); if (sig === moSig) return;
   const cur = moL[moI] && moL[moI].f, first = !moSig; moSig = sig; moL = L; moI = Math.max(0, L.findIndex(l => l.f === cur));
-  $('moH').textContent = MO('h'); $('moSub').textContent = MO('sub'); $('moGo').textContent = MO('go'); $('moNote').textContent = MO('note'); $('moPrev').setAttribute('aria-label', MO('prev')); $('moNext').setAttribute('aria-label', MO('next'));
-  $('moThs').innerHTML = L.map((l, k) => `<button type="button" data-i="${k}" aria-label="${escN(moName(l))}"><img src="${moUrl(l.f, 't')}" alt="" decoding="async"></button>`).join('');
+  $('moH').textContent = MO('h'); $('moSub').textContent = MO('sub'); $('moGo').textContent = MO('go'); $('moPrev').setAttribute('aria-label', MO('prev')); $('moNext').setAttribute('aria-label', MO('next'));
+  moThumbs();
   moPlace(); moShow(moI, first);
 }
 const moPlace = () => { const t = $('moThs'); if (innerWidth >= 900) $('moHead').append(t); else $('moGo').after(t); }; // миниатюры: на компьютере слева, на телефоне под кнопкой
@@ -8104,18 +8123,20 @@ function wireModels(){
   $('moIts').onclick = e => { const b = e.target.closest('.mo-it'); if (!b) return; const x = moL[moI].pieces.find(q => q.p.id === b.dataset.id); openProduct(b.dataset.id, x && x.c && x.c.name); };
   $('moGo').onclick = () => { const l = moL[moI]; if (l) nxOpenLookSheet(0, { photo:moUrl(l.f, 900), pieces:l.pieces }); };
   // листаем пальцем или мышкой: модель чуть едет за рукой; прокрутка страницы вниз работает как обычно
-  let d = null; const back = () => { d = null; fr.style.transition = 'transform .3s var(--e-out)'; fr.style.transform = ''; };
-  st.addEventListener('pointerdown', e => { if (e.button || e.target.closest('.mo-ar')) return; d = { x:e.clientX, y:e.clientY }; fr.style.transition = 'none'; });
+  let d = null; const back = () => { d = null; moHold = false; fr.style.transition = 'transform .3s var(--e-out)'; fr.style.transform = ''; };
+  st.addEventListener('pointerdown', e => { if (e.button || e.target.closest('.mo-ar')) return; d = { x:e.clientX, y:e.clientY }; moHold = true; fr.style.transition = 'none'; });
   addEventListener('pointermove', e => { if (d) fr.style.transform = `translateX(calc(-50% + ${((e.clientX - d.x) * .2).toFixed(1)}px))`; }, { passive:true });
   addEventListener('pointerup', e => { if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y; back(); if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) go(moI + (dx < 0 ? 1 : -1)); });
   addEventListener('pointercancel', () => { if (d) back(); });
-  new IntersectionObserver(es => { moSeen = es[es.length - 1].isIntersecting; if (!v.getAttribute('src') || v.ended) return; if (moSeen) v.play().catch(() => {}); else v.pause(); }, { threshold:.25 }).observe(st);
+  new IntersectionObserver(es => { moSeen = es[es.length - 1].intersectionRatio >= .5; if (!v.getAttribute('src') || v.ended) return; if (moSeen) v.play().catch(() => {}); else v.pause(); }, { threshold:[0, .5] }).observe(st);
   addEventListener('resize', moPlace);
   // сменили тему — тот же образ, но в светлой или тёмной студии
   let th = moTh(); new MutationObserver(() => {
     if (th === moTh()) return; th = moTh(); const l = moL[moI]; if (!l) return; const tok = ++moTok;
-    [...$('moThs').children].forEach((b, k) => { b.firstElementChild.src = moUrl(moL[k].f, 't'); });
-    v.pause(); v.classList.remove('on'); v.removeAttribute('src'); v.load(); moImgSet(l); $('mo').classList.remove('off'); moPlay(l, tok);
+    clearTimeout(moTm); moSort(moL); moI = moL.indexOf(l); moThumbs(); moMark(true);
+    v.pause(); v.classList.remove('on'); v.removeAttribute('src'); v.load();
+    const im = $('moImg'); im.style.transition = 'none'; im.style.opacity = 0; // старое фото прячем сразу, новое проявляется
+    moLoad(l).then(() => { if (tok !== moTok) return; moImgSet(l); void im.offsetWidth; im.style.transition = im.style.opacity = ''; $('mo').classList.remove('off'); moPlay(l, tok); moAuto(5000); });
   }).observe(document.documentElement, { attributes:true, attributeFilter:['data-theme'] });
 }
 
@@ -8310,7 +8331,7 @@ window.nxRender = function(force){ // перестраиваем только к
 window.nxInit = function(){
   texts(); wireOrbit(); wireModels(); wireFab(); rescan = revealSetup();
   document.querySelectorAll('[data-nxgo]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const g = a.dataset.nxgo;
-    if (g.startsWith('#')) nxScrollTo(document.querySelector(g));
+    if (g.startsWith('#')){ const go = () => nxScrollTo(document.querySelector(g)); if (_curScreen === 'home') go(); else { showScreen('home'); setTimeout(go, 80); } }
     else if (g === 'support'){ e.stopPropagation(); showScreen('profile'); setTimeout(() => { if (!document.body.classList.contains('sf-open')) toggleSupportMenu(); }, 60); } // меню WhatsApp/Telegram видно на экране профиля
     else if (g === 'cart' || g === 'favorites' || g === 'profile') showScreen(g);
     else if (g === 'offer') location.href = 'oferta.html';
