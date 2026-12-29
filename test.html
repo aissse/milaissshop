@@ -42,8 +42,8 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Playfair+Display:wght@600;700&family=Pacifico&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700;800&family=Forum&family=Archivo:wght@800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Playfair+Display:wght@600;700&family=Pacifico&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700;800&family=Forum&family=Archivo:wght@800;900&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet"></noscript>
 <style>
   /* палитра «графит / серебро / жёлтый» (светлая тема); тёмная — ниже в html[data-theme="dark"] */
   :root{
@@ -74,7 +74,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
     .grid{ grid-template-columns:repeat(4,1fr); }
     .hero-photo{ aspect-ratio:2.6/1; max-height:460px; }
   }
-  .display{ font-family:'Space Grotesk','Inter',sans-serif; }
+  .display{ font-family:'Inter',sans-serif; }
   .logo{ font-family:var(--logofont); font-size:32px; font-weight:800; text-align:center; color:var(--ink); letter-spacing:-.035em; }
   .logo .slash, .app-loader-logo .slash{ color:var(--orange); }
 
@@ -118,7 +118,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .hero-btn{ background:var(--orange); color:var(--on-orange); border:none; padding:9px 16px; border-radius:100px; font-size:12px; font-weight:700; cursor:pointer; }
 
   .section-head{ display:flex; align-items:baseline; justify-content:space-between; padding:0 20px; margin-bottom:12px; }
-  .section-head h3{ font-family:'Space Grotesk','Inter',sans-serif; font-size:17px; }
+  .section-head h3{ font-family:'Inter',sans-serif; font-size:17px; }
   .view-toggle{ display:flex; gap:6px; }
   .vt-btn{ width:28px; height:28px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:14px; cursor:pointer; color:var(--muted); border:1px solid var(--line); }
   .vt-btn.active{ background:var(--ink); color:var(--on-ink); border-color:var(--ink); }
@@ -144,13 +144,13 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   #detailPrice{ text-align:right; }
   .card .price{ display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px; }
   .card .price .old{ order:2; display:inline; margin:0; }
-  .disc-badge{ position:absolute; top:10px; left:10px; z-index:2; background:var(--orange); color:var(--on-orange); font-size:11px; font-weight:700; padding:4px 8px; border-radius:100px; font-family:'Space Grotesk','Inter',sans-serif; letter-spacing:.01em; }
+  .disc-badge{ position:absolute; top:10px; left:10px; z-index:2; background:var(--orange); color:var(--on-orange); font-size:11px; font-weight:700; padding:4px 8px; border-radius:100px; font-family:'Inter',sans-serif; letter-spacing:.01em; }
   .disc-line{ display:block; margin-top:4px; font-size:12px; font-weight:700; color:var(--ink); background:none; padding:0; white-space:nowrap; }
   .detail-body .p{ flex-shrink:0; }
-  .card .price{ font-family:'Space Grotesk','Inter',sans-serif; font-weight:700; font-size:15px; margin-top:auto; } /* цена всегда прижата к низу карточки — в одном ряду все цены на одной линии */
+  .card .price{ font-family:'Inter',sans-serif; font-weight:700; font-size:15px; margin-top:auto; } /* цена всегда прижата к низу карточки — в одном ряду все цены на одной линии */
 
   @keyframes cardFadeIn{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:translateY(0); } }
-  .grid .card{ animation: cardFadeIn .35s ease both; }
+  .grid .card:nth-child(-n+6){ animation:cardFadeIn .28s cubic-bezier(.22,1,.36,1) both; } .grid .card:nth-child(2){ animation-delay:.03s; } .grid .card:nth-child(3){ animation-delay:.06s; } .grid .card:nth-child(4){ animation-delay:.09s; } .grid .card:nth-child(5){ animation-delay:.12s; } .grid .card:nth-child(6){ animation-delay:.15s; }
   body.revisit .grid .card, body.revisit .cat-pills-row .cat-pill{ animation:none !important; }
 
   .cat-pills-row{ display:flex; align-items:center; gap:10px; padding:0 20px 20px; overflow-x:auto; scrollbar-width:none; }
@@ -183,14 +183,14 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .cat-pill.ny, .cat-pill-mini.ny, .cat-pill.ny.active, .cat-pill-mini.ny.active{
     position:relative; overflow:hidden; isolation:isolate; color:#fff; border-color:#F2C14E;
     background:linear-gradient(115deg, #7A0C1E 0%, #C8102E 28%, #E9B43C 50%, #C8102E 72%, #0E5A38 100%);
-    background-size:280% 100%; animation:nyShift 7s linear infinite, nyGlow 2.4s ease-in-out infinite;
+    background-size:280% 100%; 
   }
   .cat-pill.ny .label, .cat-pill-mini.ny .label{ color:#fff; text-shadow:0 1px 2px rgba(80,0,10,.45); position:relative; z-index:2; }
   .cat-pill.ny .icon, .cat-pill-mini.ny .icon, .cat-pill.ny.active .icon, .cat-pill-mini.ny.active .icon{ color:#FFF4D6 !important; position:relative; z-index:2; filter:drop-shadow(0 0 3px rgba(255,214,102,.8)); }
-  .cat-pill.ny .icon svg path.ny-star, .cat-pill-mini.ny .icon svg path.ny-star{ fill:#FFD54A !important; stroke:#FFD54A !important; transform-box:fill-box; transform-origin:center; animation:nyStar 1.8s ease-in-out infinite; }
+  .cat-pill.ny .icon svg path.ny-star, .cat-pill-mini.ny .icon svg path.ny-star{ fill:#FFD54A !important; stroke:#FFD54A !important; transform-box:fill-box; transform-origin:center;  }
   /* блик, пробегающий по кнопке */
   .cat-pill.ny::after, .cat-pill-mini.ny::after{ content:''; position:absolute; inset:0; z-index:1; pointer-events:none;
-    background:linear-gradient(105deg, transparent 35%, rgba(255,255,255,.6) 50%, transparent 65%); transform:translateX(-130%); animation:nyShine 3.4s ease-in-out infinite; }
+    background:linear-gradient(105deg, transparent 35%, rgba(255,255,255,.6) 50%, transparent 65%); transform:translateX(-130%);  }
   /* мерцающие искры */
   .cat-pill.ny::before, .cat-pill-mini.ny::before{ content:''; position:absolute; inset:0; z-index:1; pointer-events:none;
     background:
@@ -199,7 +199,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
       radial-gradient(circle at 62% 78%, #fff 0 1px, transparent 1.6px),
       radial-gradient(circle at 32% 80%, #FFE9A8 0 .9px, transparent 1.5px),
       radial-gradient(circle at 90% 62%, #fff 0 .9px, transparent 1.5px);
-    animation:nyTwinkle 1.9s ease-in-out infinite alternate; }
+    }
   @keyframes nyShift{ to{ background-position:280% 0; } }
   @keyframes nyGlow{ 0%,100%{ box-shadow:0 0 0 1px rgba(242,193,78,.55), 0 3px 12px rgba(200,16,46,.30); } 50%{ box-shadow:0 0 0 1px rgba(242,193,78,.95), 0 4px 20px rgba(233,180,60,.55); } }
   @keyframes nyShine{ 0%,55%{ transform:translateX(-130%); } 85%,100%{ transform:translateX(130%); } }
@@ -232,8 +232,8 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
 
   .detail-body{ padding:0 20px; }
   .detail-body .rowtop{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
-  .detail-body h2{ font-family:'Space Grotesk','Inter',sans-serif; font-size:21px; line-height:1.3; }
-  .detail-body .p{ font-family:'Space Grotesk','Inter',sans-serif; font-size:22px; font-weight:700; white-space:nowrap; }
+  .detail-body h2{ font-family:'Inter',sans-serif; font-size:21px; line-height:1.3; }
+  .detail-body .p{ font-family:'Inter',sans-serif; font-size:22px; font-weight:700; white-space:nowrap; }
   .rating{ font-size:12px; color:var(--muted); margin-top:6px; }
   .rating .rlink{ color:var(--ink); font-weight:700; text-decoration:underline; cursor:pointer; }
   .stock-note{ font-size:12px; margin-top:6px; font-weight:600; }
@@ -394,7 +394,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .trk-item + .trk-item{ border-top:1px dashed var(--line); padding-top:12px; }
   .trk-img{ width:64px; height:64px; border-radius:16px; border:1.5px solid var(--line); background:var(--stone) center/cover no-repeat; display:flex; align-items:center; justify-content:center; font-size:28px; flex-shrink:0; }
   .trk-info{ flex:1; min-width:0; }
-  .trk-name{ font-family:'Space Grotesk','Inter',sans-serif; font-weight:700; font-size:15px; line-height:1.25; margin-bottom:8px; }
+  .trk-name{ font-family:'Inter',sans-serif; font-weight:700; font-size:15px; line-height:1.25; margin-bottom:8px; }
   .trk-chips{ display:flex; flex-wrap:wrap; gap:6px; }
   .trk-chips span{ font-size:12px; font-weight:700; padding:5px 10px; border-radius:100px; background:var(--stone); color:var(--on-stone, var(--ink)); }
   .trk-chips span.pr{ background:rgba(47,91,234,.12); color:var(--trk-blue); }
@@ -431,20 +431,20 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .orders-chev{ font-size:16px; color:var(--muted); transition:transform .5s cubic-bezier(.32,.72,0,1); }
   .orders-chev.closed{ transform:rotate(-90deg); }
   /* шрифт заголовков вкладок в профиле (лого и остальной текст не меняются) */
-  #profile .orders-toggle h2{ font-family:'Forum','Inter',serif; font-weight:400; font-synthesis:none; letter-spacing:.01em; }
+  #profile .orders-toggle h2{ font-family:'Inter',sans-serif; font-weight:600; letter-spacing:-.01em; }
   .orders-collapse{ display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows .65s cubic-bezier(.32,.72,0,1), opacity .5s ease; }
   .orders-collapse.open{ grid-template-rows:1fr; opacity:1; }
   .orders-collapse > div{ overflow:hidden; min-height:0; }
   .cart-title.orders-toggle{ transition:border-color .4s ease; }
   .cart-title.orders-toggle.is-open{ border-bottom-color:transparent; }
-  .cart-title h2{ font-family:'Space Grotesk','Inter',sans-serif; font-size:21px; }
+  .cart-title h2{ font-family:'Inter',sans-serif; font-size:21px; }
   .cart-list{ padding:10px 20px; display:flex; flex-direction:column; gap:12px; }
   .cart-item{ display:flex; gap:12px; border:1px solid var(--line); border-radius:16px; padding:12px; }
   .cart-item .thumb{ width:56px; height:56px; border-radius:12px; background:var(--stone); display:flex; align-items:center; justify-content:center; font-size:26px; flex-shrink:0; background-size:cover; background-position:center; }
   .cart-item .meta{ flex:1; }
   .cart-item .meta .name{ font-size:13px; font-weight:600; }
   .cart-item .meta .opts{ font-size:11px; color:var(--muted); margin:2px 0 6px; }
-  .cart-item .meta .price{ font-family:'Space Grotesk','Inter',sans-serif; font-weight:700; font-size:14px; }
+  .cart-item .meta .price{ font-family:'Inter',sans-serif; font-weight:700; font-size:14px; }
   .cart-item.is-oos{ border-color:var(--err-border, #c0392b); }
   .cart-item.is-oos .thumb{ opacity:.5; }
   .cart-oos{ color:var(--err-text, #c0392b); font-size:12px; font-weight:700; margin-top:4px; }
@@ -462,7 +462,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
 
   .cart-summary{ padding:16px 20px 4px; }
   .sum-row{ display:flex; justify-content:space-between; font-size:13px; margin-bottom:8px; color:var(--text-soft); }
-  .sum-row.total{ font-family:'Space Grotesk','Inter',sans-serif; font-size:17px; font-weight:700; color:var(--ink); }
+  .sum-row.total{ font-family:'Inter',sans-serif; font-size:17px; font-weight:700; color:var(--ink); }
   .checkout-btn{ width:calc(100% - 40px); margin:14px 20px 24px; background:var(--orange); color:var(--on-orange); border:none; border-radius:16px; padding:16px; font-weight:700; font-size:15px; cursor:pointer; transition:transform .15s ease, opacity .15s ease; }
   .checkout-btn:active{ transform:scale(0.97); opacity:.9; }
   .checkout-btn:disabled{ opacity:.7; cursor:default; display:flex; align-items:center; justify-content:center; gap:8px; }
@@ -474,8 +474,8 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   #netBanner{ position:fixed; left:16px; right:16px; top:calc(env(safe-area-inset-top,0px) + 12px); z-index:900; display:flex; align-items:center; justify-content:space-between; gap:12px; background:var(--ink); color:var(--on-ink); padding:12px 14px 12px 18px; border-radius:18px; font-size:13px; font-weight:600; box-shadow:0 12px 30px -10px rgba(0,0,0,.4); }
   #netBanner button{ background:var(--orange); color:var(--on-orange); border:0; border-radius:100px; padding:8px 16px; font-size:13px; font-weight:700; cursor:pointer; }
   #avatarGrid > .hint, #tgAvatarGrid > .hint{ grid-column:1 / -1; text-align:center; }
-  .toast{ position:fixed; left:50%; bottom:110px; transform:translateX(-50%) translateY(20px); background:var(--ink); color:var(--on-ink); padding:12px 20px; border-radius:100px; font-size:13px; font-weight:600; opacity:0; transition:all .25s; z-index:200; white-space:normal; width:max-content; max-width:calc(100vw - 40px); text-align:center; line-height:1.35; }
-  body:has(#detail.active) .toast{ bottom:auto; top:calc(84px + env(safe-area-inset-top)); transform:translateX(-50%) translateY(-20px); }
+  .toast{ position:fixed; left:50%; bottom:110px; transform:translateX(-50%) translateY(12px); background:var(--ink); color:var(--on-ink); padding:12px 20px; border-radius:100px; font-size:13px; font-weight:600; opacity:0; transition:opacity .22s var(--e-out), transform .22s var(--e-out); z-index:200; pointer-events:none; white-space:normal; width:max-content; max-width:calc(100vw - 40px); text-align:center; line-height:1.35; }
+  body:has(#detail.active) .toast{ bottom:auto; top:calc(84px + env(safe-area-inset-top)); transform:translateX(-50%) translateY(-12px); }
   body:has(#detail.active) .toast.show{ transform:translateX(-50%) translateY(0); }
   .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
 
@@ -520,7 +520,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .reviews-list{ padding:0 20px 20px; }
   .review-item{ border-bottom:1px solid var(--line); padding:14px 0; font-size:13px; line-height:1.5; }
   .reviews-summary-head{ display:flex; align-items:baseline; gap:8px; padding:6px 0 16px; }
-  .rs-avg{ font-family:'Space Grotesk','Inter',sans-serif; font-size:26px; font-weight:700; }
+  .rs-avg{ font-family:'Inter',sans-serif; font-size:26px; font-weight:700; }
   .rs-sub{ font-size:12px; color:var(--muted); }
   .rev-top{ display:flex; align-items:center; gap:10px; margin-bottom:8px; }
   .rev-avatar{ width:36px; height:36px; border-radius:50%; background:var(--stone); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; flex-shrink:0; }
@@ -641,11 +641,11 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .hero-photo-text .tag{ display:inline-block; font-size:10px; color:var(--on-orange); background:var(--orange); font-weight:800; letter-spacing:.1em; text-transform:uppercase; padding:5px 10px; border-radius:6px; }
   .hero-slide .hero-btn{ background:#fff; color:#121212; padding:11px 18px; display:inline-flex; align-items:center; gap:8px; }
   .hero-slide .hero-btn::after{ content:'→'; font-size:14px; }
-  .hero-photo-text h2{ font-family:'Space Grotesk','Inter',sans-serif; font-size:20px; margin:6px 0 12px; line-height:1.25; }
+  .hero-photo-text h2{ font-family:'Inter',sans-serif; font-size:20px; margin:6px 0 12px; line-height:1.25; }
 
   .rating-summary{ text-align:center; padding:10px 20px 30px; }
   .rating-summary .stars-big{ color:var(--star); font-size:20px; letter-spacing:2px; }
-  .rating-summary .rs-num{ font-family:'Space Grotesk','Inter',sans-serif; font-weight:700; font-size:18px; margin-left:6px; }
+  .rating-summary .rs-num{ font-family:'Inter',sans-serif; font-weight:700; font-size:18px; margin-left:6px; }
   .rating-summary .rs-count{ font-size:12px; color:var(--muted); margin-top:4px; }
 
   .newsletter-block{ background:var(--stone); margin:0 20px 30px; border-radius:18px; padding:26px 20px; text-align:center; }
@@ -870,7 +870,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .bell-btn{ margin-left:auto; position:relative; flex-shrink:0; width:46px; height:46px; border-radius:50%; display:grid; place-items:center; background:var(--stone); border:1px solid var(--line); color:var(--ink); text-decoration:none; transition:transform .35s cubic-bezier(.22,1,.36,1), background .3s; -webkit-tap-highlight-color:transparent; }
   .bell-btn:active{ transform:scale(.92); }
   .bell-btn svg{ width:22px; height:22px; overflow:visible; }
-  .bell-btn .bell-body, .bell-btn .bell-clap{ transform-box:view-box; transform-origin:12px 3px; animation:bellRing 4.5s cubic-bezier(.36,.07,.19,.97) infinite; }
+  .bell-btn .bell-body, .bell-btn .bell-clap{ transform-box:view-box; transform-origin:12px 3px; animation:bellRing 4.5s cubic-bezier(.36,.07,.19,.97) 1; }
   .bell-btn .bell-clap{ animation-name:bellClap; }
   .bell-btn::after{ content:''; position:absolute; top:9px; right:10px; width:9px; height:9px; border-radius:50%; background:var(--accent-strong); border:2px solid var(--stone); }
   .bell-btn.on::after{ background:#1f9d6b; }
@@ -1038,7 +1038,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .hero-slide.fit img{ object-fit:cover; }
   .hero-photo-text{ display:flex; flex-direction:column; align-items:center; gap:14px; text-align:center; padding:0 24px calc(11vh + 18px); }
   .hero-photo-text .tag{ background:none; padding:0; border-radius:0; font-size:11px; font-weight:600; letter-spacing:.34em; text-transform:uppercase; opacity:.92; text-shadow:0 1px 10px rgba(0,0,0,.35); }
-  .hero-photo-text h2{ font-family:var(--hero-font,'Playfair Display','Cormorant Garamond',serif); font-weight:600; font-size:clamp(28px,8.6vw,46px); line-height:1.12; letter-spacing:-.01em; margin:0; max-width:15em; text-shadow:0 2px 22px rgba(0,0,0,.35); }
+  .hero-photo-text h2{ font-family:var(--hero-font,'Inter',sans-serif); font-weight:600; font-size:clamp(28px,8.6vw,46px); line-height:1.12; letter-spacing:-.01em; margin:0; max-width:15em; text-shadow:0 2px 22px rgba(0,0,0,.35); }
   .hero-slide .hero-btn{ background:rgba(255,255,255,.08); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); color:#fff; border:1px solid rgba(255,255,255,.9); border-radius:12px; padding:13px 32px; font-size:12px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; margin-top:4px; transition:background-color .2s ease, transform .15s ease; }
   .hero-slide .hero-btn::after{ content:none; }
   .hero-slide .hero-btn:active{ background:rgba(255,255,255,.22); transform:scale(.97); }
@@ -1073,7 +1073,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .hero-slide.def img{ object-position:74% 28%; }
   @media (max-width:767px){ .hero-slide.def::after{ background:linear-gradient(to right, rgba(8,8,8,.92) 0, rgba(8,8,8,.7) 12%, rgba(8,8,8,0) 30%), linear-gradient(to bottom, rgba(0,0,0,.55), rgba(0,0,0,.18) 90px, rgba(0,0,0,0) 190px), linear-gradient(to top, rgba(0,0,0,.7), rgba(0,0,0,.25) 45%, rgba(0,0,0,.12) 100%); } }
   @media (min-width:768px){ .hero-slide.def img{ object-position:50% 10%; } }
-  .hero-slide.def .hero-photo-text h2{ font-family:var(--hero-font,'Playfair Display','Cormorant Garamond',serif); font-style:italic; font-weight:400; color:#f3e8d6; letter-spacing:0; line-height:1.18; font-size:clamp(26px,7.4vw,44px); max-width:14em; }
+  .hero-slide.def .hero-photo-text h2{ font-family:var(--hero-font,'Inter',sans-serif); font-style:italic; font-weight:400; color:#f3e8d6; letter-spacing:0; line-height:1.18; font-size:clamp(26px,7.4vw,44px); max-width:14em; }
   .hero-slide.def .hero-photo-text .tag{ color:#e6d6bb; }
   .hero-feats{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px 20px; margin:2px 0 4px; color:#f3e8d6; font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; text-shadow:0 1px 10px rgba(0,0,0,.5); }
   .hero-feats span{ display:inline-flex; align-items:center; gap:7px; }
@@ -1151,16 +1151,17 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   html:not([data-theme="dark"]) .offer-note a, html:not([data-theme="dark"]) .review-btn, html:not([data-theme="dark"]) .phone-pill-ico{ color:var(--ink); text-decoration-color:var(--orange); }
   html:not([data-theme="dark"]) .navitem{ color:rgba(20,16,14,.72); }
   html:not([data-theme="dark"]) .navitem.active, html:not([data-theme="dark"]) .navitem.peek{ color:#141010; }
-  .nx-display{ font-family:'Archivo','Inter',sans-serif; font-weight:900; letter-spacing:-.02em; line-height:.95; text-transform:uppercase; }
-  .nx-h2{ font-family:'Archivo','Inter',sans-serif; font-weight:800; letter-spacing:-.02em; font-size:clamp(28px,4.2vw,46px); line-height:1.02; color:var(--ink); margin:0; }
+  .nx-display{ font-family:'Inter',sans-serif; font-weight:700; letter-spacing:-.025em; line-height:1.1; }
+  .nx-h2{ font-family:'Inter',sans-serif; font-weight:700; letter-spacing:-.025em; font-size:28px; line-height:1.1; color:var(--ink); margin:0; }
+  @media (min-width:900px){ .nx-h2{ font-size:40px; } }
   .nx-eyebrow{ font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--orange); margin-bottom:10px; }
   .nx-sub{ color:var(--muted); font-size:14px; line-height:1.55; margin-top:10px; max-width:520px; }
   .nx-sec{ padding:56px 20px 8px; max-width:1240px; margin:0 auto; }
   .nx-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:26px; }
   .nx-link{ font-size:13px; font-weight:700; color:var(--ink); text-decoration:none; border-bottom:1.5px solid currentColor; padding-bottom:2px; white-space:nowrap; cursor:pointer; background:none; border-top:0; border-left:0; border-right:0; font-family:inherit; }
-  .nx-reveal{ opacity:0; transform:translateY(34px); filter:blur(8px); transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1), filter .9s ease; }
-  .nx-reveal.in{ opacity:1; transform:none; filter:none; }
-  @media (prefers-reduced-motion:reduce){ .nx-reveal{ opacity:1; transform:none; filter:none; transition:none; } }
+  .nx-reveal{ opacity:0; transform:translateY(16px); transition:opacity .5s var(--e-out), transform .5s var(--e-out); }
+  .nx-reveal.in{ opacity:1; transform:none; }
+  @media (prefers-reduced-motion:reduce){ .nx-reveal{ opacity:1; transform:none; transition:none; } }
   /* меню по центру шапки (ПК) */
   .nx-nav{ display:none; }
   @media (min-width:900px){
@@ -1187,7 +1188,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .nx-title span.out{ transform:translateY(-105%); opacity:0; position:absolute; inset:0 auto auto 0; }
   .nx-title span.pre{ transform:translateY(105%); opacity:0; }
   .nx-meta{ color:var(--muted); font-size:13px; margin-top:8px; min-height:18px; }
-  .nx-price{ font-family:'Space Grotesk','Inter',sans-serif; font-weight:700; font-size:20px; color:var(--ink); margin:10px 0 12px; }
+  .nx-price{ font-family:'Inter',sans-serif; font-weight:700; font-size:20px; color:var(--ink); margin:10px 0 12px; }
   .nx-price s{ color:var(--muted); font-size:14px; margin-left:8px; font-weight:500; }
   .nx-orbit{ position:relative; order:1; height:min(62vh, 520px); height:min(62svh, 520px); touch-action:pan-y; cursor:grab; user-select:none; -webkit-user-select:none; }
   @media (max-width:767px){ .nx-hero{ align-content:start; padding-bottom:calc(96px + env(safe-area-inset-bottom)); } .nx-orbit{ height:min(52vh, 440px); height:min(52svh, 440px); } }
@@ -1237,46 +1238,59 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
     .nx-item{ width:clamp(220px,22vw,340px); }
   }
 
-  /* ===== ГОТОВЫЕ ОБРАЗЫ НА МОДЕЛЯХ (вместо орбиты) ===== */
+  /* ===== ПЕРВЫЙ ЭКРАН «ВЫХОД НА СВЕТ»: тёмная сцена, образы на моделях; цвета сцены одинаковы в обеих темах ===== */
+  :root{ --e-out:cubic-bezier(.22,1,.36,1); --e-in:cubic-bezier(.4,0,1,1); }
   .mo{ display:none; }
   .nx-hero.mod > *:not(.mo){ display:none !important; }
-  .nx-hero.mod{ display:block; min-height:0; }
-  @media (max-width:899px){ .nx-hero.mod{ padding-bottom:26px; } }
-  .nx-hero.mod .mo{ display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
-  .mo-head h1{ font-size:clamp(26px,7.4vw,34px); color:var(--ink); margin:0; }
-  .mo-head p, .mo-ths{ display:none; }
-  .mo-stage{ position:relative; border-radius:26px; overflow:hidden; background:#E9E0D2; height:min(100vh - 344px,560px); height:min(100svh - 344px,560px); min-height:440px; }
-  .mo-track{ display:flex; height:100%; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain; cursor:grab; }
-  .mo-track::-webkit-scrollbar{ display:none; }
-  .mo-track.drag{ scroll-snap-type:none; cursor:grabbing; }
-  .mo-sl{ flex:0 0 100%; height:100%; scroll-snap-align:center; scroll-snap-stop:always; }
-  .mo-sl img{ width:100%; height:100%; object-fit:cover; object-position:50% 54%; display:block; -webkit-user-drag:none; user-select:none; pointer-events:none; }
-  .mo-tag{ position:absolute; left:14px; top:14px; z-index:2; color:#17110F; background:rgba(255,255,255,.82); border-radius:14px; padding:5px 11px; font:700 13px 'Space Grotesk','Inter',sans-serif; pointer-events:none; }
-  .mo-ar{ position:absolute; top:50%; z-index:2; width:44px; height:44px; margin-top:-22px; border:0; border-radius:50%; background:rgba(255,255,255,.82); color:#17110F; display:grid; place-items:center; cursor:pointer; }
-  .mo-ar svg{ width:17px; height:17px; } .mo-ar.l{ left:10px; } .mo-ar.r{ right:10px; } .mo-ar.l svg{ transform:scaleX(-1); }
-  .mo-bar{ position:absolute; left:16px; right:16px; bottom:12px; z-index:2; display:flex; gap:5px; pointer-events:none; }
-  .mo-bar i{ flex:1; height:3px; border-radius:2px; background:rgba(23,17,15,.18); transition:background .3s; } .mo-bar i.on{ background:#6A1626; }
-  .mo-side{ min-width:0; display:flex; flex-direction:column; }
-  .mo-nm{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; } .mo-nm b{ font-size:19px; font-weight:800; color:var(--ink); } .mo-nm span{ font:700 18px 'Space Grotesk','Inter',sans-serif; color:var(--ink); white-space:nowrap; }
-  .mo-go{ width:100%; min-height:52px; margin:10px 0 6px; border:0; border-radius:26px; background:var(--ink); color:var(--bg); font:700 15px 'Inter',sans-serif; cursor:pointer; }
-  .mo-it{ display:grid; grid-template-columns:52px minmax(0,1fr) auto; gap:12px; align-items:center; width:100%; padding:9px 0; border:0; border-bottom:1px solid var(--line); background:none; color:var(--ink); font:600 14px/1.3 'Inter',sans-serif; text-align:left; cursor:pointer; }
-  .mo-it:last-child{ border-bottom:0; }
-  .mo-it > i{ display:block; width:52px; height:52px; border-radius:12px; overflow:hidden; background:var(--stone); } .mo-it img{ width:100%; height:100%; object-fit:cover; display:block; }
-  .mo-it > span{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; } .mo-it > b{ font:700 14px 'Space Grotesk','Inter',sans-serif; white-space:nowrap; }
-  .mo-note{ margin:8px 0 0; font-size:11.5px; line-height:1.4; color:var(--muted); }
-  .mo.sw .mo-nm, .mo.sw .mo-its{ animation:moSw .35s ease; } @keyframes moSw{ from{ opacity:.15; transform:translateY(6px); } }
+  .nx-hero.mod{ display:block; height:auto; min-height:0; max-height:none; max-width:none; background:#0E0E10; }
+  .nx-hero.mod .mo{ --bg:#0E0E10; --surface:#18181B; --stone:#232327; --line:#323238; --ink:#F4F1EC; --muted:#A19D98; --text-soft:#D0CCC6; display:grid; grid-template-columns:minmax(0,1fr); color:var(--ink); }
+  .mo-head{ grid-area:1/1; align-self:start; z-index:3; padding:12px 16px; pointer-events:none; }
+  .mo-head h1{ font-size:17px; font-weight:600; letter-spacing:-.01em; line-height:1.2; color:var(--ink); margin:0; }
+  .mo-head p{ display:none; }
+  .mo-stage{ grid-area:1/1; position:relative; overflow:hidden; background:#0E0E10; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+  .mo-fr{ position:absolute; top:0; bottom:0; left:50%; aspect-ratio:3/4; transform:translateX(-50%); overflow:hidden; }
+  .mo-fr img, .mo-fr video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; -webkit-user-drag:none; transition:opacity .42s var(--e-out); }
+  .mo-fr video{ opacity:0; transition:opacity .25s linear; } .mo-fr video.on{ opacity:1; }
+  .mo-fr::after{ content:''; position:absolute; inset:-2px; background:linear-gradient(90deg,#0E0E10 1%,rgba(14,14,16,0) 14%,rgba(14,14,16,0) 86%,#0E0E10 99%),linear-gradient(#0E0E10 1%,rgba(14,14,16,0) 8%,rgba(14,14,16,0) 95%,#0E0E10 99%); pointer-events:none; } /* края кадра тают в фоне на любом экране */
+  .mo-dk{ position:absolute; left:-2px; right:-2px; top:-2px; height:250%; background:linear-gradient(rgba(14,14,16,0) 42%, rgba(14,14,16,.95) 60%); pointer-events:none; }
+  .mo.lit .mo-dk{ animation:moLit .9s cubic-bezier(.45,.05,.3,1) both; } .mo.lit.first .mo-dk{ animation-duration:1.6s; }
+  @keyframes moLit{ from{ transform:translateY(-60%); } to{ transform:none; } }
+  .mo.off .mo-fr img, .mo.off .mo-fr video, .mo.off .mo-nm, .mo.off .mo-its, .mo.off .mo-tee{ opacity:0; transition:opacity .18s var(--e-in); }
+  .mo.lit .mo-nm > *, .mo.lit .mo-it, .mo.lit .mo-tee{ animation:moUp .24s var(--e-out) both; animation-delay:calc(.2s + var(--k,0) * .04s); }
+  @keyframes moUp{ from{ opacity:0; transform:translateY(8px); } }
+  .mo-tag{ position:absolute; right:16px; top:13px; z-index:3; color:#D0CCC6; font-size:13px; font-weight:500; line-height:1.4; font-variant-numeric:tabular-nums; pointer-events:none; }
+  .mo-ar{ position:absolute; top:50%; z-index:3; width:40px; height:40px; margin-top:-20px; border:0; border-radius:50%; background:rgba(244,241,236,.12); color:#F4F1EC; display:grid; place-items:center; cursor:pointer; transition:background-color .2s, scale .18s var(--e-out); }
+  .mo-ar::after{ content:''; position:absolute; inset:-4px; }
+  .mo-ar svg{ width:16px; height:16px; transition:translate .18s var(--e-out); } .mo-ar.l{ left:12px; } .mo-ar.r{ right:12px; } .mo-ar.l svg{ transform:scaleX(-1); }
+  .mo-side{ min-width:0; padding:12px 16px 0; display:flex; flex-direction:column; }
+  .mo-nm{ min-height:44px; display:flex; align-items:center; justify-content:space-between; gap:12px; } .mo-nm b{ font-size:19px; font-weight:600; letter-spacing:-.015em; line-height:1.2; } .mo-nm span{ font-size:20px; font-weight:700; letter-spacing:-.02em; white-space:nowrap; font-variant-numeric:tabular-nums lining-nums; }
+  .mo-go{ width:100%; min-height:52px; margin:12px 0; border:0; border-radius:26px; background:#F4F1EC; color:#0E0E10; font:600 16px 'Inter',sans-serif; cursor:pointer; }
+  .mo-ths{ display:flex; gap:8px; margin:4px -16px 0; padding:0 16px 4px; overflow-x:auto; scrollbar-width:none; overscroll-behavior-x:contain; } .mo-ths::-webkit-scrollbar{ display:none; }
+  .mo-ths button{ flex:none; padding:0; width:48px; height:60px; border-radius:10px; overflow:hidden; border:0; background:#18181B; cursor:pointer; opacity:.55; transition:opacity .2s, box-shadow .2s, scale .1s; } .mo-ths button.on{ opacity:1; box-shadow:0 0 0 1.5px #0E0E10, 0 0 0 3px #F4F1EC; }
+  .mo-ths{ padding-top:4px; } .mo-ths img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .mo-its{ margin-top:12px; display:grid; gap:8px; }
+  .mo-it{ display:grid; grid-template-columns:52px minmax(0,1fr) auto; gap:12px; align-items:center; width:100%; padding:8px 14px 8px 8px; border:1px solid var(--line); border-radius:14px; background:var(--surface); color:var(--ink); font:500 14px/1.35 'Inter',sans-serif; text-align:left; cursor:pointer; transition:scale .18s var(--e-out), border-color .2s; }
+  .mo-it > i{ display:block; width:52px; height:52px; border-radius:9px; overflow:hidden; background:var(--stone); } .mo-it img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .mo-it > span{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; } .mo-it > b{ font-weight:700; font-size:14px; letter-spacing:-.01em; white-space:nowrap; font-variant-numeric:tabular-nums lining-nums; }
+  .mo-tee, .mo-note{ margin:10px 0 0; font-size:12px; line-height:1.4; color:var(--muted); } .mo-tee{ color:#D0CCC6; } .mo-tee:empty{ display:none; } .mo-tee + .mo-note{ margin-top:4px; }
+  @media (max-width:899px){
+    .nx-hero.mod{ padding:calc(97px + env(safe-area-inset-top)) 0 24px; }
+    .mo-stage{ height:clamp(240px, calc(100vh - 312px), 560px); height:clamp(240px, calc(100svh - 312px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 560px); }
+    .site-header:not(.solid){ background:var(--bg) !important; }
+  }
+  @media (min-width:900px){
+    .nx-hero.mod{ background:var(--bg); padding:calc(76px + env(safe-area-inset-top)) 24px 0; }
+    .nx-hero.mod .mo{ max-width:1320px; margin:0 auto; height:min(calc(100vh - 100px), 720px); height:min(calc(100svh - 100px), 720px); min-height:560px; padding:0 32px; border-radius:26px; background:#0E0E10; grid-template-columns:280px minmax(0,1fr) 360px; gap:32px; align-items:center; overflow:hidden; }
+    .mo-head{ grid-area:auto; align-self:center; padding:0; pointer-events:auto; } .mo-head h1{ font-size:40px; letter-spacing:-.03em; line-height:1.05; } .mo-head p{ display:block; color:#D0CCC6; font-size:16px; line-height:1.5; margin:14px 0 24px; }
+    .mo-stage{ grid-area:auto; height:100%; } .mo-side{ padding:0; }
+    .mo-ths{ display:grid; grid-template-columns:repeat(4,58px); gap:10px; margin:0; padding:3px; overflow:visible; } .mo-ths button{ width:58px; height:74px; }
+    .mo-nm{ min-height:0; flex-direction:column; align-items:flex-start; gap:6px; } .mo-nm b{ font-size:26px; } .mo-nm span{ font-size:24px; } .mo-go{ margin:16px 0 8px; }
+  }
+  @media (hover:hover){ .mo-ar:hover{ background:rgba(244,241,236,.22); } .mo-ar.r:hover svg{ translate:4px 0; } .mo-ar.l:hover svg{ translate:-4px 0; } .mo-ths button:hover{ opacity:1; } .mo-it:hover{ border-color:#55555C; } }
+  @media (prefers-reduced-motion: reduce){ .mo .mo-dk, .mo .mo-nm > *, .mo .mo-it, .mo .mo-tee{ animation:none !important; } }
   .nx-ls-sz button.pre{ position:relative; border-color:color-mix(in srgb, var(--accent-strong, #E07A2E) 55%, transparent); }
   .nx-ls-sz button.pre::after{ content:''; position:absolute; top:3px; right:5px; width:6px; height:6px; border-radius:50%; background:var(--accent-strong, #E07A2E); }
   .nx-ls-leg{ font-size:12px; color:var(--muted); margin:10px 0 2px; } .nx-ls-leg i{ display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--accent-strong, #E07A2E); margin-right:5px; vertical-align:1px; }
-  @media (min-width:900px){
-    .nx-hero.mod .mo{ grid-template-columns:minmax(230px,.85fr) auto minmax(300px,1fr); gap:44px; align-items:center; }
-    .mo-head h1{ font-size:clamp(34px,3.5vw,52px); } .mo-head p{ display:block; color:var(--muted); font-size:15px; line-height:1.55; margin:16px 0 22px; max-width:30ch; }
-    .mo-ths{ display:grid; grid-template-columns:repeat(4,58px); gap:8px; } .mo-ths button{ padding:0; width:58px; height:74px; border-radius:12px; overflow:hidden; border:2px solid transparent; background:#E9E0D2; cursor:pointer; } .mo-ths button.on{ border-color:var(--burgundy, #6A1626); }
-    .mo-ths img{ width:100%; height:100%; object-fit:cover; object-position:50% 12%; transform:scale(1.5); transform-origin:50% 12%; display:block; }
-    .mo-stage{ height:min(calc(100vh - 150px), 780px); min-height:520px; aspect-ratio:2/3; }
-    .mo-nm b{ font-size:26px; } .mo-side .mo-go{ order:3; margin:16px 0 0; } .mo-note{ order:4; } .mo-its{ margin-top:12px; }
-  }
-  @media (prefers-reduced-motion: reduce){ .mo.sw .mo-nm, .mo.sw .mo-its{ animation:none; } }
 
   /* ===== переключатель темы «Затмение»: солнце закрывается луной, свет на всём сайте гаснет и загорается ===== */
   @media (max-width:339px){ .site-header .logo{ font-size:18px; } .site-header .sh-btn:not(.sh-lang){ width:30px !important; } .site-header .sh-lang{ padding:0 6px; } }
@@ -1305,60 +1319,13 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .nx-cat:active .nx-arrow{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
 
   /* ===== 3. ОБРАЗЫ ===== */
-  .nx-look > *{ min-width:0; } /* колонки могут сжиматься — иначе подписи шагов раздвигают блок за экран телефона */
-  .nx-look{ display:grid; grid-template-columns:1fr; gap:22px; border-top:1px solid var(--line); padding-top:34px; }
-  @media (min-width:900px){ .nx-look{ grid-template-columns:1fr 340px; gap:0; } .nx-look-side{ border-left:1px solid var(--line); padding-left:26px; } }
-  .nx-stage{ position:relative; height:min(66vh, 560px); height:min(66svh, 560px); overflow:visible; touch-action:pan-y; cursor:grab; user-select:none; -webkit-user-select:none; }
-  .nx-stage.drag{ cursor:grabbing; }
-  .nx-stage.drag .nx-fig{ transition:none; }
   /* без «граней»: лукбук и орбита уходят до краёв экрана, а не обрезаются рамкой блока */
   #home{ overflow-x:clip; background:var(--bg); } /* фон на всю ширину — товары орбиты за краями блока смешиваются с тем же фоном */
-  @media (max-width:899px){ .nx-stage{ margin-left:calc(50% - 50vw); margin-right:calc(50% - 50vw); } }
-  @media (min-width:900px){ .nx-stage{ clip-path:inset(-40px 0 -40px -100vw); } }
-  .nx-fig{ position:absolute; bottom:0; left:50%; width:min(46%, 300px); height:92%; transition:transform .8s cubic-bezier(.65,0,.3,1), filter .8s ease, opacity .8s ease; cursor:pointer; }
-  .nx-fig img{ width:100%; height:100%; object-fit:contain; object-position:bottom; }
-  html:not([data-theme="dark"]) .nx-fig img.blend{ mix-blend-mode:multiply; }
-  html:not([data-theme="dark"]) .nx-figin > img:not(.blend){ mix-blend-mode:multiply; } /* светлый фон фото модели сливается с фоном сайта */
-  .nx-figin{ position:relative; width:100%; height:100%; }
-  .nx-pin{ position:absolute; transform:translate(-11px,-50%); /* центр кружка — ровно в точке, подпись справа */ border:0; background:none; padding:0; cursor:pointer; display:flex; align-items:center; gap:6px; z-index:2; opacity:0; transition:opacity .4s ease .5s; }
-  .nx-fig[style*="scale(1)"] .nx-pin{ opacity:1; }
-  .nx-pin b{ width:22px; height:22px; border-radius:50%; background:#fff; color:#151112; font-size:11px; font-weight:800; display:grid; place-items:center; box-shadow:0 0 0 5px rgba(255,255,255,.35), 0 4px 12px rgba(0,0,0,.25); }
-  .nx-pin span{ font-size:11px; font-weight:700; color:var(--ink); background:var(--bg); padding:4px 8px; border-radius:12px; white-space:nowrap; opacity:0; transform:translateX(-4px); transition:opacity .25s, transform .25s; pointer-events:none; }
-  .nx-pin:hover span, .nx-pin:focus span{ opacity:1; transform:none; }
   .nx-shot img.nx-real{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-  .nx-ctrl{ display:flex; align-items:center; gap:14px; margin-top:16px; }
-  .nx-cbtn{ width:36px; height:36px; border-radius:50%; border:1px solid var(--line); background:transparent; color:var(--ink); display:grid; place-items:center; cursor:pointer; flex:none; }
-  .nx-cbtn svg{ width:16px; height:16px; }
-  .nx-steps{ flex:1; display:flex; gap:10px; overflow:hidden; }
-  .nx-step{ flex:1; font-size:10px; font-weight:800; letter-spacing:.1em; color:var(--muted); padding-top:8px; border-top:2px solid var(--line); cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; background:none; border-left:0; border-right:0; border-bottom:0; text-align:left; font-family:inherit; }
-  .nx-step em{ font-style:normal; }
-  @media (max-width:767px){ .nx-step em{ display:none; } .nx-step{ text-align:center; } }
-  .nx-step.on{ color:var(--ink); border-top-color:var(--orange); }
-  .nx-side-h{ display:flex; justify-content:space-between; font-weight:800; font-size:15px; margin-bottom:12px; }
-  .nx-side-h small{ font-size:10px; letter-spacing:.12em; color:var(--muted); text-transform:uppercase; }
-  .nx-piece{ display:flex; align-items:center; gap:12px; padding:10px 8px; border-radius:8px; cursor:pointer; transition:background .2s; }
-  @media (hover:hover){ .nx-piece:hover{ background:var(--stone); } }
-  .nx-piece .th{ position:relative; width:58px; height:58px; border-radius:6px; background:var(--stone); flex:none; overflow:hidden; }
-  .nx-piece .th img{ width:100%; height:100%; object-fit:contain; }
-  html:not([data-theme="dark"]) .nx-piece .th img.blend{ mix-blend-mode:multiply; }
-  .nx-piece .th b{ position:absolute; right:3px; top:3px; width:16px; height:16px; border-radius:50%; background:var(--ink); color:var(--bg); font-size:9px; display:grid; place-items:center; }
-  .nx-piece .nm{ flex:1; min-width:0; }
-  .nx-piece .nm small{ display:block; font-size:9px; font-weight:800; letter-spacing:.12em; color:var(--muted); text-transform:uppercase; }
-  .nx-piece .nm div{ font-size:13px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .nx-piece .nm span{ font-size:12px; color:var(--muted); }
-  .nx-plus{ position:relative; width:32px; height:32px; border-radius:50%; border:1px solid var(--line); background:transparent; color:var(--ink); display:grid; place-items:center; flex:none; cursor:pointer; padding:0;
-    transition:background .35s cubic-bezier(.2,.7,.2,1), border-color .35s ease, color .35s ease, transform .35s cubic-bezier(.3,1.6,.5,1); }
-  .nx-plus svg{ grid-area:1 / 1; width:14px; height:14px; transition:opacity .25s ease, transform .4s cubic-bezier(.3,1.6,.5,1); }
-  .nx-plus .ck{ opacity:0; transform:scale(.3) rotate(-30deg); }
-  @media (hover:hover){ .nx-plus:hover{ border-color:var(--ink); } }
-  .nx-plus.on{ background:var(--burgundy, #6A1626); border-color:var(--burgundy, #6A1626); color:#fff; transform:scale(1.06); }
-  .nx-plus.on svg:not(.ck){ opacity:0; transform:scale(.3) rotate(90deg); }
-  .nx-plus.on .ck{ opacity:1; transform:none; }
-  .nx-szpick{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; max-height:0; overflow:hidden; opacity:0; padding:0 8px 0 78px; transition:max-height .35s ease, opacity .3s ease, padding .35s ease; }
   .nx-ls{ position:fixed; inset:0; z-index:4000; pointer-events:none; }
   .nx-ls-bg{ position:absolute; inset:0; background:rgba(15,10,9,.45); opacity:0; transition:opacity .3s ease; }
-  .nx-ls-sheet{ position:absolute; left:0; right:0; bottom:0; margin:0 auto; max-width:560px; max-height:92vh; max-height:92dvh; display:flex; flex-direction:column; background:var(--bg); color:var(--ink); border-radius:24px 24px 0 0; transform:translateY(104%); transition:transform .42s cubic-bezier(.2,.8,.2,1); box-shadow:0 -10px 40px rgba(0,0,0,.18); }
-  .nx-ls.open{ pointer-events:auto; } .nx-ls.open .nx-ls-bg{ opacity:1; } .nx-ls.open .nx-ls-sheet{ transform:none; }
+  .nx-ls-sheet{ position:absolute; left:0; right:0; bottom:0; margin:0 auto; max-width:560px; max-height:92vh; max-height:92dvh; display:flex; flex-direction:column; background:var(--bg); color:var(--ink); border-radius:24px 24px 0 0; transform:translateY(24px); opacity:0; visibility:hidden; transition:transform .18s var(--e-in), opacity .18s var(--e-in), visibility 0s .18s; box-shadow:0 -10px 40px rgba(0,0,0,.18); }
+  .nx-ls.open{ pointer-events:auto; } .nx-ls.open .nx-ls-bg{ opacity:1; } .nx-ls.open .nx-ls-sheet{ transform:none; opacity:1; visibility:visible; transition:transform .3s var(--e-out), opacity .3s var(--e-out), visibility 0s; }
   html.nx-ls-open, html.nx-ls-open body{ overflow:hidden; }
   .nx-ls-x{ position:absolute; top:10px; right:12px; z-index:3; width:36px; height:36px; border-radius:50%; border:0; background:var(--surface, rgba(0,0,0,.06)); color:var(--ink); font-size:22px; line-height:36px; cursor:pointer; }
   .nx-ls-body{ overflow-y:auto; -webkit-overflow-scrolling:touch; padding:14px 18px 8px; flex:1; }
@@ -1391,12 +1358,6 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .nx-ls-go{ height:50px; padding:0 22px; border-radius:25px; border:0; background:var(--accent-strong); color:#fff; font:700 15px 'Inter',sans-serif; cursor:pointer; white-space:nowrap; }
   .nx-ls-go:disabled{ opacity:.45; cursor:default; }
   html[data-theme="dark"] .nx-ls-go{ color:#17110F; }
-  .nx-szpick.open{ max-height:120px; opacity:1; padding:2px 8px 10px 78px; }
-  .nx-szpick span{ font-size:10px; font-weight:800; letter-spacing:.12em; color:var(--muted); text-transform:uppercase; }
-  .nx-szpick button{ height:30px; min-width:38px; padding:0 10px; border-radius:15px; border:1px solid var(--line); background:transparent; color:var(--ink); font:600 12px 'Inter',sans-serif; cursor:pointer; }
-  @media (hover:hover){ .nx-szpick button:hover{ background:var(--ink); color:var(--bg); border-color:var(--ink); } }
-  .nx-cta{ width:100%; height:48px; border:0; border-radius:24px; background:var(--orange); color:var(--on-orange); font:800 14px 'Inter',sans-serif; cursor:pointer; margin-top:16px; display:flex; align-items:center; justify-content:center; gap:8px; }
-  .nx-note{ font-size:11px; color:var(--muted); margin-top:16px; }
 
   /* ===== 4. УЛИЧНЫЕ ФОТО ===== */
   .nx-street{ display:grid; grid-template-columns:1fr; gap:22px; }
@@ -1426,7 +1387,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .nx-band{ background:var(--orange); color:#fff; margin-top:56px; }
   .nx-band-in{ max-width:1240px; margin:0 auto; padding:56px 20px; display:grid; grid-template-columns:1fr; gap:28px; }
   @media (min-width:900px){ .nx-band-in{ grid-template-columns:1.1fr .9fr; padding:72px 48px; align-items:center; } }
-  .nx-band h2{ font-family:'Archivo','Inter',sans-serif; font-weight:900; font-size:clamp(34px,5vw,60px); line-height:.98; letter-spacing:-.02em; margin:0 0 14px; }
+  .nx-band h2{ font-family:'Inter',sans-serif; font-weight:900; font-size:clamp(34px,5vw,60px); line-height:.98; letter-spacing:-.02em; margin:0 0 14px; }
   .nx-band p{ color:rgba(255,255,255,.78); font-size:14px; line-height:1.55; max-width:460px; }
   .nx-band .newsletter-block{ background:none !important; padding:0 !important; margin:22px 0 0 !important; text-align:left !important; border:0 !important; box-shadow:none !important; }
   .nx-band .newsletter-block h3{ color:#fff !important; font-size:18px !important; text-align:left !important; }
@@ -1472,9 +1433,10 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   /* 4. мягкое открытие карточки */
   .nx-item.nx-pop > .nx-pic, .nx-item.nx-pop > img{ animation:nxPop .32s ease forwards; } /* анимируем фото вместе с его фоном, а не только картинку — иначе фото «выходит» из рамки */
   @keyframes nxPop{ to{ transform:scale(1.07); opacity:.55; } }
-  #detail.screen.active{ animation:nxIn .6s cubic-bezier(.2,.7,.2,1) backwards; }
-  @keyframes nxIn{ from{ opacity:0; transform:translateY(26px) scale(.985); } to{ opacity:1; transform:none; } }
-  @media (prefers-reduced-motion:reduce){ #detail.screen.active{ animation:none; } }
+  #detail.screen.active{ animation:nxFadeIn .3s var(--e-out) backwards; }
+  #detail.screen.active .carousel-wrap, #detail.screen.active .detail-body > *:not(.buybar){ animation:nxIn .3s var(--e-out) backwards; } /* кнопка «купить» не едет — она закреплена внизу */
+  @keyframes nxIn{ from{ transform:translateY(12px); } }
+  @media (prefers-reduced-motion:reduce){ #detail.screen.active, #detail.screen.active .carousel-wrap, #detail.screen.active .detail-body > *{ animation:none !important; } }
   /* 3. в плитках категорий фото плавно сменяются */
   .nx-cat .nx-fade{ position:absolute; left:12%; right:12%; top:8%; height:66%; }
   .nx-cat .nx-fade > *{ position:absolute; inset:0; opacity:0; transition:opacity 1.2s ease; }
@@ -1485,9 +1447,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
 
   /* ===== правки 20.11 (2) ===== */
   /* 1. «В этом образе» едет вместе с прокруткой — виден и когда смотрим обувь модели */
-  @media (min-width:900px){ .nx-look-side{ position:sticky; top:calc(92px + env(safe-area-inset-top)); align-self:start; } }
   /* 2. точки ставятся по самой картинке (её реальный размер внутри рамки) */
-  .nx-figin > img{ position:absolute; inset:0; }
   /* 3. фото с фоном (не PNG) — края мягко растворяются в фоне плитки / орбиты */
   /* фото с фоном: картинка вписана по своим пропорциям; под ней — размытая и чуть увеличенная копия, которая
      продолжает фон фото за его края и мягко тает в фоне магазина. У самого фото растушёван только узкий край (фон), товар не задет */
@@ -1500,7 +1460,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .nx-pic > img.blend{ mix-blend-mode:normal !important; }
   html[data-theme="dark"] .nx-pic > canvas{ display:none; } /* ночью продление белого фона не нужно — оно и давало светлый ореол */
   html[data-theme="dark"] .nx-pic > img.blend:not(.nx-cut){ border-radius:14px; } /* смешиваем один раз — всю группу (фото + продолжение фона) */
-  html:not([data-theme="dark"]) .nx-cat .nx-fade > .nx-pic, html:not([data-theme="dark"]) .nx-piece .th .nx-pic{ mix-blend-mode:multiply; }
+  html:not([data-theme="dark"]) .nx-cat .nx-fade > .nx-pic{ mix-blend-mode:multiply; }
   .nx-cat .nx-fade{ left:13%; right:13%; top:9%; height:64%; }
 
   /* ===== правки 20.11 (3) ===== */
@@ -1511,7 +1471,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   }
   /* 3. переход по меню: заголовок блока встаёт под шапкой, а не прячется за ней */
   #nxHero, #nxCatsSec, #productsAnchor, #faqSection, #nxStreetSec, #nxFabSec{ scroll-margin-top:calc(96px + env(safe-area-inset-top)); }
-  #nxLookSec, #ratingSummary{ scroll-margin-top:calc(60px + env(safe-area-inset-top)); } /* у этих блоков свой отступ сверху — встаём ровно под шапку */
+  #ratingSummary{ scroll-margin-top:calc(60px + env(safe-area-inset-top)); } /* у этих блоков свой отступ сверху — встаём ровно под шапку */
   /* 5. «Таблица размеров» — в карточке товара; в орбите убрана */
   #nxGuide{ display:none !important; }
   .nx-sgl{ display:inline-flex !important; align-items:center; gap:6px; margin:10px 0 4px; font-size:12px; font-weight:700; color:var(--ink); text-decoration:underline; text-underline-offset:3px; cursor:pointer; background:none; border:0; padding:0; font-family:inherit; }
@@ -1525,10 +1485,10 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .nx-modal{ position:fixed; inset:0; z-index:2000; display:none; align-items:flex-end; justify-content:center; background:rgba(20,12,10,.45); }
   .nx-modal.show{ display:flex; animation:nxFade .3s ease; }
   @keyframes nxFade{ from{ opacity:0; } }
-  .nx-mbox{ width:100%; max-width:520px; max-height:88vh; overflow:auto; background:var(--bg); color:var(--ink); border-radius:22px 22px 0 0; padding:22px 22px calc(26px + env(safe-area-inset-bottom)); animation:nxUp .45s cubic-bezier(.2,.7,.2,1); position:relative; }
+  .nx-mbox{ width:100%; max-width:520px; max-height:88vh; overflow:auto; background:var(--bg); color:var(--ink); border-radius:22px 22px 0 0; padding:22px 22px calc(26px + env(safe-area-inset-bottom)); animation:nxUp .3s var(--e-out); position:relative; }
   @media (min-width:700px){ .nx-modal{ align-items:center; } .nx-mbox{ border-radius:20px; } }
-  @keyframes nxUp{ from{ transform:translateY(40px); opacity:0; } }
-  .nx-mbox h3{ font-family:'Archivo','Inter',sans-serif; font-weight:900; font-size:26px; margin:0 0 4px; letter-spacing:-.01em; }
+  @keyframes nxUp{ from{ transform:translateY(24px); opacity:0; } }
+  .nx-mbox h3{ font-family:'Inter',sans-serif; font-weight:900; font-size:26px; margin:0 0 4px; letter-spacing:-.01em; }
   .nx-mbox .lead{ font-weight:700; margin:0 0 10px; }
   .nx-mbox p{ font-size:14px; line-height:1.55; color:var(--text-soft); margin:0 0 12px; }
   .nx-mbox table{ width:100%; border-collapse:collapse; margin:6px 0 18px; font-size:14px; }
@@ -1548,9 +1508,9 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .site-header:not(.solid) #langBtn.sh-lang{ background:var(--stone) !important; }
   .site-header:not(.solid) .sh-btn .cart-badge{ background:var(--orange); color:#fff; }
   /* белый фон обычных фото растворяем в креме: смешивание на самом элементе и на кремовой подложке */
-  .nx-hero, .nx-stage{ background:var(--bg); }
-  html:not([data-theme="dark"]) .nx-item.blend, html:not([data-theme="dark"]) .nx-fig.blend{ mix-blend-mode:multiply; }
-  html:not([data-theme="dark"]) .nx-item img.blend, html:not([data-theme="dark"]) .nx-fig img.blend{ mix-blend-mode:normal; }
+  .nx-hero{ background:var(--bg); }
+  html:not([data-theme="dark"]) .nx-item.blend{ mix-blend-mode:multiply; }
+  html:not([data-theme="dark"]) .nx-item img.blend{ mix-blend-mode:normal; }
   .nx-hero-info{ z-index:60; pointer-events:none; } .nx-hero-info button{ pointer-events:auto; }
   body .bottomnav{ z-index:65; } /* нижняя панель всегда поверх названия и цены товара в орбите */
 
@@ -1564,7 +1524,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .nx-rev{ padding-top:48px; padding-bottom:28px; }
   .nx-rhead{ display:flex; align-items:flex-end; justify-content:space-between; gap:18px; flex-wrap:wrap; margin-bottom:20px; }
   .nx-rsum{ display:flex; align-items:center; gap:12px; }
-  .nx-rnum{ font-family:'Archivo','Inter',sans-serif; font-weight:900; font-size:52px; line-height:1; letter-spacing:-.03em; color:var(--ink); }
+  .nx-rnum{ font-family:'Inter',sans-serif; font-weight:900; font-size:52px; line-height:1; letter-spacing:-.03em; color:var(--ink); }
   .nx-rsum small{ display:block; font-size:12px; color:var(--text-soft); margin-top:4px; }
   .nx-rbig{ position:relative; display:inline-block; font-size:22px; letter-spacing:3px; line-height:1; }
   .nx-rbg{ color:var(--line); }
@@ -1599,7 +1559,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   @media (max-width:899px){
     .nx-hero{ padding-top:calc(118px + env(safe-area-inset-top)); }
     #nxHero, #nxCatsSec, #productsAnchor, #faqSection, #nxStreetSec, #nxFabSec{ scroll-margin-top:calc(136px + env(safe-area-inset-top)); }
-    #nxLookSec, #ratingSummary{ scroll-margin-top:calc(100px + env(safe-area-inset-top)); }
+    #ratingSummary{ scroll-margin-top:calc(100px + env(safe-area-inset-top)); }
   }
 
   /* ===== тёмная тема = графит-чёрная, текст молочный (выбор SMM-агента, 29.12.2026) ===== */
@@ -1773,6 +1733,23 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .tg-sub-btn{ display:inline-flex; align-items:center; gap:10px; padding:13px 24px; border-radius:999px; background:#229ED9; color:#fff !important; font-weight:800; font-size:14px; text-decoration:none; }
   .tg-sub-btn svg{ width:18px; height:18px; }
 
+  /* ===== ОБЩИЕ МЕЛОЧИ: шрифт, цены, нажатия (решение SMM-агента, 29.12.2026) ===== */
+  body{ font-optical-sizing:auto; }
+  .logo, .app-loader-logo, .hero-mark, .nx-water{ font-optical-sizing:none; }
+  .price, .detail-body .p, .sum-row, .nx-ls-pr, .nx-ls-sum b, .nx-price{ font-variant-numeric:tabular-nums lining-nums; }
+  .card .name{ font-size:14px; font-weight:500; line-height:1.35; } .card .price{ font-size:16px; letter-spacing:-.01em; } .card .price .old{ font-size:13px; font-weight:400; }
+  @media (min-width:900px){ .card .name{ font-size:15px; } .card .price{ font-size:17px; } }
+  .card .name::first-letter, .detail-body h2::first-letter{ text-transform:uppercase; }
+  html:not([data-theme="dark"]) .bottomnav{ background:#F7F0E8 !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+  html:not([data-theme="dark"]) .bottomnav .navitem:not(.active){ color:#4A403A !important; }
+  html[data-theme="dark"] .nx-ls-it.on .nx-ls-chk::after{ border-color:#0E0E10; }
+  .mo-go, .nx-buy, .checkout-btn, .nx-ls-go, .buybar button{ transition:scale .18s var(--e-out), background-color .2s, color .2s, border-color .2s, opacity .2s; }
+  .mo-go:active, .nx-buy:active, .checkout-btn:active, .nx-ls-go:active, .buybar button:active{ scale:.97; transition-duration:.1s; }
+  .size-pill, .nx-ls-sz button{ transition:scale .1s, background-color .15s, color .15s, border-color .15s; } .size-pill:active, .nx-ls-sz button:active, .mo-ths button:active, .mo-ar:active{ scale:.96; }
+  .card{ transition:scale .18s var(--e-out); } .card:active, .mo-it:active{ scale:.985; }
+  .card .imgwrap{ overflow:hidden; } .card .imgwrap img{ transition:scale .35s var(--e-out); }
+  @media (hover:hover) and (min-width:900px){ .card:hover .imgwrap img{ scale:1.03; } }
+  @media (prefers-reduced-motion:reduce){ .mo-go:active, .nx-buy:active, .checkout-btn:active, .nx-ls-go:active, .buybar button:active, .size-pill:active, .nx-ls-sz button:active, .mo-ths button:active, .mo-ar:active, .card:active, .mo-it:active, .card:hover .imgwrap img{ scale:none; } .toast, .nx-ls .nx-ls-sheet{ transition:opacity .2s; } }
 </style>
 </head>
 <body class="bg-facets">
@@ -1785,7 +1762,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   <div class="screen active" id="home">
     <div class="site-header" id="siteHeader">
       <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">mila<span class="slash">/</span>isss</div>
-      <nav class="nx-nav"><a data-nxgo="#productsAnchor" data-nx="nav1">Каталог</a><a data-nxgo="#nxHero" data-nx="nav2">Новинки</a><a data-nxgo="#nxLookSec" data-nx="nav3">Образы</a><a data-nxgo="#ratingSummary" data-nx="nav5" class="nx-revnav" style="display:none">Отзывы</a><a data-nxgo="#faqSection" data-nx="nav4">Вопросы</a></nav>
+      <nav class="nx-nav"><a data-nxgo="#productsAnchor" data-nx="nav1">Каталог</a><a data-nxgo="#nxHero" data-nx="nav3">Образы</a><a data-nxgo="#ratingSummary" data-nx="nav5" class="nx-revnav" style="display:none">Отзывы</a><a data-nxgo="#faqSection" data-nx="nav4">Вопросы</a></nav>
       <div class="sh-actions">
         <button type="button" class="sh-btn" id="searchBtn" onclick="openSearch()" aria-label="Search" data-i18n-aria="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
         <button type="button" class="sh-btn sh-theme" id="themeBtn" onclick="toggleTheme(this)" role="switch" aria-label="Theme" data-i18n-aria="themeLabel"><canvas></canvas></button>
@@ -1819,10 +1796,10 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
     <!-- ===== новая главная ===== -->
     <section class="nx-hero" id="nxHero">
       <div class="mo" id="mo">
-        <div class="mo-head"><h1 class="nx-display" id="moH"></h1><p id="moSub"></p><div class="mo-ths" id="moThs"></div></div>
-        <div class="mo-stage"><div class="mo-track" id="moTrack" tabindex="-1"></div><span class="mo-tag" id="moTag"></span>
-          <button type="button" class="mo-ar l" id="moPrev"></button><button type="button" class="mo-ar r" id="moNext"></button><div class="mo-bar" id="moBar"></div></div>
-        <div class="mo-side"><div class="mo-nm" id="moNm"></div><button type="button" class="mo-go" id="moGo"></button><div class="mo-its" id="moIts"></div><p class="mo-note" id="moNote"></p></div>
+        <div class="mo-head" id="moHead"><h1 id="moH"></h1><p id="moSub"></p></div>
+        <div class="mo-stage" id="moStage"><div class="mo-fr" id="moFr"><img id="moImg" alt="" decoding="async"><video id="moVid" muted playsinline webkit-playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i class="mo-dk"></i></div><span class="mo-tag" id="moTag"></span>
+          <button type="button" class="mo-ar l" id="moPrev"></button><button type="button" class="mo-ar r" id="moNext"></button></div>
+        <div class="mo-side" id="moSide"><div class="mo-nm" id="moNm" aria-live="polite"></div><button type="button" class="mo-go" id="moGo"></button><div class="mo-ths" id="moThs"></div><div class="mo-its" id="moIts"></div><p class="mo-tee" id="moTee"></p><p class="mo-note" id="moNote"></p></div>
       </div>
       <div class="nx-hero-info">
         <div class="nx-idx" id="nxIdx">01 / 07</div>
@@ -1837,34 +1814,14 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
     </section>
 
     <section class="nx-sec" id="nxCatsSec">
-      <div class="nx-head nx-reveal"><div><div class="nx-eyebrow" data-nx="catsE">Категории</div><h2 class="nx-h2" data-nx="catsH">Начни с фита.</h2></div><button class="nx-link" data-nxgo="#productsAnchor" data-nx="all">Смотреть все</button></div>
+      <div class="nx-head nx-reveal"><div><div class="nx-eyebrow" data-nx="catsE">Категории</div><h2 class="nx-h2" data-nx="catsH">Начни с фита</h2></div><button class="nx-link" data-nxgo="#productsAnchor" data-nx="all">Смотреть все</button></div>
       <div class="nx-cats" id="nxCats"></div>
     </section>
 
-    <section class="nx-sec" id="nxLookSec">
-      <div class="nx-look">
-        <div>
-          <div class="nx-reveal"><div class="nx-eyebrow" data-nx="lookE">Лукбук</div><h2 class="nx-h2" data-nx="lookH">Собери образ.</h2><p class="nx-sub" data-nx="lookS"></p></div>
-          <div class="nx-stage" id="nxStage"></div>
-          <div class="nx-ctrl">
-            <button class="nx-cbtn" id="nxPrev" aria-label="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-            <div class="nx-steps" id="nxSteps"></div>
-            <button class="nx-cbtn" id="nxPause" aria-label="pause"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button>
-            <button class="nx-cbtn" id="nxNext" aria-label="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-          </div>
-        </div>
-        <aside class="nx-look-side nx-reveal">
-          <div class="nx-side-h"><span data-nx="inLook">В этом образе</span><small id="nxPcs"></small></div>
-          <div id="nxPieces"></div>
-          <button class="nx-cta" id="nxLookCta"><span data-nx="lookCta">Смотреть вещи образа</span> →</button>
-          <div class="nx-note" data-nx="lookNote"></div>
-        </aside>
-      </div>
-    </section>
 
 
     <div class="section-head" id="productsAnchor" style="margin-top:56px;">
-      <div><div class="nx-eyebrow" data-nx="gridE">Каталог</div><h2 class="nx-h2" data-nx="gridH">Вещь на любой фит.</h2></div>
+      <div><div class="nx-eyebrow" data-nx="gridE">Каталог</div><h2 class="nx-h2" data-nx="gridH">Вещь на любой фит</h2></div>
       <div class="view-toggle">
         <span class="vt-btn active" data-view="grid" onclick="setGridView('grid')">▦</span>
         <span class="vt-btn" data-view="list" onclick="setGridView('list')">☰</span>
@@ -1878,7 +1835,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
       <div class="nx-street">
         <div class="nx-shot nx-reveal" style="aspect-ratio:4/5"><div class="phc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-nx="streetPh"></span></div><span class="lbl" data-nxgo="#productsAnchor" onclick="event.stopPropagation()"><span data-nx="shopIt">Смотреть вещи</span> +</span></div>
         <div class="nx-reveal">
-          <div class="nx-eyebrow" data-nx="streetE">Улица</div><h2 class="nx-h2" data-nx="streetH">Носят смело.</h2><p class="nx-sub" data-nx="streetS"></p>
+          <div class="nx-eyebrow" data-nx="streetE">Улица</div><h2 class="nx-h2" data-nx="streetH">Носят смело</h2><p class="nx-sub" data-nx="streetS"></p>
           <div class="nx-small">
             <div><div class="nx-shot" style="aspect-ratio:4/5"><div class="phc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div></div><div class="nx-cap"><span data-nx="c1"></span><small>milaisss</small></div></div>
             <div><div class="nx-shot" style="aspect-ratio:4/5"><div class="phc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div></div><div class="nx-cap"><span data-nx="c2"></span><small>milaisss</small></div></div>
@@ -1888,7 +1845,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
     </section>
 
     <section class="nx-sec" id="nxFabSec">
-      <div class="nx-head nx-reveal"><div><div class="nx-eyebrow" data-nx="fabE">Качество</div><h2 class="nx-h2" data-nx="fabH">Сделано на совесть.</h2></div><p class="nx-sub" style="margin:0" data-nx="fabS"></p></div>
+      <div class="nx-head nx-reveal"><div><div class="nx-eyebrow" data-nx="fabE">Качество</div><h2 class="nx-h2" data-nx="fabH">Сделано на совесть</h2></div><p class="nx-sub" style="margin:0" data-nx="fabS"></p></div>
       <div class="nx-fab nx-reveal">
         <div class="nx-shot"><div class="phc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-nx="fabPh"></span></div></div>
         <div class="nx-shot"><div class="phc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-nx="fabPh"></span></div></div>
@@ -1908,7 +1865,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
     <div class="section-head"><h3 class="display" data-i18n="faqHeader">Частые вопросы</h3></div>
     <div class="faq-section" id="faqSection"></div>
 
-    <section class="nx-band"><div class="nx-band-in"><div class="nx-reveal"><h2 data-nx="bandH">Простые вещи. Смелый стиль.</h2><p data-nx="bandP"></p>
+    <section class="nx-band"><div class="nx-band-in"><div class="nx-reveal"><h2 data-nx="bandH">Простые вещи. Смелый стиль</h2><p data-nx="bandP"></p>
     <div class="newsletter-block" id="newsletterBlock">
       <h3 class="display" data-i18n="newsletterTitle">Будьте в курсе</h3>
       <p data-i18n="newsletterSub">Подпишись на новости о новых дропах и скидках</p>
@@ -1926,7 +1883,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
     </div><div class="nx-shot nx-reveal"><div class="phc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-nx="bandPh"></span></div></div></div></section>
     <footer class="nx-foot"><div class="nx-foot-in">
       <div class="nx-cols">
-        <div><h4 data-nx="fShop">Магазин</h4><a data-nxgo="#nxHero" data-nx="fNew"></a><a data-nxgo="#productsAnchor" data-nx="nav1"></a><a data-nxgo="#nxLookSec" data-nx="nav3"></a><a data-nxgo="favorites" data-nx="fFav"></a></div>
+        <div><h4 data-nx="fShop">Магазин</h4><a data-nxgo="#productsAnchor" data-nx="nav1"></a><a data-nxgo="#nxHero" data-nx="nav3"></a><a data-nxgo="favorites" data-nx="fFav"></a></div>
         <div><h4 data-nx="fHelp">Помощь</h4><a data-nxgo="profile" data-nx="fOrders"></a><a data-nxgo="#ratingSummary" data-nx="nav5" class="nx-revnav" style="display:none"></a><a data-nxgo="#faqSection" data-nx="fFaq"></a><a data-nxgo="support" data-nx="fSupport"></a><a data-nxgo="offer" data-nx="fOffer"></a></div>
         <div><h4 data-nx="fAbout">milaisss</h4><a data-nx="fRet" style="cursor:default"></a><a data-nx="fShip" style="cursor:default"></a></div>
         <div><h4 data-nx="fFollow">Мы в сети</h4><div class="footer-contacts" id="footerContacts"></div></div>
@@ -3751,11 +3708,13 @@ function setLang(l){
 }
 
 /* ---------- toast ---------- */
+// 1 отзыв, 2 отзыва, 5 отзывов
+function revWord(n){ if (lang === 'en') return n === 1 ? 'review' : 'reviews'; if (lang !== 'ru') return t('reviewsWord'); const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? 'отзыв' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'отзыва' : 'отзывов'; }
 function showToast(msg){
   const el = document.getElementById('toast');
   el.textContent = msg; el.classList.add('show');
   clearTimeout(el._t);
-  el._t = setTimeout(() => el.classList.remove('show'), 1600);
+  el._t = setTimeout(() => el.classList.remove('show'), 2200);
 }
 
 /* ---------- lightbox (swipe left/right + swipe down to close) ---------- */
@@ -5757,7 +5716,7 @@ async function verifyCartWithServer(){
 
 function updateReviewsSummary(){
   const approved = reviews.filter(r => r.productId === currentProduct.id && r.approved);
-  document.getElementById('reviewsLink').textContent = `${approved.length} ${t('reviewsWord')}`;
+  document.getElementById('reviewsLink').textContent = `${approved.length} ${revWord(approved.length)}`;
   const rated = approved.filter(r => typeof r.rating === 'number');
   const ratingLine = document.getElementById('ratingLine');
   ratingLine.style.display = approved.length ? '' : 'none';
@@ -5770,10 +5729,10 @@ function updateReviewsSummary(){
     }
   }
   if (rated.length === 0){
-    ratingLine.innerHTML = `${t('noRating')} · <span class="rlink" id="reviewsLink" onclick="openReviews()">${approved.length} ${t('reviewsWord')}</span>`;
+    ratingLine.innerHTML = `${t('noRating')} · <span class="rlink" id="reviewsLink" onclick="openReviews()">${approved.length} ${revWord(approved.length)}</span>`;
   } else {
     const avg = (rated.reduce((s,r)=>s+r.rating,0) / rated.length).toFixed(1);
-    ratingLine.innerHTML = `★ ${avg} · <span class="rlink" id="reviewsLink" onclick="openReviews()">${approved.length} ${t('reviewsWord')}</span>`;
+    ratingLine.innerHTML = `★ ${avg} · <span class="rlink" id="reviewsLink" onclick="openReviews()">${approved.length} ${revWord(approved.length)}</span>`;
   }
 }
 
@@ -5783,7 +5742,7 @@ function openReviews(){
   const rated = approved.filter(r => typeof r.rating === 'number');
   const avg = rated.length ? (rated.reduce((s,r)=>s+r.rating,0)/rated.length).toFixed(1) : '—';
 
-  let html = `<div class="reviews-summary-head"><span class="rs-avg">${avg}</span><span class="rs-sub">${approved.length} ${t('reviewsWord')}</span></div>`;
+  let html = `<div class="reviews-summary-head"><span class="rs-avg">${avg}</span><span class="rs-sub">${approved.length} ${revWord(approved.length)}</span></div>`;
 
   if (approved.length === 0){
     html += `<p class="hint">${t('revNone')}</p>`;
@@ -6364,7 +6323,9 @@ function updateCartBadge(){
   document.querySelectorAll('.js-cart-count').forEach(badge => {
     badge.textContent = count > 99 ? '99+' : count;
     badge.classList.toggle('show', count > 0);
+    if (count > (updateCartBadge._n ?? count) && badge.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) badge.animate([{ scale:1 }, { scale:1.25 }, { scale:1 }], { duration:300, easing:'cubic-bezier(.22,1,.36,1)' });
   });
+  updateCartBadge._n = count;
   refreshInCart();
 }
 function removeFromCart(idx){ cart.splice(idx, 1); updateCartBadge(); renderCart(); }
@@ -7716,36 +7677,36 @@ authReady.then(() => { afterAuth(); logVisit(); });
 /* ================= новая главная (орбита, категории, образы, уличные фото, качество) ================= */
 (function(){
 const NX = {
-  ru:{ nav1:'Каталог', nav2:'Новинки', nav3:'Образы', nav4:'Вопросы', nav5:'Отзывы', drag:'Листай →', size:'Размер', guide:'Таблица размеров', more:'Купить', catsE:'Категории', catsH:'Начни с фита.', all:'Смотреть все', styles:'моделей',
+  ru:{ nav1:'Каталог', nav2:'Новинки', nav3:'Образы', nav4:'Вопросы', nav5:'Отзывы', drag:'Листай →', size:'Размер', guide:'Таблица размеров', more:'Купить', catsE:'Категории', catsH:'Начни с фита', all:'Смотреть все', styles:'моделей',
        lookE:'Лукбук', lookH:'Собери образ.', lookS:'Готовые образы с головы до ног. Нажми на вещь — откроется карточка.', inLook:'В этом образе', pcs:'вещи', lookCta:'Смотреть вещи образа', lsTotal:'Итого', lsCheckout:'Оформить заказ', lsPick:'Выберите размер', lsNone:'Нет в наличии', lsSel:'Выбрано', lsLook:'Образ', lookNote:'Фото моделей добавим из админки — пока образы собраны из товаров.',
-       gridE:'Каталог', gridH:'Вещь на любой фит.', streetE:'Улица', streetH:'Носят смело.', streetS:'Как наши вещи выглядят на улице. Отметь @milaisss — и твоё фото может оказаться здесь.', streetPh:'Здесь будут фото покупателей', shopIt:'Смотреть вещи',
-       c1:'Вечерняя парковка', c2:'Лестница, полдень', fabE:'Качество', fabH:'Сделано на совесть.', fabS:'Каждая вещь — плотная ткань, которую чувствуешь в руках, и швы, которые переживут сотню стирок.', fabPh:'Крупное фото ткани',
+       gridE:'Каталог', gridH:'Вещь на любой фит', streetE:'Улица', streetH:'Носят смело', streetS:'Как наши вещи выглядят на улице. Отметь @milaisss — и твоё фото может оказаться здесь.', streetPh:'Здесь будут фото покупателей', shopIt:'Смотреть вещи',
+       c1:'Вечерняя парковка', c2:'Лестница, полдень', fabE:'Качество', fabH:'Сделано на совесть', fabS:'Каждая вещь — плотная ткань, которую чувствуешь в руках, и швы, которые переживут сотню стирок.', fabPh:'Крупное фото ткани',
        f1:'Плотный футер', f1p:'Мягкий начёс внутри, плотная петля снаружи, манжеты держат форму после стирок.', f2:'Двойной капюшон', f2p:'Два слоя ткани и плоские шнурки — капюшон не теряет форму.', f3:'Плотный хлопок', f3p:'Свободный крой, спущенное плечо, ворот в рубчик с двойной строчкой.',
-       bandH:'Простые вещи. Смелый стиль.', bandP:'Новые дропы, закрытые скидки и первыми — новости магазина.', bandPh:'Фото кампании', fShop:'Магазин', fHelp:'Помощь', fAbout:'milaisss', fFollow:'Мы в сети', fNew:'Новинки', fCart:'Корзина', fFav:'Избранное', fOrders:'Мои заказы', fFaq:'Вопросы', fSupport:'Поддержка', fOffer:'Оферта', fRet:'Возврат 7 дней', fShip:'Бесплатная доставка от 850 000 сум' },
-  uz:{ nav1:'Katalog', nav2:'Yangiliklar', nav3:'Obrazlar', nav4:'Savollar', nav5:'Sharhlar', drag:'Varaqlang →', size:'Oʻlcham', guide:'Oʻlchamlar jadvali', more:'Sotib olish', catsE:'Kategoriyalar', catsH:'Fitdan boshlang.', all:'Hammasi', styles:'model',
+       bandH:'Простые вещи. Смелый стиль', bandP:'Новые дропы, закрытые скидки и первыми — новости магазина.', bandPh:'Фото кампании', fShop:'Магазин', fHelp:'Помощь', fAbout:'milaisss', fFollow:'Мы в сети', fNew:'Новинки', fCart:'Корзина', fFav:'Избранное', fOrders:'Мои заказы', fFaq:'Вопросы', fSupport:'Поддержка', fOffer:'Оферта', fRet:'Возврат 7 дней', fShip:'Бесплатная доставка от 850 000 сум' },
+  uz:{ nav1:'Katalog', nav2:'Yangiliklar', nav3:'Obrazlar', nav4:'Savollar', nav5:'Sharhlar', drag:'Varaqlang →', size:'Oʻlcham', guide:'Oʻlchamlar jadvali', more:'Sotib olish', catsE:'Kategoriyalar', catsH:'Fitdan boshlang', all:'Hammasi', styles:'model',
        lookE:'Lukbuk', lookH:'Obraz yig‘ing.', lookS:'Boshdan-oyoq tayyor obrazlar. Kiyimni bosing — kartochka ochiladi.', inLook:'Bu obrazda', pcs:'ta', lookCta:'Obraz kiyimlarini ko‘rish', lsTotal:'Jami', lsCheckout:'Buyurtma berish', lsPick:'O‘lchamni tanlang', lsNone:'Mavjud emas', lsSel:'Tanlandi', lsLook:'Obraz', lookNote:'Model fotolarini admin paneldan qo‘shamiz — hozircha obrazlar mahsulotlardan yig‘ilgan.',
-       gridE:'Katalog', gridH:'Har qanday fitga kiyim.', streetE:'Koʻcha', streetH:'Dadil kiyishadi.', streetS:'Kiyimlarimiz ko‘chada qanday ko‘rinadi. @milaisss deb belgilang — rasmingiz shu yerda chiqishi mumkin.', streetPh:'Bu yerda xaridorlar fotolari bo‘ladi', shopIt:'Kiyimlarni ko‘rish',
-       c1:'Kechki avtoturargoh', c2:'Zinapoya, tush', fabE:'Sifat', fabH:'Vijdonan tikilgan.', fabS:'Har bir kiyim — qo‘lda seziladigan zich mato va yuzlab yuvishga chidaydigan choklar.', fabPh:'Matoning yirik fotosi',
+       gridE:'Katalog', gridH:'Har qanday fitga kiyim', streetE:'Koʻcha', streetH:'Dadil kiyishadi', streetS:'Kiyimlarimiz ko‘chada qanday ko‘rinadi. @milaisss deb belgilang — rasmingiz shu yerda chiqishi mumkin.', streetPh:'Bu yerda xaridorlar fotolari bo‘ladi', shopIt:'Kiyimlarni ko‘rish',
+       c1:'Kechki avtoturargoh', c2:'Zinapoya, tush', fabE:'Sifat', fabH:'Vijdonan tikilgan', fabS:'Har bir kiyim — qo‘lda seziladigan zich mato va yuzlab yuvishga chidaydigan choklar.', fabPh:'Matoning yirik fotosi',
        f1:'Zich futer', f1p:'Ichi yumshoq, tashqi tomoni zich, manjetlar yuvishdan keyin ham shaklini saqlaydi.', f2:'Ikki qavatli kapyushon', f2p:'Ikki qavat mato va yassi bog‘ichlar — kapyushon shaklini yo‘qotmaydi.', f3:'Zich paxta', f3p:'Erkin bichim, tushirilgan yelka, qo‘sh chokli yoqa.',
-       bandH:'Oddiy kiyim. Dadil uslub.', bandP:'Yangi droplar, yopiq chegirmalar va do‘kon yangiliklari birinchi bo‘lib.', bandPh:'Kampaniya fotosi', fShop:'Do‘kon', fHelp:'Yordam', fAbout:'milaisss', fFollow:'Tarmoqlarda', fNew:'Yangiliklar', fCart:'Savat', fFav:'Sevimlilar', fOrders:'Buyurtmalarim', fFaq:'Savollar', fSupport:'Qo‘llab-quvvatlash', fOffer:'Oferta', fRet:'Qaytarish 7 kun', fShip:'850 000 so‘mdan bepul yetkazish' },
-  tr:{ nav1:'Katalog', nav2:'Yeniler', nav3:'Kombinler', nav4:'SSS', nav5:'Yorumlar', drag:'Kaydır →', size:'Beden', guide:'Beden tablosu', more:'Satın al', catsE:'Kategoriler', catsH:'Kalıpla başla.', all:'Tümü', styles:'model',
+       bandH:'Oddiy kiyim. Dadil uslub', bandP:'Yangi droplar, yopiq chegirmalar va do‘kon yangiliklari birinchi bo‘lib.', bandPh:'Kampaniya fotosi', fShop:'Do‘kon', fHelp:'Yordam', fAbout:'milaisss', fFollow:'Tarmoqlarda', fNew:'Yangiliklar', fCart:'Savat', fFav:'Sevimlilar', fOrders:'Buyurtmalarim', fFaq:'Savollar', fSupport:'Qo‘llab-quvvatlash', fOffer:'Oferta', fRet:'Qaytarish 7 kun', fShip:'850 000 so‘mdan bepul yetkazish' },
+  tr:{ nav1:'Katalog', nav2:'Yeniler', nav3:'Kombinler', nav4:'SSS', nav5:'Yorumlar', drag:'Kaydır →', size:'Beden', guide:'Beden tablosu', more:'Satın al', catsE:'Kategoriler', catsH:'Kalıpla başla', all:'Tümü', styles:'model',
        lookE:'Lookbook', lookH:'Kombini tamamla.', lookS:'Baştan aşağı hazır kombinler. Bir parçaya dokun — kartı açılır.', inLook:'Bu kombinde', pcs:'parça', lookCta:'Kombindeki parçalar', lsTotal:'Toplam', lsCheckout:'Siparişi tamamla', lsPick:'Beden seçin', lsNone:'Stokta yok', lsSel:'Seçildi', lsLook:'Kombin', lookNote:'Model fotoğraflarını panelden ekleyeceğiz — şimdilik kombinler ürünlerden oluşuyor.',
-       gridE:'Katalog', gridH:'Her tarza bir parça.', streetE:'Sokak', streetH:'Cesurca giyiliyor.', streetS:'Ürünlerimiz sokakta nasıl duruyor. @milaisss etiketle — fotoğrafın burada olabilir.', streetPh:'Burada müşteri fotoğrafları olacak', shopIt:'Parçaları gör',
-       c1:'Gece otoparkı', c2:'Merdiven, öğlen', fabE:'Kalite', fabH:'Özenle yapıldı.', fabS:'Her parça elinde hissettiğin kalın bir kumaş ve yüzlerce yıkamaya dayanan dikişler.', fabPh:'Kumaşın yakın çekimi',
+       gridE:'Katalog', gridH:'Her tarza bir parça', streetE:'Sokak', streetH:'Cesurca giyiliyor', streetS:'Ürünlerimiz sokakta nasıl duruyor. @milaisss etiketle — fotoğrafın burada olabilir.', streetPh:'Burada müşteri fotoğrafları olacak', shopIt:'Parçaları gör',
+       c1:'Gece otoparkı', c2:'Merdiven, öğlen', fabE:'Kalite', fabH:'Özenle yapıldı', fabS:'Her parça elinde hissettiğin kalın bir kumaş ve yüzlerce yıkamaya dayanan dikişler.', fabPh:'Kumaşın yakın çekimi',
        f1:'Kalın sweat kumaş', f1p:'İçi yumuşak şardonlu, dışı sık örgü; manşetler yıkamadan sonra formunu korur.', f2:'Çift kat kapüşon', f2p:'İki kat kumaş ve yassı ipler — kapüşon formunu kaybetmez.', f3:'Kalın pamuk', f3p:'Rahat kesim, düşük omuz, çift dikişli ribana yaka.',
-       bandH:'Sade parçalar. Cesur stil.', bandP:'Yeni droplar, özel indirimler ve mağaza haberleri ilk sende.', bandPh:'Kampanya fotoğrafı', fShop:'Mağaza', fHelp:'Yardım', fAbout:'milaisss', fFollow:'Bizi takip et', fNew:'Yeniler', fCart:'Sepet', fFav:'Favoriler', fOrders:'Siparişlerim', fFaq:'SSS', fSupport:'Destek', fOffer:'Sözleşme', fRet:'7 gün iade', fShip:'850 000 sum üzeri ücretsiz kargo' },
-  az:{ nav1:'Kataloq', nav2:'Yeniliklər', nav3:'Obrazlar', nav4:'Suallar', nav5:'Rəylər', drag:'Sürüşdür →', size:'Ölçü', guide:'Ölçü cədvəli', more:'Satın al', catsE:'Kateqoriyalar', catsH:'Fitdən başla.', all:'Hamısı', styles:'model',
+       bandH:'Sade parçalar. Cesur stil', bandP:'Yeni droplar, özel indirimler ve mağaza haberleri ilk sende.', bandPh:'Kampanya fotoğrafı', fShop:'Mağaza', fHelp:'Yardım', fAbout:'milaisss', fFollow:'Bizi takip et', fNew:'Yeniler', fCart:'Sepet', fFav:'Favoriler', fOrders:'Siparişlerim', fFaq:'SSS', fSupport:'Destek', fOffer:'Sözleşme', fRet:'7 gün iade', fShip:'850 000 sum üzeri ücretsiz kargo' },
+  az:{ nav1:'Kataloq', nav2:'Yeniliklər', nav3:'Obrazlar', nav4:'Suallar', nav5:'Rəylər', drag:'Sürüşdür →', size:'Ölçü', guide:'Ölçü cədvəli', more:'Satın al', catsE:'Kateqoriyalar', catsH:'Fitdən başla', all:'Hamısı', styles:'model',
        lookE:'Lukbuk', lookH:'Obrazı topla.', lookS:'Başdan ayağa hazır obrazlar. Geyimə toxun — kartı açılacaq.', inLook:'Bu obrazda', pcs:'ədəd', lookCta:'Obrazın geyimlərinə bax', lsTotal:'Cəmi', lsCheckout:'Sifarişi rəsmiləşdir', lsPick:'Ölçü seçin', lsNone:'Mövcud deyil', lsSel:'Seçildi', lsLook:'Obraz', lookNote:'Model şəkillərini admin paneldən əlavə edəcəyik — hələlik obrazlar məhsullardan yığılıb.',
-       gridE:'Kataloq', gridH:'Hər fitə bir geyim.', streetE:'Küçə', streetH:'Cəsarətlə geyinirlər.', streetS:'Geyimlərimiz küçədə necə görünür. @milaisss qeyd et — şəklin burada ola bilər.', streetPh:'Burada alıcıların şəkilləri olacaq', shopIt:'Geyimlərə bax',
-       c1:'Axşam dayanacağı', c2:'Pilləkən, günorta', fabE:'Keyfiyyət', fabH:'Vicdanla tikilib.', fabS:'Hər geyim — əldə hiss olunan sıx parça və yüzlərlə yuyulmaya dözən tikişlər.', fabPh:'Parçanın yaxın planı',
+       gridE:'Kataloq', gridH:'Hər fitə bir geyim', streetE:'Küçə', streetH:'Cəsarətlə geyinirlər', streetS:'Geyimlərimiz küçədə necə görünür. @milaisss qeyd et — şəklin burada ola bilər.', streetPh:'Burada alıcıların şəkilləri olacaq', shopIt:'Geyimlərə bax',
+       c1:'Axşam dayanacağı', c2:'Pilləkən, günorta', fabE:'Keyfiyyət', fabH:'Vicdanla tikilib', fabS:'Hər geyim — əldə hiss olunan sıx parça və yüzlərlə yuyulmaya dözən tikişlər.', fabPh:'Parçanın yaxın planı',
        f1:'Sıx futer', f1p:'İçi yumşaq, çölü sıx toxuma, manjetlər yuyulmadan sonra formasını saxlayır.', f2:'İkiqat kapüşon', f2p:'İki qat parça və yastı bağlar — kapüşon formasını itirmir.', f3:'Sıx pambıq', f3p:'Sərbəst biçim, düşük çiyin, ikiqat tikişli yaxa.',
-       bandH:'Sadə geyimlər. Cəsur üslub.', bandP:'Yeni droplar, qapalı endirimlər və mağaza xəbərləri ilk sənə.', bandPh:'Kampaniya şəkli', fShop:'Mağaza', fHelp:'Kömək', fAbout:'milaisss', fFollow:'Sosial şəbəkələr', fNew:'Yeniliklər', fCart:'Səbət', fFav:'Seçilmişlər', fOrders:'Sifarişlərim', fFaq:'Suallar', fSupport:'Dəstək', fOffer:'Oferta', fRet:'7 gün qaytarma', fShip:'850 000 sumdan pulsuz çatdırılma' },
-  en:{ nav1:'Shop', nav2:'New in', nav3:'Lookbook', nav4:'FAQ', nav5:'Reviews', drag:'Swipe →', size:'Size', guide:'Size guide', more:'Shop now', catsE:'Shop by category', catsH:'Start with the fit.', all:'View all', styles:'styles',
+       bandH:'Sadə geyimlər. Cəsur üslub', bandP:'Yeni droplar, qapalı endirimlər və mağaza xəbərləri ilk sənə.', bandPh:'Kampaniya şəkli', fShop:'Mağaza', fHelp:'Kömək', fAbout:'milaisss', fFollow:'Sosial şəbəkələr', fNew:'Yeniliklər', fCart:'Səbət', fFav:'Seçilmişlər', fOrders:'Sifarişlərim', fFaq:'Suallar', fSupport:'Dəstək', fOffer:'Oferta', fRet:'7 gün qaytarma', fShip:'850 000 sumdan pulsuz çatdırılma' },
+  en:{ nav1:'Shop', nav2:'New in', nav3:'Lookbook', nav4:'FAQ', nav5:'Reviews', drag:'Swipe →', size:'Size', guide:'Size guide', more:'Shop now', catsE:'Shop by category', catsH:'Start with the fit', all:'View all', styles:'styles',
        lookE:'The lookbook', lookH:'Shop the look.', lookS:'Looks styled head to toe. Tap a piece to open it.', inLook:'In this look', pcs:'pieces', lookCta:'Shop the pieces', lsTotal:'Total', lsCheckout:'Checkout', lsPick:'Choose a size', lsNone:'Out of stock', lsSel:'Selected', lsLook:'Look', lookNote:'Model photos will come from the admin panel — for now looks are built from products.',
-       gridE:'The catalog', gridH:'A piece for every fit.', streetE:'Street file', streetH:'Worn loud.', streetS:'How our pieces look on the street. Tag @milaisss to be featured.', streetPh:'Customer photos will appear here', shopIt:'Shop the pieces',
-       c1:'Night garage', c2:'Stairwell, noon', fabE:'Made to last', fabH:'Built heavy.', fabS:'Every piece starts with fabric you can feel, finished to survive a hundred washes.', fabPh:'Fabric close-up',
+       gridE:'The catalog', gridH:'A piece for every fit', streetE:'Street file', streetH:'Worn loud', streetS:'How our pieces look on the street. Tag @milaisss to be featured.', streetPh:'Customer photos will appear here', shopIt:'Shop the pieces',
+       c1:'Night garage', c2:'Stairwell, noon', fabE:'Made to last', fabH:'Built heavy', fabS:'Every piece starts with fabric you can feel, finished to survive a hundred washes.', fabPh:'Fabric close-up',
        f1:'Heavy brushed fleece', f1p:'Brushed inside, dense loop outside, cuffs that keep their shape after washing.', f2:'Double-lined hood', f2p:'Two layers and flat drawcords — the hood keeps its shape.', f3:'Heavy cotton jersey', f3p:'Boxy fit, dropped shoulder, rib collar with twin-needle stitching.',
-       bandH:'Simple pieces. Loud style.', bandP:'New drops, private sales and shop news — first.', bandPh:'Campaign photo', fShop:'Shop', fHelp:'Help', fAbout:'milaisss', fFollow:'Follow', fNew:'New in', fCart:'Bag', fFav:'Favorites', fOrders:'My orders', fFaq:'FAQ', fSupport:'Support', fOffer:'Terms', fRet:'7-day returns', fShip:'Free delivery from 850 000 sum' }
+       bandH:'Simple pieces. Loud style', bandP:'New drops, private sales and shop news — first.', bandPh:'Campaign photo', fShop:'Shop', fHelp:'Help', fAbout:'milaisss', fFollow:'Follow', fNew:'New in', fCart:'Bag', fFav:'Favorites', fOrders:'My orders', fFaq:'FAQ', fSupport:'Support', fOffer:'Terms', fRet:'7-day returns', fShip:'Free delivery from 850 000 sum' }
 };
 const T = k => (NX[lang] && NX[lang][k]) || NX.ru[k] || k;
 const NX_PL = { ru:{ pcs:['вещь','вещи','вещей'], styles:['модель','модели','моделей'] }, en:{ pcs:['piece','pieces','pieces'], styles:['style','styles','styles'] } };
@@ -7887,7 +7848,7 @@ new MutationObserver(() => nxDarkPhotos()).observe(document.documentElement, { a
 { let qt = 0; new MutationObserver(ms => { if (!nxIsDark()) return; if (ms.some(m => m.addedNodes.length)){ clearTimeout(qt); qt = setTimeout(nxDarkPhotos, 30); } }).observe(document.body, { childList:true, subtree:true }); }
 
 const stockOf = p => colorsOfN(p).reduce((s, c) => s + (c.sizeStocks ? Object.values(c.sizeStocks).reduce((a, b) => a + (Number(b) || 0), 0) : (Number(c.stock) || 0)), 0) || Number(p.stock || 0);
-const nameOf = p => (typeof getTranslatedProductName === 'function' ? getTranslatedProductName(p) : p.name) || '';
+const nameOf = p => { const n = (typeof getTranslatedProductName === 'function' ? getTranslatedProductName(p) : p.name) || ''; return n.charAt(0).toUpperCase() + n.slice(1); };
 const inStockN = p => stockOf(p) > 0;
 
 
@@ -8068,73 +8029,83 @@ function wireOrbit(){
 }
 
 /* ---------- 1а. готовые образы на моделях: одно фото — весь образ, листается вбок ---------- */
-// f — фото img/looks/<f>-900.webp, it — куски имён фото нужного цвета (по ним находим товар и цвет)
+// f — фото img/looks/d-<f>-900.webp, v — есть ролик d-<f>.mp4, t — футболка на модели не продаётся, it — куски имён фото нужного цвета (по ним находим товар и цвет)
 const MO_LOOKS = [
-  { f:'gory', n:{ ru:'Горы', uz:'Tog‘lar', tr:'Dağlar', az:'Dağlar', en:'Mountains' }, it:['mgh1jbxc', 'xqbypc20', 'd1sqy9t5'] },
+  { f:'pesok', v:1, t:1, n:{ ru:'Синий и песок', uz:'Ko‘k va qum', tr:'Lacivert ve kum', az:'Göy və qum', en:'Navy & sand' }, it:['qr0xng9z', 'qmlwfbsn', 'g26fnxkv', 'qm4jpsmz'] },
+  { f:'vishnya', t:1, n:{ ru:'Вишня и чёрный', uz:'Olcha va qora', tr:'Vişne ve siyah', az:'Albalı və qara', en:'Cherry & black' }, it:['x876xfqp', 'xqbypc20', '3r36stjq', '5t7swptp'] },
   { f:'nebo', n:{ ru:'Чистое небо', uz:'Musaffo osmon', tr:'Açık gökyüzü', az:'Təmiz səma', en:'Clear sky' }, it:['65pc98g0', 'j2bj1q8t', '0qmg2cjy'] },
-  { f:'pesok', n:{ ru:'Синий и песок', uz:'Ko‘k va qum', tr:'Lacivert ve kum', az:'Göy və qum', en:'Navy & sand' }, it:['qr0xng9z', 'qmlwfbsn', 'g26fnxkv', 'qm4jpsmz'] },
-  { f:'kofe', n:{ ru:'Кофе', uz:'Qahva', tr:'Kahve', az:'Qəhvə', en:'Coffee' }, it:['pvc6b0cr', 'xdrh6rgv', 'ydghyvxl', 'n0jk1b0j'] },
+  { f:'tuman', t:1, n:{ ru:'Серый туман', uz:'Kulrang tuman', tr:'Gri sis', az:'Boz duman', en:'Grey mist' }, it:['hnppxbpm', '3jgrffwn', 'wvw5zvsf'] },
+  { f:'gory', t:1, n:{ ru:'Горы', uz:'Tog‘lar', tr:'Dağlar', az:'Dağlar', en:'Mountains' }, it:['mgh1jbxc', 'xqbypc20', 'd1sqy9t5'] },
+  { f:'krasny', t:1, n:{ ru:'Красный акцент', uz:'Qizil urg‘u', tr:'Kırmızı vurgu', az:'Qırmızı vurğu', en:'Red accent' }, it:['3nbkmnf1', 'g28phqt4'] },
   { f:'bordo', n:{ ru:'Бордо с чёрным', uz:'Bordo va qora', tr:'Bordo ve siyah', az:'Bordo və qara', en:'Burgundy & black' }, it:['dvdzpwhl', 'rp63fjgn', 'rsd4pnnf', 'tqbtjpgk'] },
-  { f:'vishnya', n:{ ru:'Вишня и чёрный', uz:'Olcha va qora', tr:'Vişne ve siyah', az:'Albalı və qara', en:'Cherry & black' }, it:['x876xfqp', 'xqbypc20', '3r36stjq', '5t7swptp'] },
-  { f:'tuman', n:{ ru:'Серый туман', uz:'Kulrang tuman', tr:'Gri sis', az:'Boz duman', en:'Grey mist' }, it:['hnppxbpm', '3jgrffwn', 'wvw5zvsf'] },
-  { f:'krasny', n:{ ru:'Красный акцент', uz:'Qizil urg‘u', tr:'Kırmızı vurgu', az:'Qırmızı vurğu', en:'Red accent' }, it:['3nbkmnf1', 'g28phqt4'] }
+  { f:'kofe', n:{ ru:'Кофе', uz:'Qahva', tr:'Kahve', az:'Qəhvə', en:'Coffee' }, it:['pvc6b0cr', 'xdrh6rgv', 'ydghyvxl', 'n0jk1b0j'] }
 ];
 const MO_TX = {
-  ru:{ h:'Готовые образы.', sub:'Листай образы. Понравился — закажи его целиком или выбери отдельную вещь.', go:'Заказать образ', look:'Твой образ', note:'Модели созданы с помощью ИИ, вещи — из нашего магазина.', prev:'Предыдущий образ', next:'Следующий образ' },
-  uz:{ h:'Tayyor obrazlar.', sub:'Obrazlarni varaqlang. Yoqdimi — hammasini birdan yoki bitta kiyimni buyurtma qiling.', go:'Obrazga buyurtma', look:'Sizning obrazingiz', note:'Modellar sun’iy intellekt yordamida yaratilgan, kiyimlar — do‘konimizdan.', prev:'Oldingi obraz', next:'Keyingi obraz' },
-  tr:{ h:'Hazır kombinler.', sub:'Kombinleri kaydır. Beğendin mi — hepsini ya da tek bir parçayı sipariş et.', go:'Kombini sipariş et', look:'Senin kombinin', note:'Modeller yapay zekâ ile oluşturuldu, ürünler mağazamızdan.', prev:'Önceki kombin', next:'Sonraki kombin' },
-  az:{ h:'Hazır obrazlar.', sub:'Obrazları vərəqlə. Bəyəndin — hamısını və ya tək bir geyimi sifariş et.', go:'Obrazı sifariş et', look:'Sənin obrazın', note:'Modellər süni intellektlə yaradılıb, geyimlər mağazamızdandır.', prev:'Əvvəlki obraz', next:'Növbəti obraz' },
-  en:{ h:'Ready looks.', sub:'Swipe through the looks. Like one? Order all of it or just a single piece.', go:'Order the look', look:'Your look', note:'Models are AI-generated, the clothes are from our store.', prev:'Previous look', next:'Next look' }
+  ru:{ h:'Готовые образы', tee:'Футболка не входит в образ', sub:'Листай образы. Понравился — закажи его целиком или выбери отдельную вещь.', go:'Заказать образ', look:'Твой образ', note:'Модели созданы с помощью ИИ, вещи — из нашего магазина.', prev:'Предыдущий образ', next:'Следующий образ' },
+  uz:{ h:'Tayyor obrazlar', tee:'Futbolka to‘plamga kirmaydi', sub:'Obrazlarni varaqlang. Yoqdimi — hammasini birdan yoki bitta kiyimni buyurtma qiling.', go:'Obrazga buyurtma', look:'Sizning obrazingiz', note:'Modellar sun’iy intellekt yordamida yaratilgan, kiyimlar — do‘konimizdan.', prev:'Oldingi obraz', next:'Keyingi obraz' },
+  tr:{ h:'Hazır kombinler', tee:'Tişört kombine dahil değil', sub:'Kombinleri kaydır. Beğendin mi — hepsini ya da tek bir parçayı sipariş et.', go:'Kombini sipariş et', look:'Senin kombinin', note:'Modeller yapay zekâ ile oluşturuldu, ürünler mağazamızdan.', prev:'Önceki kombin', next:'Sonraki kombin' },
+  az:{ h:'Hazır obrazlar', tee:'Futbolka obraza daxil deyil', sub:'Obrazları vərəqlə. Bəyəndin — hamısını və ya tək bir geyimi sifariş et.', go:'Obrazı sifariş et', look:'Sənin obrazın', note:'Modellər süni intellektlə yaradılıb, geyimlər mağazamızdandır.', prev:'Əvvəlki obraz', next:'Növbəti obraz' },
+  en:{ h:'Ready looks', tee:'T-shirt is not included', sub:'Swipe through the looks. Like one? Order all of it or just a single piece.', go:'Order the look', look:'Your look', note:'Models are AI-generated, the clothes are from our store.', prev:'Previous look', next:'Next look' }
 };
-const MO = k => (MO_TX[lang] || MO_TX.ru)[k], moName = l => l.n[lang] || l.n.ru, moUrl = (f, w) => `img/looks/${f}-${w}.webp`;
-let moL = [], moI = 0, moOn = false, moUsed = false, moSig = '';
+const MO = k => (MO_TX[lang] || MO_TX.ru)[k], moName = l => l.n[lang] || l.n.ru, moUrl = (f, w) => `img/looks/d-${f}-${w}.webp`;
+let moL = [], moI = 0, moOn = false, moSig = '', moTok = 0, moSeen = true;
 function moPiece(k){ for (const p of products){ if (p.hidden) continue; const c = colorsOfN(p).find(q => [q.image].concat(q.images || []).some(u => String(u || '').includes(k))); if (c) return { p, c, k }; } return null; }
 const moPic = x => okUrl([x.c.image].concat(x.c.images || []).find(u => String(u || '').includes(x.k))) || imgOf(x.p);
-function moGo(i, smooth){ const tr = $('moTrack'), n = moL.length; if (!n) return; i = (i + n) % n;
-  tr.scrollTo({ left:i * tr.clientWidth, behavior:smooth && Math.abs(i - moI) === 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant' }); moShow(i); }
-function moShow(i, force){
-  if (!moL[i] || (i === moI && !force)) return; const ch = i !== moI; moI = i; const l = moL[i];
-  [i - 1, i, i + 1].forEach(k => { const im = $('moTrack').children[(k + moL.length) % moL.length].firstElementChild; if (im.dataset.ss){ im.srcset = im.dataset.ss; im.src = im.dataset.src; delete im.dataset.ss; } });
-  $('moTag').textContent = `${String(i + 1).padStart(2, '0')} / ${String(moL.length).padStart(2, '0')}`;
-  $('moNm').innerHTML = `<b>${escN(moName(l))}</b><span>${fmt(l.pieces.reduce((s, x) => s + effPrice(x.p), 0))}</span>`;
-  $('moIts').innerHTML = l.pieces.map(x => `<button type="button" class="mo-it" data-id="${escN(x.p.id)}"><i><img src="${escN(moPic(x))}" alt="" loading="lazy" decoding="async"></i><span>${escN(nameOf(x.p))}</span><b>${fmt(effPrice(x.p))}</b></button>`).join('');
-  [...$('moBar').children].forEach((e, k) => e.classList.toggle('on', k === i)); [...$('moThs').children].forEach((e, k) => e.classList.toggle('on', k === i));
-  if (ch){ const m = $('mo'); m.classList.remove('sw'); void m.offsetWidth; m.classList.add('sw'); }
+const moStill = () => matchMedia('(prefers-reduced-motion: reduce)').matches, moWait = ms => new Promise(r => setTimeout(r, ms));
+const MO_SZ = '(min-width:900px) 540px, 75vh', moSet = f => [600, 900, 1300].map(w => `${moUrl(f, w)} ${w}w`).join(', ');
+function moLoad(l){ if (!l) return Promise.resolve(); const im = new Image(); im.sizes = MO_SZ; im.srcset = moSet(l.f); im.src = moUrl(l.f, 900); return im.decode().catch(() => {}); }
+// смена образа: свет гаснет (180 мс) → темнота → загорается следующий; быстрые нажатия — показываем только последний
+async function moShow(i, first){
+  const n = moL.length; if (!n) return; i = (i + n) % n; const m = $('mo'), l = moL[i], tok = ++moTok, v = $('moVid'); moI = i;
+  $('moTag').textContent = `${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
+  [...$('moThs').children].forEach((e, k) => { e.classList.toggle('on', k === i); e.setAttribute('aria-pressed', k === i); });
+  const box = $('moThs'), th = box.children[i]; if (th && box.scrollWidth > box.clientWidth) box.scrollTo({ left:th.offsetLeft - box.offsetLeft - box.clientWidth / 2 + 24, behavior:first || moStill() ? 'instant' : 'smooth' });
+  m.classList.add('off'); v.pause();
+  await Promise.all([moWait(first ? 0 : 240), Promise.race([moLoad(l), moWait(2500)])]);
+  if (tok !== moTok) return;
+  v.classList.remove('on'); v.removeAttribute('src'); v.load();
+  const im = $('moImg'); im.sizes = MO_SZ; im.srcset = moSet(l.f); im.src = moUrl(l.f, 900); im.alt = moName(l);
+  $('moNm').innerHTML = `<b>${escN(moName(l))}</b><span style="--k:1">${fmt(l.pieces.reduce((s, x) => s + effPrice(x.p), 0))}</span>`;
+  $('moIts').innerHTML = l.pieces.map((x, k) => `<button type="button" class="mo-it" style="--k:${k + 2}" data-id="${escN(x.p.id)}"><i><img src="${escN(moPic(x))}" alt="" loading="lazy" decoding="async"></i><span>${escN(nameOf(x.p))}</span><b>${fmt(effPrice(x.p))}</b></button>`).join('');
+  $('moTee').textContent = l.t ? MO('tee') : ''; $('moTee').style.setProperty('--k', l.pieces.length + 2);
+  m.classList.remove('lit', 'first'); void m.offsetWidth; m.classList.add('lit'); if (first) m.classList.add('first'); m.classList.remove('off');
+  moPlay(l, tok); setTimeout(() => { if (tok === moTok) moLoad(moL[(i + 1) % n]); }, 1200);
+}
+// ролик: сначала фото, поверх плавно проступает видео, играет один раз и замирает на последнем кадре
+function moPlay(l, tok){
+  const v = $('moVid'), c = navigator.connection; if (!l.v || moStill() || (c && (c.saveData || /2g/.test(c.effectiveType || '')))) return;
+  v.muted = true; v.src = `img/looks/d-${l.f}.mp4`; v.preload = 'auto';
+  v.oncanplay = () => { v.oncanplay = null; if (tok === moTok && moSeen) v.play().catch(() => {}); };
+  v.onplaying = () => { if (tok === moTok) v.classList.add('on'); };
+  v.load();
 }
 function buildModels(){
   const hero = $('nxHero'); if (!hero || !$('mo')) return;
   // образ показываем, только если все его вещи есть в магазине; меньше двух образов — остаётся обычная орбита
   const L = MO_LOOKS.map(l => Object.assign({}, l, { pieces:l.it.map(moPiece) })).filter(l => l.pieces.every(Boolean));
-  moOn = L.length > 1; hero.classList.toggle('mod', moOn); if (!moOn) return;
-  const cur = moL[moI] && moL[moI].f; moL = L; moI = Math.max(0, L.findIndex(l => l.f === cur));
+  moOn = L.length > 1; hero.classList.toggle('mod', moOn); if (!moOn){ moSig = ''; return; }
+  const sig = lang + L.map(l => l.f + l.pieces.map(x => x.p.id + effPrice(x.p))).join(); if (sig === moSig) return;
+  const cur = moL[moI] && moL[moI].f, first = !moSig; moSig = sig; moL = L; moI = Math.max(0, L.findIndex(l => l.f === cur));
   $('moH').textContent = MO('h'); $('moSub').textContent = MO('sub'); $('moGo').textContent = MO('go'); $('moNote').textContent = MO('note'); $('moPrev').setAttribute('aria-label', MO('prev')); $('moNext').setAttribute('aria-label', MO('next'));
-  const sig = lang + L.map(l => l.f).join();
-  if (sig !== moSig){ moSig = sig;
-    $('moTrack').innerHTML = L.map(l => `<div class="mo-sl"><img alt="${escN(moName(l))}" decoding="async" sizes="(min-width:900px) 520px, 100vw" data-src="${moUrl(l.f, 900)}" data-ss="${moUrl(l.f, 600)} 600w, ${moUrl(l.f, 900)} 900w, ${moUrl(l.f, 1300)} 1300w"></div>`).join('');
-    $('moBar').innerHTML = L.map(() => '<i></i>').join(''); $('moThs').innerHTML = innerWidth < 900 ? '' : moThs();
-    requestAnimationFrame(() => moGo(moI)); }
-  moShow(moI, true);
+  $('moThs').innerHTML = L.map((l, k) => `<button type="button" data-i="${k}" aria-label="${escN(moName(l))}"><img src="${moUrl(l.f, 't')}" alt="" decoding="async"></button>`).join('');
+  moPlace(); moShow(moI, first);
 }
-const moThs = () => moL.map((l, k) => `<button type="button" data-i="${k}" class="${k === moI ? 'on' : ''}" aria-label="${escN(moName(l))}"><img src="${moUrl(l.f, 600)}" alt="" loading="lazy" decoding="async"></button>`).join('');
+const moPlace = () => { const t = $('moThs'); if (innerWidth >= 900) $('moHead').append(t); else $('moGo').after(t); }; // миниатюры: на компьютере слева, на телефоне под кнопкой
 function wireModels(){
-  const tr = $('moTrack'); if (!tr) return; $('moPrev').innerHTML = $('moNext').innerHTML = ARROW;
-  const use = () => { moUsed = true; }, hap = () => { try{ if (typeof tg !== 'undefined' && tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged(); }catch(e){} };
-  $('mo').addEventListener('pointerdown', use); tr.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) use(); }, { passive:true });
-  $('moPrev').onclick = () => { hap(); moGo(moI - 1, true); }; $('moNext').onclick = () => { hap(); moGo(moI + 1, true); };
-  $('moThs').onclick = e => { const b = e.target.closest('button'); if (b) moGo(+b.dataset.i, true); };
+  const st = $('moStage'), fr = $('moFr'), v = $('moVid'); if (!st) return; $('moPrev').innerHTML = $('moNext').innerHTML = ARROW;
+  const hap = () => { try{ if (typeof tg !== 'undefined' && tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged(); }catch(e){} }, go = i => { hap(); moShow(i); };
+  $('moPrev').onclick = () => go(moI - 1); $('moNext').onclick = () => go(moI + 1);
+  $('moThs').onclick = e => { const b = e.target.closest('button'); if (b && +b.dataset.i !== moI) go(+b.dataset.i); };
   $('moIts').onclick = e => { const b = e.target.closest('.mo-it'); if (!b) return; const x = moL[moI].pieces.find(q => q.p.id === b.dataset.id); openProduct(b.dataset.id, x && x.c && x.c.name); };
-  $('moGo').onclick = () => { const l = moL[moI]; if (l) nxOpenLookSheet(0, { fit:true, photo:moUrl(l.f, 900), pieces:l.pieces }); };
-  let st = 0; tr.addEventListener('scroll', () => { clearTimeout(st); st = setTimeout(() => { if (!tr.clientWidth || d) return; const i = Math.round(tr.scrollLeft / tr.clientWidth); if (i !== moI){ if (moUsed) hap(); moShow(i); } }, 90); }, { passive:true });
-  // мышкой на компьютере фото можно тянуть; на телефоне работает обычная прокрутка пальцем
-  let d = null; tr.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; e.preventDefault(); d = { x:e.clientX, l:tr.scrollLeft }; tr.setPointerCapture(e.pointerId); tr.classList.add('drag'); });
-  tr.addEventListener('pointermove', e => { if (d) tr.scrollLeft = d.l - (e.clientX - d.x); });
-  const up = e => { if (!d) return; const dx = e.clientX - d.x; d = null; const to = Math.min(moL.length - 1, Math.max(0, moI + (Math.abs(dx) > 50 ? (dx < 0 ? 1 : -1) : 0)));
-    tr.scrollTo({ left:to * tr.clientWidth, behavior:'smooth' }); moShow(to); setTimeout(() => tr.classList.remove('drag'), 450); };
-  tr.addEventListener('pointerup', up); tr.addEventListener('pointercancel', up);
-  let w = tr.clientWidth; addEventListener('resize', () => { if (!moOn || tr.clientWidth === w) return; w = tr.clientWidth; tr.scrollTo({ left:moI * w, behavior:'instant' }); if (innerWidth >= 900 && !$('moThs').firstChild) $('moThs').innerHTML = moThs(); });
-  // пока покупатель сам ничего не трогал — образы неторопливо сменяются
-  setInterval(() => { if (!moOn || moUsed || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches || !document.getElementById('home').classList.contains('active')) return;
-    const r = tr.getBoundingClientRect(); if (r.bottom < 200 || r.top > innerHeight * .6) return; moGo(moI + 1, true); }, 4500);
+  $('moGo').onclick = () => { const l = moL[moI]; if (l) nxOpenLookSheet(0, { photo:moUrl(l.f, 900), pieces:l.pieces }); };
+  // листаем пальцем или мышкой: модель чуть едет за рукой; прокрутка страницы вниз работает как обычно
+  let d = null; const back = () => { d = null; fr.style.transition = 'transform .3s var(--e-out)'; fr.style.transform = ''; };
+  st.addEventListener('pointerdown', e => { if (e.button || e.target.closest('.mo-ar')) return; d = { x:e.clientX, y:e.clientY }; fr.style.transition = 'none'; });
+  addEventListener('pointermove', e => { if (d) fr.style.transform = `translateX(calc(-50% + ${((e.clientX - d.x) * .2).toFixed(1)}px))`; }, { passive:true });
+  addEventListener('pointerup', e => { if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y; back(); if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) go(moI + (dx < 0 ? 1 : -1)); });
+  addEventListener('pointercancel', () => { if (d) back(); });
+  new IntersectionObserver(es => { moSeen = es[es.length - 1].isIntersecting; if (!v.getAttribute('src') || v.ended) return; if (moSeen) v.play().catch(() => {}); else v.pause(); }, { threshold:.25 }).observe(st);
+  addEventListener('resize', moPlace);
 }
 
 /* ---------- 2. категории ---------- */
@@ -8148,138 +8119,14 @@ function buildCats(){
   box.innerHTML = list.map(c => {
     const items = products.filter(p => (p.category || '').trim().toLowerCase() === String(c).trim().toLowerCase());
     const pics = items.filter(p => okUrl(p.showcaseImage) || imgOf(p)).map(picHTML);
-    const tile = pics.length ? `<div class="nx-fade">${pics.map((h, k) => k === 0 ? h.replace('<img ', '<img data-on="1" ') : h).join('')}</div>` : (items[0] ? picHTML(items[0]) : '<div class="nx-ph">👕</div>');
+    const tile = pics.length ? `<div class="nx-fade">${pics[0]}</div>` : (items[0] ? picHTML(items[0]) : '<div class="nx-ph">👕</div>');
     return `<button class="nx-cat nx-reveal" data-c="${escN(c)}">${tile}<div class="nx-cat-b"><div><b>${escN(typeof translateCategory === 'function' ? translateCategory(c) : c)}</b><small>${items.length} ${TP(items.length, 'styles')}</small></div><span class="nx-arrow">${ARROW}</span></div></button>`;
   }).join('');
   box.querySelectorAll('.nx-fade').forEach(f => { const first = f.firstElementChild; if (first) first.classList.add('on'); });
-  clearInterval(buildCats._t);
-  buildCats._t = setInterval(() => { // каждые 3 с — следующее фото; плитки сменяются по очереди, не все разом
-    if (document.hidden || !document.getElementById('home').classList.contains('active')) return;
-    box.querySelectorAll('.nx-fade').forEach((f, k) => setTimeout(() => { const kids = [...f.children]; if (kids.length < 2) return; const i = kids.findIndex(x => x.classList.contains('on')); kids[i].classList.remove('on'); kids[(i + 1) % kids.length].classList.add('on'); }, k * 450));
-  }, 3200);
   box.querySelectorAll('.nx-cat').forEach(b => b.onclick = () => { selectMainCategory(b.dataset.c); nxScrollTo($('productsAnchor')); });
 }
 
-/* ---------- 3. образы (пока собираются из товаров: верх + низ + обувь) ---------- */
-let looks = [], li = 0, lookTimer = 0, lookPaused = false;
-function buildLooks(){
-  const av = products.filter(inStockN), by = t => av.filter(p => p.type === t);
-  const tops = by('top').concat(by('set')), bottoms = by('bottom'), shoes = by('shoes');
-  const n = Math.min(5, Math.max(tops.length, 1));
-  looks = [];
-  for (let i = 0; i < n; i++){ const pieces = [tops[i % (tops.length || 1)], bottoms[i % (bottoms.length || 1)], shoes[i % (shoes.length || 1)]].filter(Boolean); if (pieces.length) looks.push(pieces); }
-  if (!looks.length && av.length) looks = [av.slice(0, 3)];
-  looks = looks.map(l => ({ pieces: l.map(p => ({ p })) }));
-  const HL = ((window.NXHOME || {}).looks || []).filter(l => l && typeof l === 'object').map(l => { const photo = okUrl(l.photo); return { photo, pieces: (l.pieces || []).filter(pc => pc && typeof pc === 'object').map(pc => ({ p: products.find(x => x.id === pc.id), x: photo ? pc.x : null, y: photo ? pc.y : null })).filter(pc => pc.p) }; }).filter(l => l.photo || l.pieces.length); // точки — только на собственном фото образа
-  if (HL.length) looks = HL;
-  li = Math.min(li, Math.max(0, looks.length - 1));
-  const stage = $('nxStage'); if (!stage) return;
-  if (!looks.length){ stage.innerHTML = ''; $('nxSteps').innerHTML = ''; $('nxPieces').innerHTML = ''; $('nxPcs').textContent = ''; clearInterval(lookTimer); return; }
-  stage.innerHTML = looks.map((l, i) => {
-    const h = l.photo ? `<img src="${escN(l.photo)}" alt="" loading="lazy">` : (l.pieces[0] ? picHTML(l.pieces[0].p) : '');
-    const pins = l.pieces.map((pc, k) => { const ok = v => v !== null && v !== undefined && v !== '' && isFinite(Number(v)); const x = Number(pc.x), y = Number(pc.y); return (ok(pc.x) && ok(pc.y)) ? `<button class="nx-pin" style="left:${x}%;top:${y}%" data-x="${x}" data-y="${y}" data-id="${escN(pc.p.id)}"><b>${k + 1}</b><span>${escN(nameOf(pc.p))}</span></button>` : ''; }).join('');
-    return `<div class="nx-fig${h.includes('blend') ? ' blend' : ''}" data-i="${i}"><div class="nx-figin">${h}${pins}</div></div>`; }).join('');
-  $('nxSteps').innerHTML = looks.map((l, i) => `<button class="nx-step" data-i="${i}">${String(i + 1).padStart(2, '0')}<em> ${escN(l.pieces[0] ? nameOf(l.pieces[0].p).split(' ')[0] : '')}</em></button>`).join('');
-  $('nxSteps').querySelectorAll('.nx-step').forEach(b => b.onclick = () => showLook(+b.dataset.i, true));
-  stage.querySelectorAll('.nx-figin > img').forEach(im => { if (im.complete) layoutPins(); else im.addEventListener('load', layoutPins, { once:true }); });
-  stage.querySelectorAll('.nx-pin').forEach(b => b.onclick = e => { e.stopPropagation(); if (+b.closest('.nx-fig').dataset.i === li) openProduct(b.dataset.id); });
-  stage.querySelectorAll('.nx-fig').forEach(f => f.onclick = () => { const i = +f.dataset.i; if (i === li) nxOpenLookSheet(i); else showLook(i, true); });
-  showLook(li); schedule();
-}
-// точка = процент от самой картинки; картинка вписана в рамку (contain, прижата вниз), поэтому пересчитываем в пиксели
-function layoutPins(){
-  document.querySelectorAll('#nxStage .nx-figin').forEach(box => {
-    const img = box.querySelector(':scope > img'); if (!img || !img.naturalWidth) return;
-    const W = box.clientWidth, H = box.clientHeight, sc = Math.min(W / img.naturalWidth, H / img.naturalHeight);
-    const dw = img.naturalWidth * sc, dh = img.naturalHeight * sc, ox = (W - dw) / 2, oy = H - dh;
-    box.querySelectorAll('.nx-pin').forEach(pn => { pn.style.left = (ox + pn.dataset.x / 100 * dw) + 'px'; pn.style.top = (oy + pn.dataset.y / 100 * dh) + 'px'; });
-    if (!img.classList.contains('blend')){
-      // края собственного фото образа мягко растворяем — иначе граница снимка видна линиями слева/справа и снизу
-      const fx = Math.max(8, dw * .12), fy = Math.max(4, dh * .04);
-      const mh = `linear-gradient(90deg, transparent ${ox}px, #000 ${ox + fx}px, #000 ${ox + dw - fx}px, transparent ${ox + dw}px)`;
-      const mv = `linear-gradient(0deg, transparent 0px, #000 ${fy}px, #000 ${dh - fy}px, transparent ${dh}px)`;
-      img.style.webkitMaskImage = mh + ',' + mv; img.style.maskImage = mh + ',' + mv;
-      img.style.webkitMaskComposite = 'source-in'; img.style.maskComposite = 'intersect';
-    }
-  });
-}
-addEventListener('resize', () => layoutPins());
-// раскладка образов для дробной позиции (во время перетаскивания пальцем/мышкой)
-function placeLooks(p){
-  const n = looks.length;
-  $('nxStage').querySelectorAll('.nx-fig').forEach(f => {
-    let d = (+f.dataset.i - p) % n; if (d > n / 2) d -= n; if (d < -n / 2) d += n;
-    const w = innerWidth < 640 ? 62 : 68, a = Math.abs(d);
-    f.style.transform = `translateX(calc(-50% + ${d * w}%)) scale(${(1 - .14 * Math.min(1, a)).toFixed(3)})`;
-    f.style.filter = a < .05 ? 'none' : `blur(${(6 * Math.min(1, a)).toFixed(1)}px)`; f.style.opacity = a > 2.2 ? 0 : (1 - .45 * Math.min(1, a)).toFixed(3); f.style.zIndex = 10 - Math.round(a);
-  });
-}
-function showLook(i, user){
-  if (!looks.length) return; li = (i + looks.length) % looks.length;
-  $('nxStage').querySelectorAll('.nx-fig').forEach(f => {
-    let d = +f.dataset.i - li; if (d > looks.length / 2) d -= looks.length; if (d < -looks.length / 2) d += looks.length;
-    const w = innerWidth < 640 ? 62 : 68;
-    f.style.transform = `translateX(calc(-50% + ${d * w}%)) scale(${d === 0 ? 1 : .86})`;
-    f.style.filter = d === 0 ? 'none' : 'blur(6px)'; f.style.opacity = Math.abs(d) > 2 ? 0 : (d === 0 ? 1 : .55); f.style.zIndex = 10 - Math.abs(d);
-  });
-  $('nxSteps').querySelectorAll('.nx-step').forEach(b => b.classList.toggle('on', +b.dataset.i === li));
-  const l = looks[li].pieces.map(pc => pc.p);
-  $('nxPieces').innerHTML = l.map((p, k) => `<div class="nx-piece" data-id="${escN(p.id)}"><div class="th">${picHTML(p)}<b>${k + 1}</b></div><div class="nm"><small>milaisss · ${escN(typeof translateCategory === 'function' ? translateCategory(p.category || '') : (p.category || ''))}</small><div>${escN(nameOf(p))}</div><span>${fmt(typeof effPrice === 'function' ? effPrice(p) : p.price)}</span></div><button type="button" class="nx-plus" aria-label="+">${PLUS}${CHECK}</button></div><div class="nx-szpick" data-for="${escN(p.id)}"></div>`).join('');
-  $('nxPieces').querySelectorAll('.nx-piece').forEach(r => r.onclick = e => { if (e.target.closest('.nx-plus')) return; openProduct(r.dataset.id); });
-  $('nxPieces').querySelectorAll('.nx-plus').forEach(b => b.onclick = e => { e.stopPropagation(); nxTogglePiece(b.closest('.nx-piece').dataset.id); });
-  nxPieceStates();
-  $('nxPcs').textContent = `${l.length} ${TP(l.length, 'pcs')}`;
-  if (user) schedule();
-}
-const homeVisible = () => !document.hidden && document.getElementById('home') && document.getElementById('home').classList.contains('active');
-// автопрокрутка образов — как у орбиты: шаг каждые 2 с без остановок. Ждём только пока образ держат пальцем/мышкой,
-// пока покупатель выбирает вещь справа (наведение или открытый выбор размера) и пару секунд после его собственного нажатия.
-let lookHold = false, lookIdleUntil = 0;
-function schedule(){
-  clearInterval(lookTimer); lookIdleUntil = Date.now() + 2500;
-  if (lookPaused || looks.length < 2) return;
-  lookTimer = setInterval(() => {
-    if (!homeVisible() || lookHold || Date.now() < lookIdleUntil) return;
-    const st = $('nxStage'); if (!st) return;
-    const r = st.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; // блок не на экране — не крутим впустую
-    if (document.querySelector('#nxPieces .nx-szpick.open')) return; // выбирают размер — не перерисовываем список под пальцем
-    showLook(li + 1);
-  }, 2000);
-}
-function wireLooks(){
-  $('nxPrev').onclick = () => showLook(li - 1, true);
-  $('nxNext').onclick = () => showLook(li + 1, true);
-  $('nxPause').onclick = () => { lookPaused = !lookPaused; $('nxPause').innerHTML = lookPaused ? '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>' : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>'; schedule(); };
-  $('nxLookCta').onclick = () => nxOpenLookSheet(li);
-  // образы можно крутить пальцем или мышкой: тянешь — двигаются за рукой, резко крутанул — пролетают несколько образов
-  const st = $('nxStage'); let ld = null;
-  const lUnit = () => Math.max(90, st.clientWidth * (innerWidth < 640 ? .5 : .36));
-  st.addEventListener('pointerdown', e => { if (e.button > 0 || looks.length < 2) return; ld = { x:e.clientX, y:e.clientY, moved:false, lx:e.clientX, lt:performance.now(), v:0, id:e.pointerId }; lookHold = true; });
-  st.addEventListener('pointermove', e => { if (!ld) return; const dx = e.clientX - ld.x;
-    if (!ld.moved){ if (Math.abs(e.clientY - ld.y) > Math.abs(dx) && Math.abs(e.clientY - ld.y) > 8){ ld = null; lookHold = false; return; } // листают страницу вниз
-      if (Math.abs(dx) < 8) return; ld.moved = true; try{ st.setPointerCapture(ld.id); }catch(_){} st.classList.add('drag'); }
-    const now = performance.now(), dt = Math.max(1, now - ld.lt); ld.v = ld.v * .6 + ((e.clientX - ld.lx) / dt) * .4; ld.lx = e.clientX; ld.lt = now;
-    placeLooks(li - dx / lUnit()); });
-  const lEnd = e => { if (!ld) return; const was = ld; ld = null; lookHold = false; lookIdleUntil = Date.now() + 1500; st.classList.remove('drag');
-    if (!was.moved) return; // простое нажатие — обработает клик по образу
-    st._noClick = Date.now() + 300;
-    const fresh = performance.now() - was.lt < 120 ? was.v : 0;
-    const p = li - (e.clientX - was.x) / lUnit() - fresh * 420 / lUnit();
-    const k = Math.max(-looks.length, Math.min(looks.length, Math.round(p - li)));
-    showLook(li + k, true); };
-  st.addEventListener('pointerup', lEnd); st.addEventListener('pointercancel', e => { if (ld){ const w = ld; ld = null; lookHold = false; st.classList.remove('drag'); if (w.moved) showLook(li, true); } });
-  st.addEventListener('click', e => { if (st._noClick && Date.now() < st._noClick){ e.stopPropagation(); e.preventDefault(); } }, true); // после перетаскивания не открываем образ
-  const side = document.querySelector('.nx-look-side');
-  if (side){
-    side.addEventListener('mouseenter', () => { lookHold = true; });
-    side.addEventListener('mouseleave', () => { lookHold = false; });
-    side.addEventListener('touchstart', () => { lookIdleUntil = Date.now() + 5000; }, { passive:true }); // нажали на вещь/«+» — даём спокойно выбрать
-  }
-}
-
-/* ---------- «+» у вещи образа: в корзину / убрать из корзины ---------- */
-const inCartN = id => cart.some(c => c.productId === id);
-function nxPieceStates(){ document.querySelectorAll('#nxPieces .nx-piece').forEach(r => { const on = inCartN(r.dataset.id); const b = r.querySelector('.nx-plus'); b.classList.toggle('on', on); b.setAttribute('aria-label', on ? '✓' : '+'); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
+/* ---------- вещь образа — в корзину ---------- */
 function nxPutInCart(p, c, size){ // тот же формат позиции, что у кнопки «Добавить в корзину» в карточке
   if (getSizeStock(p, c, size) <= 0) return false;
   if (!cart.some(x => !x.pre && x.productId === p.id && x.size === size && x.colorName === c.name))
@@ -8293,31 +8140,11 @@ function nxPutPre(p, c, size){ // то же, но под заказ (как addP
     cart.push({ productId:p.id, name:p.name, image:c.image || p.image || '', emoji:p.emoji || '👟', price:effPrice(p), oldPrice:Number(p.price || 0), discount:discOf(p), size, colorName:c.name, qty:1, pre:true });
   updateCartBadge(); return true;
 }
-function nxTogglePiece(id){
-  const p = products.find(x => x.id === id); if (!p) return;
-  const box = document.querySelector(`#nxPieces .nx-szpick[data-for="${CSS.escape(id)}"]`);
-  if (inCartN(id)){ // убираем из корзины все размеры этой вещи
-    for (let i = cart.length - 1; i >= 0; i--) if (cart[i].productId === id) cart.splice(i, 1);
-    updateCartBadge(); if (box) box.classList.remove('open'); return;
-  }
-  const colors = colorsOfN(p), sizes = sizesOfN(p);
-  const opts = []; colors.forEach(c => sizes.forEach(sz => { if (getSizeStock(p, c, sz) > 0) opts.push({ c, sz }); }));
-  if (!sizes.length){ const c = colors.find(c => getSizeStock(p, c, undefined) > 0); if (c) nxPutInCart(p, c, undefined); else showToast(t('noMoreStock')); return; }
-  if (!opts.length){ showToast(t('noMoreStock')); return; }
-  if (opts.length === 1){ nxPutInCart(p, opts[0].c, opts[0].sz); return; }
-  if (!box) return;
-  if (box.classList.contains('open')){ box.classList.remove('open'); return; }
-  const multi = new Set(opts.map(o => o.c.name)).size > 1; // несколько цветов — подписываем цвет у размера
-  box.innerHTML = `<span>${escN(T('size'))}:</span>` + opts.map((o, k) => `<button type="button" data-k="${k}">${escN(o.sz)}${multi ? ` · ${escN(o.c.name)}` : ''}</button>`).join('');
-  box.querySelectorAll('button').forEach(b => b.onclick = e => { e.stopPropagation(); const o = opts[+b.dataset.k]; if (nxPutInCart(p, o.c, o.sz)) box.classList.remove('open'); });
-  document.querySelectorAll('#nxPieces .nx-szpick.open').forEach(x => x !== box && x.classList.remove('open'));
-  box.classList.add('open');
-}
 
 /* ---------- «Смотреть вещи образа»: окно с этим образом, всеми его вещами, итоговой суммой и оформлением ---------- */
 let _ls = null;
 function nxOpenLookSheet(i, fit){
-  const l = fit || looks[i]; if (!l) return;
+  const l = fit; if (!l) return; // fit: { photo, pieces }
   const items = l.pieces.filter(pc => pc.p).map(pc => { const p = pc.p;
     const colors = fit ? [pc.c] : colorsOfN(p), sizes = sizesOfN(p), opts = [];
     if (fit) (sizes.length ? sizes : [undefined]).forEach(sz => { const pre = getSizeStock(p, pc.c, sz) <= 0; if (!pre || !p.hidden) opts.push({ c:pc.c, sz, pre }); }); // из примерочной можно и под заказ
@@ -8340,7 +8167,7 @@ function nxOpenLookSheet(i, fit){
     : `<div class="nx-ls-collage">${items.map(it => `<div>${picHTML(it.p)}</div>`).join('')}</div>`;
   el.querySelector('.nx-ls-body').innerHTML = `
     <div class="nx-ls-top">${photo}</div>
-    <div class="nx-ls-h"><small>${fit ? escN(MO('look')) : `${escN(T('lsLook'))} ${String(i + 1).padStart(2, '0')} / ${String(looks.length).padStart(2, '0')}`}</small><b>${items.length} ${escN(TP(items.length, 'pcs'))}</b></div>
+    <div class="nx-ls-h"><small>${escN(MO('look'))}</small><b>${items.length} ${escN(TP(items.length, 'pcs'))}</b></div>
     <div class="nx-ls-list">${items.map((it, k) => `
       <div class="nx-ls-it${it.opts.length ? '' : ' none'}" data-k="${k}">
         <button type="button" class="nx-ls-chk" aria-label="${escN(T('lsSel'))}"></button>
@@ -8359,7 +8186,6 @@ function nxOpenLookSheet(i, fit){
     row.querySelectorAll('.nx-ls-sz button').forEach(b => b.onclick = () => { it.pick = +b.dataset.j; it.on = true; row.classList.remove('need'); nxLsSync(); });
   });
   nxLsSync();
-  lookHold = true; // пока окно открыто — образы за ним не листаются
   document.documentElement.classList.add('nx-ls-open');
   requestAnimationFrame(() => el.classList.add('open'));
 }
@@ -8379,7 +8205,6 @@ function nxLsSync(){
 function nxCloseLookSheet(){
   const el = document.getElementById('nxLs'); if (!el) return;
   el.classList.remove('open'); document.documentElement.classList.remove('nx-ls-open');
-  lookHold = false; lookIdleUntil = Date.now() + 1500;
 }
 window.nxCloseLookSheet = nxCloseLookSheet;
 function nxLookCheckout(){
@@ -8394,7 +8219,7 @@ function nxLookCheckout(){
   let ok = 0;
   chosen.forEach(it => { const o = it.opts[it.pick]; if (o && (o.pre ? nxPutPre(it.p, o.c, o.sz) : nxPutInCart(it.p, o.c, o.sz))) ok++; });
   if (!ok) return;
-  nxPieceStates(); nxCloseLookSheet();
+  nxCloseLookSheet();
   goToCheckoutFlow(); // дальше — обычное оформление заказа, как из корзины
 }
 
@@ -8436,7 +8261,6 @@ function nxScrollTo(el){
   })(t0);
 }
 window.nxScrollTo = nxScrollTo;
-window.nxPieceStates = () => nxPieceStates();
 
 /* ---------- тексты на языке сайта ---------- */
 function texts(){ document.querySelectorAll('[data-nx]').forEach(el => { el.textContent = T(el.dataset.nx); }); }
@@ -8469,11 +8293,11 @@ window.nxRender = function(force){ // перестраиваем только к
   try{
     const sig = JSON.stringify(window.NXHOME || {}) + lang + '|' + (Array.isArray(CATEGORIES) ? CATEGORIES.join(',') : '') + '|' + products.map(p => p.id + ':' + colorsOfN(p).map(c => c.sizeStocks ? Object.keys(c.sizeStocks).filter(k => Number(c.sizeStocks[k]) > 0).join(',') : (Number(c.stock) > 0 ? 1 : 0)).join(';') + ':' + (p.price || 0) + ':' + (p.image || '') + ':' + (p.showcaseImage || '') + ':' + (p.name || '')).join('|');
     if (!force && sig === lastSig) return; lastSig = sig;
-    texts(); buildOrbit(); try{ buildModels(); }catch(e){ moOn = false; $('nxHero').classList.remove('mod'); console.warn('models', e); } buildCats(); buildLooks(); buildPhotos(); rescan(); setTimeout(nxExtendAll, 50);
+    texts(); buildOrbit(); try{ buildModels(); }catch(e){ moOn = false; $('nxHero').classList.remove('mod'); console.warn('models', e); } buildCats(); buildPhotos(); rescan(); setTimeout(nxExtendAll, 50);
   }catch(e){ console.warn('nx', e); }
 };
 window.nxInit = function(){
-  texts(); wireOrbit(); wireModels(); wireLooks(); wireFab(); rescan = revealSetup();
+  texts(); wireOrbit(); wireModels(); wireFab(); rescan = revealSetup();
   document.querySelectorAll('[data-nxgo]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const g = a.dataset.nxgo;
     if (g.startsWith('#')) nxScrollTo(document.querySelector(g));
     else if (g === 'support'){ e.stopPropagation(); showScreen('profile'); setTimeout(() => { if (!document.body.classList.contains('sf-open')) toggleSupportMenu(); }, 60); } // меню WhatsApp/Telegram видно на экране профиля
@@ -8488,7 +8312,6 @@ window.nxInit = function(){
 <script>
 /* подключаем новую главную к данным сайта */
 (function(){
-  const _ucb = updateCartBadge; updateCartBadge = function(){ const r = _ucb.apply(this, arguments); try{ window.nxPieceStates && window.nxPieceStates(); }catch(e){} return r; };
   const _rmg = renderMainGrid; renderMainGrid = function(){ const r = _rmg.apply(this, arguments); try{ nxRender(); }catch(e){} return r; };
   // ТЕСТ: оформление заказа отключено, чтобы никто не оплатил тестовый товар
   const _op = openProduct; openProduct = function(){ const r = _op.apply(this, arguments);
