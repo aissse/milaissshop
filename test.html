@@ -8040,17 +8040,17 @@ function wireOrbit(){
 /* ---------- 1а. готовые образы на моделях: одно фото — весь образ, листается вбок ---------- */
 // f — фото img/looks/l-<f>-900.webp (светлая тема) и d-<f>-900.webp (тёмная), v — для каких тем есть ролик ('l', 'd', 'ld': l-<f>.mp4, d-<f>.mp4), it — куски имён фото нужного цвета (по ним находим товар и цвет)
 const MO_LOOKS = [
-  { f:'vishnya', v:'l', n:{ ru:'Вишня и чёрный', uz:'Olcha va qora', tr:'Vişne ve siyah', az:'Albalı və qara', en:'Cherry & black' }, it:['x876xfqp', 'xqbypc20', '3r36stjq', '5t7swptp'] },
-  { f:'pesok', v:'d', n:{ ru:'Синий и песок', uz:'Ko‘k va qum', tr:'Lacivert ve kum', az:'Göy və qum', en:'Navy & sand' }, it:['qr0xng9z', 'qmlwfbsn', 'g26fnxkv', 'qm4jpsmz'] },
+  { f:'vishnya', v:'ld', n:{ ru:'Вишня и чёрный', uz:'Olcha va qora', tr:'Vişne ve siyah', az:'Albalı və qara', en:'Cherry & black' }, it:['x876xfqp', 'xqbypc20', '3r36stjq', '5t7swptp'] },
+  { f:'pesok', n:{ ru:'Синий и песок', uz:'Ko‘k va qum', tr:'Lacivert ve kum', az:'Göy və qum', en:'Navy & sand' }, it:['qr0xng9z', 'qmlwfbsn', 'g26fnxkv', 'qm4jpsmz'] },
   { f:'krasny', n:{ ru:'Красный акцент', uz:'Qizil urg‘u', tr:'Kırmızı vurgu', az:'Qırmızı vurğu', en:'Red accent' }, it:['3nbkmnf1', 'g28phqt4'] },
   { f:'gory', n:{ ru:'Горы', uz:'Tog‘lar', tr:'Dağlar', az:'Dağlar', en:'Mountains' }, it:['mgh1jbxc', 'xqbypc20', 'd1sqy9t5'] },
   { f:'nebo', n:{ ru:'Чистое небо', uz:'Musaffo osmon', tr:'Açık gökyüzü', az:'Təmiz səma', en:'Clear sky' }, it:['65pc98g0', 'j2bj1q8t', '0qmg2cjy'] },
-  { f:'tuman', v:'d', n:{ ru:'Серый туман', uz:'Kulrang tuman', tr:'Gri sis', az:'Boz duman', en:'Grey mist' }, it:['hnppxbpm', '3jgrffwn', 'wvw5zvsf'] },
+  { f:'tuman', n:{ ru:'Серый туман', uz:'Kulrang tuman', tr:'Gri sis', az:'Boz duman', en:'Grey mist' }, it:['hnppxbpm', '3jgrffwn', 'wvw5zvsf'] },
   { f:'bordo', n:{ ru:'Бордо с чёрным', uz:'Bordo va qora', tr:'Bordo ve siyah', az:'Bordo və qara', en:'Burgundy & black' }, it:['dvdzpwhl', 'rp63fjgn', 'rsd4pnnf', 'tqbtjpgk'] },
   { f:'kofe', n:{ ru:'Кофе', uz:'Qahva', tr:'Kahve', az:'Qəhvə', en:'Coffee' }, it:['pvc6b0cr', 'xdrh6rgv', 'ydghyvxl', 'n0jk1b0j'] }
 ];
 // порядок образов: первым — тот, у кого в этой теме есть ролик
-const MO_ORD = { l:'vishnya kofe pesok krasny gory nebo tuman bordo'.split(' '), d:'pesok kofe tuman vishnya krasny gory nebo bordo'.split(' ') };
+const MO_ORD = { l:'vishnya kofe pesok krasny gory nebo tuman bordo'.split(' '), d:'vishnya kofe pesok krasny gory nebo tuman bordo'.split(' ') };
 const MO_TX = {
   ru:{ h:'Готовые образы', sub:'Листай образы. Понравился — закажи его целиком или выбери отдельную вещь.', go:'Заказать образ', look:'Твой образ', prev:'Предыдущий образ', next:'Следующий образ' },
   uz:{ h:'Tayyor obrazlar', sub:'Obrazlarni varaqlang. Yoqdimi — hammasini birdan yoki bitta kiyimni buyurtma qiling.', go:'Obrazga buyurtma', look:'Sizning obrazingiz', prev:'Oldingi obraz', next:'Keyingi obraz' },
