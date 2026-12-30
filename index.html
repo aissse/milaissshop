@@ -219,7 +219,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .screen.active{ display:block; }
 
   .detail-top{ display:flex; align-items:center; justify-content:space-between; padding:18px 20px 0; }
-  .detail-top:has(> h2){ padding-bottom:14px; gap:12px; } .detail-top > h2{ flex:1; min-width:0; margin:0; font-family:'Inter',sans-serif; font-size:21px; line-height:1.2; overflow-wrap:anywhere; } /* заголовок в одной строке с кнопкой */
+  .detail-top:has(> h2){ padding-bottom:14px; gap:12px; } .detail-top > h2{ flex:1; min-width:0; margin:0; font-family:'Inter',sans-serif; font-size:21px; line-height:1.2; overflow-wrap:anywhere; } @media (max-width:899px){ .detail-top > h2{ font-size:20px; } } /* заголовок в одной строке с кнопкой */
   .detail-top .back-circle{ flex-shrink:0; }
   .carousel-wrap{ position:relative; margin:12px 20px 0; }
   .carousel{ border-radius:22px; aspect-ratio:1/0.85; display:flex; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
@@ -1461,7 +1461,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .nx-pic > img.blend{ mix-blend-mode:normal !important; }
   html[data-theme="dark"] .nx-pic > canvas{ display:none; } /* ночью продление белого фона не нужно — оно и давало светлый ореол */
   html[data-theme="dark"] .nx-pic > img.blend:not(.nx-cut){ border-radius:14px; } /* смешиваем один раз — всю группу (фото + продолжение фона) */
-  html:not([data-theme="dark"]) .nx-cat .nx-fade > .nx-pic{ mix-blend-mode:multiply; }
+  html:not([data-theme="dark"]) .nx-cat .nx-fade > .nx-pic:not(.nx-ready){ mix-blend-mode:multiply; }
   .nx-cat .nx-fade{ left:13%; right:13%; top:9%; height:64%; }
 
   /* ===== правки 20.11 (3) ===== */
@@ -2295,7 +2295,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
 <script>
 /* ---------- auto cache-buster: reloads instantly if a newer version exists ---------- */
 (function(){
-  const CURRENT_VERSION = "20261230-3";
+  const CURRENT_VERSION = "20261230-4";
   try {
     fetch('./version.txt?t=' + Date.now(), { cache: 'no-store' })
       .then(r => r.ok ? r.text() : null)
@@ -7721,6 +7721,8 @@ function picHTML(p){ // PNG без фона — как есть; обычное 
   const png = okUrl(p.showcaseImage); if (png) return `<img src="${escN(png)}" alt="" loading="lazy" decoding="async">`;
   const im = imgOf(p); if (!im) return `<div class="nx-ph">${escN(p.emoji || '👕')}</div>`;
   const u = escN(im); // фон фото продолжается размытой копией и тает в фоне; сам товар не трогаем
+  const key = nxKey(im); // есть готовая вырезка — показываем её в обеих темах: белая вещь остаётся белой, серая серой
+  if (NX_READY.has(key)) return `<span class="nx-pic nx-ready"><img class="nx-cut" src="img/cut/${escN(key)}.webp" alt="" loading="lazy" decoding="async"></span>`;
   return `<span class="nx-pic"><img class="blend nx-fg" src="${u}" alt="" loading="lazy" decoding="async"></span>`;
 }
 
@@ -7769,6 +7771,7 @@ addEventListener('resize', () => { clearTimeout(nxExtendAll._t); nxExtendAll._t 
    картинку (CORS) — оставляем фото как есть, но без светлого ореола вокруг. */
 // готовые вырезки (img/cut/<имя файла фото>.webp): у белых вещей на белом фоне автоматика стирала бы саму ткань
 const NX_READY = new Set('2s3lmrcg-2026-11-29-03-22-10-2x clkslvcv-effekt-nevidimogo-manekena-ce91bec9-4c2d-5132-8e80-33b92d36a817 dvdzpwhl-2026-11-29-03-21-52-2x fgr1j1rb-milaisss-svitshot-polyzamok j4lxnjnh-effekt-nevidimogo-manekena-62c482ab-7a8b-4dda-b26a-9621921b4405 l6pdxfxs-effekt-nevidimogo-manekena-3cbc15ca-bde3-48ab-a53d-b2e7c6214995 pxz9btlx-effekt-nevidimogo-manekena-da3b0d42-a058-569a-bda3-383664f22c6a qbzdvgkf-effekt-nevidimogo-manekena-fedd65ad-ed7c-58fd-b1bc-7cf6a0751610 t1226sh-sharf-chernyy t1226sh-sharf-ovsyanyy t1226sh-sharf-seryy t1226vd-vodolazka-chernyy t1226vd-vodolazka-kofeynyy t1226vd-vodolazka-molochnyy t1226vd-vodolazka-temno-seryy tqbtjpgk-milaisss-shapka-361 vmqtwxms-img-4072'.split(' '));
+const nxKey = u => String(u).split(/[?#]/)[0].split('/').pop().replace(/\.\w+$/, '');
 const NX_CUT = new Map();
 function nxCutProcess(im){
   const k = Math.min(1, 720 / Math.max(im.naturalWidth, im.naturalHeight));
@@ -7816,7 +7819,7 @@ function nxCutProcess(im){
 }
 function nxCutout(url){
   if (NX_CUT.has(url)) return NX_CUT.get(url);
-  const key = String(url).split(/[?#]/)[0].split('/').pop().replace(/\.\w+$/, '');
+  const key = nxKey(url);
   if (NX_READY.has(key)){ const r = Promise.resolve(`img/cut/${key}.webp`); NX_CUT.set(url, r); return r; }
   const pr = new Promise(res => {
     const im = new Image(); im.crossOrigin = 'anonymous'; im.decoding = 'async';
