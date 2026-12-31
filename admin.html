@@ -201,14 +201,8 @@
       <p class="lg-sub" id="lgInfo">Код отправлен в Telegram</p>
       <div class="lg-code" id="lgCode"><input id="lgInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" aria-label="Код из сообщения" oninput="lgType()" onfocus="lgType(true)" onblur="lgType(true)"><span></span><span></span><span></span><span></span><span></span><span></span></div>
     </div>
-    <form class="lg-step" id="lgPass" onsubmit="event.preventDefault(); checkPassword()">
-      <input type="email" id="emInput" placeholder="Почта" aria-label="Почта" autocomplete="username" autocapitalize="off">
-      <input type="password" id="pwInput" placeholder="Пароль" aria-label="Пароль" autocomplete="current-password" style="margin-top:8px;">
-      <button class="btn" id="pwBtn">Войти</button>
-    </form>
     <div class="lg-err" id="lgErr" role="alert"></div>
     <button class="lnk" id="lgAgain" onclick="lgSendCode()" hidden></button>
-    <button class="lnk" id="lgMode" onclick="lgToggle()">Войти по паролю</button>
   </div>
 </div>
 
@@ -482,12 +476,12 @@ const calmMotion = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
   $id('lgLogo').innerHTML = L('mila', 4, -1, 0) + '<span class="lt" style="--n:4"><span class="lg-slash">/</span></span>' + L('isss', 1, 1, 5);
 })();
 function lgSpeed(k){ $id('lgLogo').getAnimations({ subtree:true }).forEach(a => { a.playbackRate = k; }); }
-const LG = { rid:'', exp:0, sent:0, busy:false, mode:'code' };
+const LG = { rid:'', exp:0, sent:0, busy:false };
 try{ const s = JSON.parse(sessionStorage.getItem('milaisss_login') || 'null'); if (s && s.exp > Date.now()) Object.assign(LG, s); }catch(e){} // вернулись из Telegram, а телефон перезагрузил страницу — поле для кода остаётся
 function lgKeep(){ try{ LG.rid ? sessionStorage.setItem('milaisss_login', JSON.stringify({ rid:LG.rid, exp:LG.exp, sent:LG.sent })) : sessionStorage.removeItem('milaisss_login'); }catch(e){} }
-function lgStep(id){ ['lgAsk','lgEnter','lgPass'].forEach(x => $id(x).classList.toggle('on', x === id)); $id('lgAgain').hidden = id !== 'lgEnter'; $id('lgMode').textContent = id === 'lgPass' ? 'Войти по коду' : 'Войти по паролю'; }
+function lgStep(id){ ['lgAsk','lgEnter'].forEach(x => $id(x).classList.toggle('on', x === id)); $id('lgAgain').hidden = id !== 'lgEnter'; }
 function lgErr(t){ $id('lgErr').textContent = t || ''; }
-const LG_TXT = { wrong:'Код не подошёл. Проверьте цифры.', expired:'Код устарел. Получите новый.', auth:'Вход по коду ещё не включён в боте. Пока войдите по паролю.', telegram:'Telegram не принял сообщение. Попробуйте ещё раз.', busy:'Попробуйте ещё раз.', db:'База временно не отвечает. Попробуйте позже или войдите по паролю.' };
+const LG_TXT = { wrong:'Код не подошёл. Проверьте цифры.', expired:'Код устарел. Получите новый.', auth:'Бот не настроен для входа. Проверьте его в Cloudflare.', telegram:'Telegram не принял сообщение. Попробуйте ещё раз.', busy:'Попробуйте ещё раз.', db:'База временно не отвечает. Попробуйте позже.' };
 function lgFail(j){
   if (j.error === 'rate' || (j.error === 'tries' && !LG.rid)) return `Слишком много попыток. Попробуйте через ${Math.max(1, Math.ceil((j.wait || 600) / 60))} мин.`;
   if (j.error === 'tries') return 'Слишком много попыток. Получите новый код.';
@@ -529,7 +523,7 @@ async function lgVerify(code){
     if (j && j.ok && j.token){
       LG.rid = ''; lgKeep(); $id('lgInput').blur();
       await auth.signInWithCustomToken(j.token); // дальше экран откроет onAuthStateChanged
-      if (!(auth.currentUser && auth.currentUser.email)){ await auth.signOut(); msg = 'Не удалось войти. Войдите по паролю.'; }
+      if (!(auth.currentUser && auth.currentUser.email)){ await auth.signOut(); msg = 'Не удалось войти. Получите новый код.'; }
     } else {
       msg = lgFail(j || {});
       if (['expired','tries','format'].includes(j && j.error)){ LG.rid = ''; LG.sent = 0; lgKeep(); }
@@ -545,7 +539,6 @@ async function lgVerify(code){
     lgTick();
   }
 }
-function lgToggle(){ lgErr(''); LG.mode = LG.mode === 'pass' ? 'code' : 'pass'; lgStep(LG.mode === 'pass' ? 'lgPass' : LG.rid ? 'lgEnter' : 'lgAsk'); if (LG.mode === 'pass') $id('emInput').focus(); }
 function lgReady(){ if (_adminOpened) return; const l = $id('lockScreen'); if (l.classList.contains('ready')) return; lgStep(LG.rid ? 'lgEnter' : 'lgAsk'); lgType(true); lgTick(); l.classList.add('ready'); }
 setTimeout(lgReady, 4000); // база долго не отвечает — не держим на пустом экране
 
@@ -566,13 +559,6 @@ function openAdmin(){
   const first = location.hash.slice(1); switchTab($id('tab-' + first) ? first : 'delivery', true);
   setAccRange('month'); setAnalyticsRange('week');
   PRODUCT_TYPES.forEach(t => addColorRow(`colorRows_${t.key}`, null, t.key));
-}
-function checkPassword(){
-  const email = ($id('emInput').value || '').trim(), pw = $id('pwInput').value, b = $id('pwBtn');
-  if (!email || !pw){ lgErr('Введите почту и пароль.'); return; }
-  lgErr(''); b.disabled = true; b.textContent = 'Проверяем…'; lgSpeed(2.4);
-  auth.signInWithEmailAndPassword(email, pw).then(openAdmin).catch(e => lgErr(/network/.test(String(e && e.code)) ? 'Нет связи. Проверьте интернет.' : /too-many/.test(String(e && e.code)) ? 'Слишком много попыток. Попробуйте позже.' : 'Неверная почта или пароль.'))
-    .finally(() => { if (_adminOpened) return; b.disabled = false; b.textContent = 'Войти'; lgSpeed(1); });
 }
 // уже входили раньше — открываем сразу (но только настоящий вход владельца, не гостя)
 auth.onAuthStateChanged(u => {
