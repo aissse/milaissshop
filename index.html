@@ -1131,6 +1131,18 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .size-pill.oos{ opacity:1; color:#55575D; border-style:dashed; }
   html[data-theme="dark"] .size-pill.oos{ color:#A3A5AA; }
   .size-pill.oos.active, html[data-theme="dark"] .size-pill.oos.active{ opacity:1; color:var(--on-ink); }
+  /* размеры: зелёная точка — в наличии, оранжевая — под заказ (его тоже можно купить, поэтому не зачёркиваем) */
+  #sizeRow .size-pill{ position:relative; padding:0 14px; }
+  #sizeRow .size-pill.now::after, #sizeRow .size-pill.pre::after{ content:''; position:absolute; top:5px; right:5px; width:7px; height:7px; border-radius:50%; background:#2E9B57; }
+  #sizeRow .size-pill.pre::after{ background:var(--accent-strong, #E07A2E); }
+  html[data-theme="dark"] #sizeRow .size-pill.now:not(.active)::after{ background:#5CC987; }
+  #sizeRow .size-pill.pre, html[data-theme="dark"] #sizeRow .size-pill.pre{ color:var(--ink); border-style:solid; text-decoration:none; opacity:1; }
+  #sizeRow .size-pill.pre.active, html[data-theme="dark"] #sizeRow .size-pill.pre.active{ color:var(--on-ink); }
+  #sizeRow .size-pill.pre.active::after{ background:currentColor; }
+  .sz-leg{ display:grid; gap:5px; margin-top:11px; font-size:12px; line-height:1.35; color:var(--muted); } .sz-leg:empty{ display:none; }
+  .sz-leg span{ display:flex; align-items:baseline; gap:7px; } .sz-leg b{ color:var(--ink); font-weight:700; }
+  .sz-leg i{ width:7px; height:7px; border-radius:50%; flex-shrink:0; background:#2E9B57; transform:translateY(-1px); } .sz-leg .sl-pre i{ background:var(--accent-strong, #E07A2E); }
+  html[data-theme="dark"] .sz-leg i{ background:#5CC987; } html[data-theme="dark"] .sz-leg .sl-pre i{ background:var(--accent-strong, #E07A2E); }
   /* неактивные кнопки (товар закончился): фон var(--muted) — на светлой теме он тёмно-серый, на тёмной светло-серый */
   .add-btn:disabled{ color:var(--on-ink); -webkit-text-fill-color:var(--on-ink); }
   /* светлая версия: жёлтый текст на серебре не читается — ссылки и подсказки графитовые с жёлтым подчёркиванием */
@@ -1941,6 +1953,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
           </div>
           <div class="block-label" data-i18n="sizeLabel">Размер</div>
           <div class="sizes" id="sizeRow"></div>
+          <div class="sz-leg" id="szLeg"></div>
           <button type="button" class="nx-sgl" id="nxDetailGuide" hidden onclick="openSizeGuide(window.__nxGuideKind)">📏 <span data-nx="guide">Таблица размеров</span></button>
           <div class="block-label"><span data-i18n="colorLabelWord">Цвет</span>: <span id="colorLabel" style="color:var(--ink); font-weight:700;"></span></div>
           <div class="colors" id="colorRow"></div>
@@ -2295,7 +2308,8 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
 <script>
 /* ---------- auto cache-buster: reloads instantly if a newer version exists ---------- */
 (function(){
-  const CURRENT_VERSION = "20261230-4";
+  const CURRENT_VERSION = "20270101-1";
+  const openedWith = new URLSearchParams(window.location.search); // с чем пришёл покупатель: ссылку на товар страница успевает убрать из адреса раньше, чем придёт ответ о версии
   try {
     fetch('./version.txt?t=' + Date.now(), { cache: 'no-store' })
       .then(r => r.ok ? r.text() : null)
@@ -2307,6 +2321,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
           sessionStorage.setItem('milaisss_reload_to', v);
           // остальные части ссылки (?pay=, ?product=, ?review=) сохраняем — иначе после обновления сайта ссылка из Telegram «терялась»
           const q = new URLSearchParams(window.location.search); q.set('v', v);
+          ['product', 'color', 'size'].forEach(k => { if (openedWith.has(k) && !q.has(k)) q.set(k, openedWith.get(k)); });
           window.location.replace(window.location.pathname + '?' + q.toString() + window.location.hash);
         }
       })
@@ -3120,11 +3135,11 @@ const STR_PRECART = {
 };
 Object.keys(STR_PRECART).forEach(l => Object.assign(STR[l], STR_PRECART[l]));
 const STR_PRE2 = {
-  ru:{ preNoteNoSize:'Под заказ · {c}', preEta:'Привезём за 20–25 дней', preLegend:'— под заказ, 20–25 дней', sizePreNote:'Под заказ · {c}, {s}', preSubAmt:'Предоплата 30% — {sum}, остальное при поступлении' },
-  uz:{ preNoteNoSize:'Buyurtma asosida · {c}', preEta:'20–25 kunda olib kelamiz', preLegend:'— buyurtma asosida, 20–25 kun', sizePreNote:'Buyurtma asosida · {c}, {s}', preSubAmt:'30% oldindan to‘lov — {sum}, qolgani kelganda' },
-  tr:{ preNoteNoSize:'Ön sipariş · {c}', preEta:'20–25 günde getiriyoruz', preLegend:'— ön siparişle, 20–25 gün', sizePreNote:'Ön sipariş · {c}, {s}', preSubAmt:'%30 ön ödeme — {sum}, kalanı geldiğinde' },
-  az:{ preNoteNoSize:'Sifarişlə · {c}', preEta:'20–25 günə gətiririk', preLegend:'— sifarişlə, 20–25 gün', sizePreNote:'Sifarişlə · {c}, {s}', preSubAmt:'30% ilkin ödəniş — {sum}, qalanı gələndə' },
-  en:{ preNoteNoSize:'Pre-order · {c}', preEta:'Arrives in 20–25 days', preLegend:'— pre-order, 20–25 days', sizePreNote:'Pre-order · {c}, {s}', preSubAmt:'30% deposit — {sum}, the rest on arrival' }
+  ru:{ szNow:'В наличии', szNowSub:'доставка 2–5 дней', szPre:'Под заказ', szPreSub:'привезём за 20–25 дней', preNoteNoSize:'Под заказ · {c}', preEta:'Привезём за 20–25 дней', preLegend:'— под заказ, 20–25 дней', sizePreNote:'Под заказ · {c}, {s}', preSubAmt:'Предоплата 30% — {sum}, остальное при поступлении' },
+  uz:{ szNow:'Mavjud', szNowSub:'2–5 kunda yetkazamiz', szPre:'Buyurtma asosida', szPreSub:'20–25 kunda olib kelamiz', preNoteNoSize:'Buyurtma asosida · {c}', preEta:'20–25 kunda olib kelamiz', preLegend:'— buyurtma asosida, 20–25 kun', sizePreNote:'Buyurtma asosida · {c}, {s}', preSubAmt:'30% oldindan to‘lov — {sum}, qolgani kelganda' },
+  tr:{ szNow:'Stokta', szNowSub:'2–5 günde teslimat', szPre:'Ön siparişle', szPreSub:'20–25 günde getiriyoruz', preNoteNoSize:'Ön sipariş · {c}', preEta:'20–25 günde getiriyoruz', preLegend:'— ön siparişle, 20–25 gün', sizePreNote:'Ön sipariş · {c}, {s}', preSubAmt:'%30 ön ödeme — {sum}, kalanı geldiğinde' },
+  az:{ szNow:'Mövcuddur', szNowSub:'2–5 günə çatdırılma', szPre:'Sifarişlə', szPreSub:'20–25 günə gətiririk', preNoteNoSize:'Sifarişlə · {c}', preEta:'20–25 günə gətiririk', preLegend:'— sifarişlə, 20–25 gün', sizePreNote:'Sifarişlə · {c}, {s}', preSubAmt:'30% ilkin ödəniş — {sum}, qalanı gələndə' },
+  en:{ szNow:'In stock', szNowSub:'delivery in 2–5 days', szPre:'Pre-order', szPreSub:'arrives in 20–25 days', preNoteNoSize:'Pre-order · {c}', preEta:'Arrives in 20–25 days', preLegend:'— pre-order, 20–25 days', sizePreNote:'Pre-order · {c}, {s}', preSubAmt:'30% deposit — {sum}, the rest on arrival' }
 };
 Object.keys(STR_PRE2).forEach(l => Object.assign(STR[l], STR_PRE2[l]));
 const STR_SMM3 = {
@@ -5939,11 +5954,14 @@ function openProduct(id, preferredColor, preferredSize, preferredImage, opts){
   function renderSizeRow(idx){
     const sizeRow = document.getElementById('sizeRow');
     sizeRow.innerHTML = '';
+    let hasNow = false, hasPre = false;
     sizeLabels.forEach(label => {
       const el = document.createElement('div');
       const stockForSize = getColorSizeStock(idx, label);
       const oos = stockForSize <= 0;
-      el.className = 'size-pill' + (label === selectedSize ? ' active' : '') + (oos ? ' oos' : '');
+      el.className = 'size-pill' + (label === selectedSize ? ' active' : '') + (!oos ? ' now' : currentProduct.hidden ? ' oos' : ' pre');
+      if (!oos) hasNow = true; else if (!currentProduct.hidden) hasPre = true;
+      el.setAttribute('aria-label', label + ' — ' + (!oos ? t('inStockWord') : currentProduct.hidden ? t('outOfStock') : t('preBadge')));
       el.textContent = label;
       el.setAttribute('role', 'radio'); el.tabIndex = 0; el.setAttribute('aria-checked', label === selectedSize ? 'true' : 'false');
       el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); el.click(); } };
@@ -5956,6 +5974,8 @@ function openProduct(id, preferredColor, preferredSize, preferredImage, opts){
       };
       sizeRow.appendChild(el);
     });
+    const leg = document.getElementById('szLeg');
+    if (leg) leg.innerHTML = (hasNow ? `<span><i></i><span style="display:block"><b>${escH(t('szNow'))}</b> — ${escH(t('szNowSub'))}</span></span>` : '') + (hasPre ? `<span class="sl-pre"><i></i><span style="display:block"><b>${escH(t('szPre'))}</b> — ${escH(t('szPreSub'))}</span></span>` : '');
   }
 
   function selectColor(idx, fromSwipe){
@@ -5971,14 +5991,14 @@ function openProduct(id, preferredColor, preferredSize, preferredImage, opts){
   renderColorGallery();
   renderSizeRow(0);
   refreshStockUI(0);
-  window._refreshDetailStock = () => refreshStockUI(selectedColorIdx);
+  window._refreshDetailStock = () => { renderSizeRow(selectedColorIdx); refreshStockUI(selectedColorIdx); };
 
   const colorRow = document.getElementById('colorRow');
   colorRow.innerHTML = '';
   document.getElementById('colorLabel').textContent = getTranslatedColorName(colors[0]);
   colors.forEach((c, idx) => {
     const el = document.createElement('div');
-    const oos = typeof c.stock === 'number' && c.stock <= 0;
+    const oos = currentProduct.hidden && typeof c.stock === 'number' && c.stock <= 0; // цвет под заказ тоже можно купить — не перечёркиваем
     el.className = 'color-dot' + (idx===0 ? ' active' : '') + (oos ? ' oos' : '');
     el.style.background = c.hex;
     el.title = getTranslatedColorName(c);
