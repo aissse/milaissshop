@@ -1139,6 +1139,17 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   #sizeRow .size-pill.pre, html[data-theme="dark"] #sizeRow .size-pill.pre{ color:var(--ink); border-style:solid; text-decoration:none; opacity:1; }
   #sizeRow .size-pill.pre.active, html[data-theme="dark"] #sizeRow .size-pill.pre.active{ color:var(--on-ink); }
   #sizeRow .size-pill.pre.active::after{ background:currentColor; }
+  /* мышка над размером: рамка, подложка и лёгкий подъём; в подписи остаётся яркой только нужная строка */
+  .sz-leg > span{ transition:opacity .2s; }
+  @media (hover:hover) and (pointer:fine){
+    #sizeRow .size-pill{ transition:translate .2s cubic-bezier(.22,1,.36,1), scale .1s, background-color .2s, color .2s, border-color .2s, box-shadow .2s; }
+    #sizeRow .size-pill:not(.active):hover, html[data-theme="dark"] #sizeRow .size-pill:not(.active):hover{ border-color:var(--ink); background:color-mix(in srgb, var(--ink) 12%, var(--bg)); box-shadow:0 0 0 1px var(--ink), 0 8px 18px rgba(0,0,0,.16); translate:0 -2px; }
+    #sizeRow .size-pill.active:hover{ box-shadow:0 8px 18px rgba(0,0,0,.2); translate:0 -2px; }
+    #sizeRow:has(.now:hover) ~ .sz-leg > .sl-pre, #sizeRow:has(.pre:hover) ~ .sz-leg > span:not(.sl-pre){ opacity:.4; }
+  }
+  #szLeg + #stockNote{ margin-top:10px; min-height:36px; line-height:1.4; } /* место под текст держим заранее: после выбора размера ничего не прыгает */
+  #sizeRow .size-pill:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; }
+  @media (prefers-reduced-motion:reduce){ #sizeRow .size-pill:hover{ translate:none !important; } }
   .sz-leg{ display:grid; gap:5px; margin-top:11px; font-size:12px; line-height:1.35; color:var(--muted); } .sz-leg:empty{ display:none; }
   .sz-leg span{ display:flex; align-items:baseline; gap:7px; } .sz-leg b{ color:var(--ink); font-weight:700; }
   .sz-leg i{ width:7px; height:7px; border-radius:50%; flex-shrink:0; background:#2E9B57; transform:translateY(-1px); } .sz-leg .sl-pre i{ background:var(--accent-strong, #E07A2E); }
@@ -1947,13 +1958,13 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
             <div>
               <h2 class="display" id="detailName"></h2>
               <div class="rating" id="ratingLine">★ — · <span class="rlink" id="reviewsLink" onclick="openReviews()">0 отзывов</span></div>
-              <div class="stock-note" id="stockNote"></div>
             </div>
             <div class="p" id="detailPrice"></div>
           </div>
           <div class="block-label" data-i18n="sizeLabel">Размер</div>
           <div class="sizes" id="sizeRow"></div>
           <div class="sz-leg" id="szLeg"></div>
+          <div class="stock-note" id="stockNote"></div>
           <button type="button" class="nx-sgl" id="nxDetailGuide" hidden onclick="openSizeGuide(window.__nxGuideKind)">📏 <span data-nx="guide">Таблица размеров</span></button>
           <div class="block-label"><span data-i18n="colorLabelWord">Цвет</span>: <span id="colorLabel" style="color:var(--ink); font-weight:700;"></span></div>
           <div class="colors" id="colorRow"></div>
@@ -2308,7 +2319,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
 <script>
 /* ---------- auto cache-buster: reloads instantly if a newer version exists ---------- */
 (function(){
-  const CURRENT_VERSION = "20270101-1";
+  const CURRENT_VERSION = "20270101-2";
   const openedWith = new URLSearchParams(window.location.search); // с чем пришёл покупатель: ссылку на товар страница успевает убрать из адреса раньше, чем придёт ответ о версии
   try {
     fetch('./version.txt?t=' + Date.now(), { cache: 'no-store' })
