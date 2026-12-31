@@ -358,7 +358,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
     .detail-layout.top-layout .thumb-rail{ display:flex; flex-direction:column; gap:10px; width:76px; height:0; min-height:100%; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none; align-self:stretch; padding:2px 0; box-sizing:border-box; }
     .detail-layout.top-layout .thumb-rail::-webkit-scrollbar{ display:none; }
     .detail-layout.top-layout .thumb-rail .thumb-item{ flex-shrink:0; }
-    .detail-layout.top-layout .thumb-rail .thumb-item{ width:76px; aspect-ratio:1/1; border-radius:12px; border:2px solid transparent; background-size:cover; background-position:center; background-color:var(--stone); cursor:pointer; }
+    .detail-layout.top-layout .thumb-rail .thumb-item{ width:76px; aspect-ratio:1/1; border-radius:12px; border:2px solid transparent; background-size:cover; background-position:center; background-repeat:no-repeat; background-origin:border-box; background-color:var(--stone); cursor:pointer; }
     .detail-layout.top-layout .thumb-rail .thumb-item.active{ border-color:var(--ink); }
     .detail-layout.top-layout .carousel-wrap{ flex:1; margin:0; }
     .detail-layout.top-layout .carousel{ border-radius:20px; aspect-ratio:1/1; }
@@ -2319,7 +2319,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
 <script>
 /* ---------- auto cache-buster: reloads instantly if a newer version exists ---------- */
 (function(){
-  const CURRENT_VERSION = "20270101-2";
+  const CURRENT_VERSION = "20270101-3";
   const openedWith = new URLSearchParams(window.location.search); // с чем пришёл покупатель: ссылку на товар страница успевает убрать из адреса раньше, чем придёт ответ о версии
   try {
     fetch('./version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -4514,10 +4514,12 @@ db.collection('products').onSnapshot(snap => {
   try{ localStorage.setItem('milaisss_products_cache', JSON.stringify({ t: Date.now(), p: products })); }catch(e){}
   markLoaded('products');
   showNetBanner(false);
-  openDeepLinkProduct._net = true;
+  // список из памяти браузера может быть старым: «товар удалён» говорим только после ответа базы (или через 8 секунд, если она молчит)
+  if (!snap.metadata.fromCache) openDeepLinkProduct._net = true;
+  else if (!openDeepLinkProduct._wait) openDeepLinkProduct._wait = setTimeout(() => { openDeepLinkProduct._net = true; openDeepLinkProduct(); }, 8000);
   openDeepLinkProduct();
   // открытый товар удалили или скрыли — уходим на главную с понятным сообщением
-  try{ if (currentProduct && document.getElementById('detail').classList.contains('active') && !products.some(p => p.id === currentProduct.id)){ showScreen('home'); showToast(t('linkGone')); } }catch(e){}
+  try{ if (!snap.metadata.fromCache && currentProduct && document.getElementById('detail').classList.contains('active') && !products.some(p => p.id === currentProduct.id)){ showScreen('home'); showToast(t('linkGone')); } }catch(e){}
   openDeepLinkReview();
 }, err => { console.warn(err); showNetBanner(true); markLoaded('products'); });
 
