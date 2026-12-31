@@ -4522,10 +4522,12 @@ db.collection('test_products').onSnapshot(snap => { // ТЕСТ: свои тов
   try{ localStorage.setItem('milaisss_test_products_cache', JSON.stringify({ t: Date.now(), p: products })); }catch(e){}
   markLoaded('products');
   showNetBanner(false);
-  openDeepLinkProduct._net = true;
+  // список из памяти браузера может быть старым: «товар удалён» говорим только после ответа базы (или через 8 секунд, если она молчит)
+  if (!snap.metadata.fromCache) openDeepLinkProduct._net = true;
+  else if (!openDeepLinkProduct._wait) openDeepLinkProduct._wait = setTimeout(() => { openDeepLinkProduct._net = true; openDeepLinkProduct(); }, 8000);
   openDeepLinkProduct();
   // открытый товар удалили или скрыли — уходим на главную с понятным сообщением
-  try{ if (currentProduct && document.getElementById('detail').classList.contains('active') && !products.some(p => p.id === currentProduct.id)){ showScreen('home'); showToast(t('linkGone')); } }catch(e){}
+  try{ if (!snap.metadata.fromCache && currentProduct && document.getElementById('detail').classList.contains('active') && !products.some(p => p.id === currentProduct.id)){ showScreen('home'); showToast(t('linkGone')); } }catch(e){}
   openDeepLinkReview();
 }, err => { console.warn(err); showNetBanner(true); markLoaded('products'); });
 
