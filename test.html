@@ -1769,7 +1769,9 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
 
   /* подписка в Telegram */
   .tg-disc{ display:inline-block; margin:2px 0 12px; padding:6px 12px; border-radius:999px; background:var(--orange); color:var(--on-orange, #fff); font-size:12px; font-weight:800; }
-  .tg-sub-btn{ display:inline-flex; align-items:center; gap:10px; padding:13px 24px; border-radius:999px; background:#229ED9; color:#fff !important; font-weight:800; font-size:14px; text-decoration:none; }
+  .tg-sub-btn{ display:inline-flex; align-items:center; gap:10px; padding:13px 24px; border-radius:999px; background:#F2E9DF; color:#7A1C2B !important; font-weight:800; font-size:14px; text-decoration:none; transition:transform .25s ease, background .25s ease; }
+  .tg-sub-btn:active{ transform:scale(.97); } @media (hover:hover){ .tg-sub-btn:hover{ background:#fff; transform:translateY(-2px); } }
+  .nx-band:has(#newsletterBlock[data-tg]) [data-nx="bandP"]{ display:none; } .nx-band .newsletter-block[data-tg]{ margin-top:0 !important; } .nx-band .newsletter-block[data-tg] p{ margin:0 0 18px; text-wrap:balance; }
   .tg-sub-btn svg{ width:18px; height:18px; }
 
   /* ===== ОБЩИЕ МЕЛОЧИ: шрифт, цены, нажатия (решение SMM-агента, 29.12.2026) ===== */
@@ -3165,23 +3167,23 @@ const STR_SMM3 = {
   ru:{ linkGone:'Этот товар больше недоступен', needSize:'Сначала выберите размер', pickSizeNote:'Выберите размер', freeShipLeft:'Добавьте ещё {sum} — доставка бесплатно', freeShipOk:'Доставка по Узбекистану — бесплатно', deliveryFree:'Бесплатно',
        alsoBuy:'С этим берут', payBtnSum:'Оплатить', coItems:'Ваш заказ', havePromo:'Есть промокод?', emptyCta:'Смотреть новинки', shareWord:'Поделиться', linkCopied:'Ссылка скопирована',
        sortWord:'Сортировка', sortDef:'По умолчанию', sortPop:'Популярные', sortCheap:'Сначала дешевле', sortExp:'Сначала дороже', sizeAny:'Любой размер', fltReset:'Сбросить',
-       leftN:'Осталось {n}', shopRevWord:'отзывов о магазине', tgSubTitle:'Мы в Telegram', tgSubText:'Новые дропы, закрытые скидки и розыгрыши — первыми.', tgSubDisc:'−{n}% на первый заказ для подписчиков', tgSubBtn:'Подписаться' },
+       leftN:'Осталось {n}', shopRevWord:'отзывов о магазине', tgSubText:'Новинки и новости магазина — сначала в нашем Telegram-канале.', tgSubDisc:'−{n}% на первый заказ для подписчиков', tgSubBtn:'Telegram-канал' },
   uz:{ linkGone:'Bu mahsulot endi mavjud emas', needSize:'Avval o‘lchamni tanlang', pickSizeNote:'O‘lchamni tanlang', freeShipLeft:'Yana {sum} qo‘shing — yetkazib berish bepul', freeShipOk:'O‘zbekiston bo‘ylab yetkazib berish — bepul', deliveryFree:'Bepul',
        alsoBuy:'Bu bilan olishadi', payBtnSum:'To‘lash', coItems:'Buyurtmangiz', havePromo:'Promokod bormi?', emptyCta:'Yangiliklarni ko‘rish', shareWord:'Ulashish', linkCopied:'Havola nusxalandi',
        sortWord:'Saralash', sortDef:'Standart', sortPop:'Ommabop', sortCheap:'Avval arzonlari', sortExp:'Avval qimmatlari', sizeAny:'Istalgan o‘lcham', fltReset:'Tozalash',
-       leftN:'{n} ta qoldi', shopRevWord:'do‘kon haqida sharh', tgSubTitle:'Biz Telegramda', tgSubText:'Yangi droplar, yopiq chegirmalar va sovg‘alar — birinchi bo‘lib.', tgSubDisc:'Obunachilarga birinchi buyurtmaga −{n}%', tgSubBtn:'Obuna bo‘lish' },
+       leftN:'{n} ta qoldi', shopRevWord:'do‘kon haqida sharh', tgSubText:'Yangi mahsulotlar va do‘kon yangiliklari — avval Telegram kanalimizda.', tgSubDisc:'Obunachilarga birinchi buyurtmaga −{n}%', tgSubBtn:'Telegram kanal' },
   tr:{ linkGone:'Bu ürün artık mevcut değil', needSize:'Önce beden seçin', pickSizeNote:'Beden seçin', freeShipLeft:'{sum} daha ekleyin — kargo ücretsiz', freeShipOk:'Özbekistan içi kargo ücretsiz', deliveryFree:'Ücretsiz',
        alsoBuy:'Bununla alınanlar', payBtnSum:'Öde', coItems:'Siparişiniz', havePromo:'Promosyon kodunuz var mı?', emptyCta:'Yenilere göz at', shareWord:'Paylaş', linkCopied:'Bağlantı kopyalandı',
        sortWord:'Sırala', sortDef:'Varsayılan', sortPop:'Popüler', sortCheap:'Önce ucuz', sortExp:'Önce pahalı', sizeAny:'Tüm bedenler', fltReset:'Sıfırla',
-       leftN:'Son {n}', shopRevWord:'mağaza yorumu', tgSubTitle:'Telegram’dayız', tgSubText:'Yeni droplar, özel indirimler ve çekilişler — ilk sende.', tgSubDisc:'Abonelere ilk siparişte −%{n}', tgSubBtn:'Katıl' },
+       leftN:'Son {n}', shopRevWord:'mağaza yorumu', tgSubText:'Yeni ürünler ve mağaza haberleri — önce Telegram kanalımızda.', tgSubDisc:'Abonelere ilk siparişte −%{n}', tgSubBtn:'Telegram kanalı' },
   az:{ linkGone:'Bu məhsul artıq mövcud deyil', needSize:'Əvvəlcə ölçü seçin', pickSizeNote:'Ölçü seçin', freeShipLeft:'Daha {sum} əlavə edin — çatdırılma pulsuz', freeShipOk:'Özbəkistan üzrə çatdırılma pulsuz', deliveryFree:'Pulsuz',
        alsoBuy:'Bununla alırlar', payBtnSum:'Ödə', coItems:'Sifarişiniz', havePromo:'Promokodunuz var?', emptyCta:'Yeniliklərə bax', shareWord:'Paylaş', linkCopied:'Keçid kopyalandı',
        sortWord:'Sıralama', sortDef:'Standart', sortPop:'Populyar', sortCheap:'Əvvəl ucuz', sortExp:'Əvvəl baha', sizeAny:'İstənilən ölçü', fltReset:'Sıfırla',
-       leftN:'{n} qaldı', shopRevWord:'mağaza rəyi', tgSubTitle:'Biz Telegramdayıq', tgSubText:'Yeni droplar, qapalı endirimlər və hədiyyələr — ilk sənə.', tgSubDisc:'Abunəçilərə ilk sifarişə −{n}%', tgSubBtn:'Abunə ol' },
+       leftN:'{n} qaldı', shopRevWord:'mağaza rəyi', tgSubText:'Yeni məhsullar və mağaza xəbərləri — əvvəlcə Telegram kanalımızda.', tgSubDisc:'Abunəçilərə ilk sifarişə −{n}%', tgSubBtn:'Telegram kanalı' },
   en:{ linkGone:'This item is no longer available', needSize:'Please choose a size first', pickSizeNote:'Choose a size', freeShipLeft:'Add {sum} more for free delivery', freeShipOk:'Free delivery within Uzbekistan', deliveryFree:'Free',
        alsoBuy:'Goes well with', payBtnSum:'Pay', coItems:'Your order', havePromo:'Have a promo code?', emptyCta:'See what’s new', shareWord:'Share', linkCopied:'Link copied',
        sortWord:'Sort', sortDef:'Default', sortPop:'Popular', sortCheap:'Price: low to high', sortExp:'Price: high to low', sizeAny:'Any size', fltReset:'Reset',
-       leftN:'Only {n} left', shopRevWord:'store reviews', tgSubTitle:'We’re on Telegram', tgSubText:'New drops, private sales and giveaways — first.', tgSubDisc:'−{n}% off your first order for subscribers', tgSubBtn:'Join' }
+       leftN:'Only {n} left', shopRevWord:'store reviews', tgSubText:'New arrivals and shop news — first in our Telegram channel.', tgSubDisc:'−{n}% off your first order for subscribers', tgSubBtn:'Telegram channel' }
 };
 Object.keys(STR_SMM3).forEach(l => Object.assign(STR[l], STR_SMM3[l]));
 const FREE_SHIP_FROM = 850000; // бесплатная доставка от этой суммы (только подсказка покупателю — оплату не меняет)
@@ -3354,7 +3356,7 @@ function renderNewsletterBlock(){
   if (!box._orig) box._orig = box.innerHTML;
   const disc = Math.round(Number(socialLinks.tgDiscount) || 0);
   box.dataset.tg = '1';
-  box.innerHTML = `<h3 class="display">${escH(t('tgSubTitle'))}</h3><p>${escH(t('tgSubText'))}</p>${disc > 0 && disc < 100 ? `<div class="tg-disc">${escH(t('tgSubDisc').replace('{n}', disc))}</div>` : ''}<a class="tg-sub-btn" href="${escH(url)}" target="_blank" rel="noopener noreferrer">${TG_SVG}<span>${escH(t('tgSubBtn'))}</span></a>`;
+  box.innerHTML = `<p>${escH(t('tgSubText'))}</p>${disc > 0 && disc < 100 ? `<div class="tg-disc">${escH(t('tgSubDisc').replace('{n}', disc))}</div>` : ''}<a class="tg-sub-btn" href="${escH(url)}" target="_blank" rel="noopener noreferrer">${TG_SVG}<span>${escH(t('tgSubBtn'))}</span></a>`;
 }
 
 const STR_QA = {
@@ -4096,8 +4098,7 @@ function renderSocialIcons(){
   const _ig = /^https:\/\//i.test(socialLinks.instagram || '') ? safeUrl(socialLinks.instagram) : '', _tt = /^https:\/\//i.test(socialLinks.tiktok || '') ? safeUrl(socialLinks.tiktok) : '';
   if (_ig) html += `<a href="${_ig}" target="_blank" rel="noopener noreferrer">${IG_SVG}</a>`;
   if (_tt) html += `<a href="${_tt}" target="_blank" rel="noopener noreferrer">${TT_SVG}</a>`;
-  const _tg = tgChannelUrl();
-  if (_tg) html += `<a href="${_tg}" target="_blank" rel="noopener noreferrer" aria-label="Telegram">${TG_SVG}</a>`;
+  // значка Telegram здесь нет: канал — кнопкой выше, чтобы не было двух одинаковых ссылок
   try{ renderNewsletterBlock(); }catch(e){}
   wrap.innerHTML = html || '<span class="hint">'+t('socialSoon')+'</span>';
 }
@@ -7721,31 +7722,31 @@ const NX = {
        gridE:'Каталог', gridH:'Вещь на любой фит', streetE:'Улица', streetH:'Носят смело', streetS:'Как наши вещи выглядят на улице. Отметь @milaisss — и твоё фото может оказаться здесь.', streetPh:'Здесь будут фото покупателей', shopIt:'Смотреть вещи',
        c1:'Вечерняя парковка', c2:'Лестница, полдень', fabE:'Качество', fabH:'Сделано на совесть', fabS:'Каждая вещь — плотная ткань, которую чувствуешь в руках, и швы, которые переживут сотню стирок.', fabPh:'Крупное фото ткани',
        f1:'Плотный футер', f1p:'Мягкий начёс внутри, плотная петля снаружи, манжеты держат форму после стирок.', f2:'Двойной капюшон', f2p:'Два слоя ткани и плоские шнурки — капюшон не теряет форму.', f3:'Плотный хлопок', f3p:'Свободный крой, спущенное плечо, ворот в рубчик с двойной строчкой.',
-       bandH:'Простые вещи. Смелый стиль', bandP:'Новые дропы, закрытые скидки и первыми — новости магазина.', bandPh:'Фото кампании', fShop:'Магазин', fHelp:'Помощь', fAbout:'milaisss', fFollow:'Мы в сети', fNew:'Новинки', fCart:'Корзина', fFav:'Избранное', fOrders:'Мои заказы', fFaq:'Вопросы', fSupport:'Поддержка', fOffer:'Оферта', fRet:'Возврат 7 дней', fShip:'Бесплатная доставка от 850 000 сум' },
+       bandH:'Простые вещи. Смелый стиль', bandP:'Новинки и новости магазина.', bandPh:'Фото кампании', fShop:'Магазин', fHelp:'Помощь', fAbout:'milaisss', fFollow:'Мы в сети', fNew:'Новинки', fCart:'Корзина', fFav:'Избранное', fOrders:'Мои заказы', fFaq:'Вопросы', fSupport:'Поддержка', fOffer:'Оферта', fRet:'Возврат 7 дней', fShip:'Бесплатная доставка от 850 000 сум' },
   uz:{ nav1:'Katalog', nav2:'Yangiliklar', nav3:'Obrazlar', nav4:'Savollar', nav5:'Sharhlar', drag:'Varaqlang →', size:'Oʻlcham', guide:'Oʻlchamlar jadvali', more:'Sotib olish', catsE:'Kategoriyalar', catsH:'Fitdan boshlang', all:'Hammasi', styles:'model',
        lookE:'Lukbuk', lookH:'Obraz yig‘ing.', lookS:'Boshdan-oyoq tayyor obrazlar. Kiyimni bosing — kartochka ochiladi.', inLook:'Bu obrazda', pcs:'ta', lookCta:'Obraz kiyimlarini ko‘rish', lsTotal:'Jami', lsCheckout:'Buyurtma berish', lsPick:'O‘lchamni tanlang', lsNone:'Mavjud emas', lsSel:'Tanlandi', lsLook:'Obraz', lookNote:'Model fotolarini admin paneldan qo‘shamiz — hozircha obrazlar mahsulotlardan yig‘ilgan.',
        gridE:'Katalog', gridH:'Har qanday fitga kiyim', streetE:'Koʻcha', streetH:'Dadil kiyishadi', streetS:'Kiyimlarimiz ko‘chada qanday ko‘rinadi. @milaisss deb belgilang — rasmingiz shu yerda chiqishi mumkin.', streetPh:'Bu yerda xaridorlar fotolari bo‘ladi', shopIt:'Kiyimlarni ko‘rish',
        c1:'Kechki avtoturargoh', c2:'Zinapoya, tush', fabE:'Sifat', fabH:'Vijdonan tikilgan', fabS:'Har bir kiyim — qo‘lda seziladigan zich mato va yuzlab yuvishga chidaydigan choklar.', fabPh:'Matoning yirik fotosi',
        f1:'Zich futer', f1p:'Ichi yumshoq, tashqi tomoni zich, manjetlar yuvishdan keyin ham shaklini saqlaydi.', f2:'Ikki qavatli kapyushon', f2p:'Ikki qavat mato va yassi bog‘ichlar — kapyushon shaklini yo‘qotmaydi.', f3:'Zich paxta', f3p:'Erkin bichim, tushirilgan yelka, qo‘sh chokli yoqa.',
-       bandH:'Oddiy kiyim. Dadil uslub', bandP:'Yangi droplar, yopiq chegirmalar va do‘kon yangiliklari birinchi bo‘lib.', bandPh:'Kampaniya fotosi', fShop:'Do‘kon', fHelp:'Yordam', fAbout:'milaisss', fFollow:'Tarmoqlarda', fNew:'Yangiliklar', fCart:'Savat', fFav:'Sevimlilar', fOrders:'Buyurtmalarim', fFaq:'Savollar', fSupport:'Qo‘llab-quvvatlash', fOffer:'Oferta', fRet:'Qaytarish 7 kun', fShip:'850 000 so‘mdan bepul yetkazish' },
+       bandH:'Oddiy kiyim. Dadil uslub', bandP:'Yangi mahsulotlar va do‘kon yangiliklari.', bandPh:'Kampaniya fotosi', fShop:'Do‘kon', fHelp:'Yordam', fAbout:'milaisss', fFollow:'Tarmoqlarda', fNew:'Yangiliklar', fCart:'Savat', fFav:'Sevimlilar', fOrders:'Buyurtmalarim', fFaq:'Savollar', fSupport:'Qo‘llab-quvvatlash', fOffer:'Oferta', fRet:'Qaytarish 7 kun', fShip:'850 000 so‘mdan bepul yetkazish' },
   tr:{ nav1:'Katalog', nav2:'Yeniler', nav3:'Kombinler', nav4:'SSS', nav5:'Yorumlar', drag:'Kaydır →', size:'Beden', guide:'Beden tablosu', more:'Satın al', catsE:'Kategoriler', catsH:'Kalıpla başla', all:'Tümü', styles:'model',
        lookE:'Lookbook', lookH:'Kombini tamamla.', lookS:'Baştan aşağı hazır kombinler. Bir parçaya dokun — kartı açılır.', inLook:'Bu kombinde', pcs:'parça', lookCta:'Kombindeki parçalar', lsTotal:'Toplam', lsCheckout:'Siparişi tamamla', lsPick:'Beden seçin', lsNone:'Stokta yok', lsSel:'Seçildi', lsLook:'Kombin', lookNote:'Model fotoğraflarını panelden ekleyeceğiz — şimdilik kombinler ürünlerden oluşuyor.',
        gridE:'Katalog', gridH:'Her tarza bir parça', streetE:'Sokak', streetH:'Cesurca giyiliyor', streetS:'Ürünlerimiz sokakta nasıl duruyor. @milaisss etiketle — fotoğrafın burada olabilir.', streetPh:'Burada müşteri fotoğrafları olacak', shopIt:'Parçaları gör',
        c1:'Gece otoparkı', c2:'Merdiven, öğlen', fabE:'Kalite', fabH:'Özenle yapıldı', fabS:'Her parça elinde hissettiğin kalın bir kumaş ve yüzlerce yıkamaya dayanan dikişler.', fabPh:'Kumaşın yakın çekimi',
        f1:'Kalın sweat kumaş', f1p:'İçi yumuşak şardonlu, dışı sık örgü; manşetler yıkamadan sonra formunu korur.', f2:'Çift kat kapüşon', f2p:'İki kat kumaş ve yassı ipler — kapüşon formunu kaybetmez.', f3:'Kalın pamuk', f3p:'Rahat kesim, düşük omuz, çift dikişli ribana yaka.',
-       bandH:'Sade parçalar. Cesur stil', bandP:'Yeni droplar, özel indirimler ve mağaza haberleri ilk sende.', bandPh:'Kampanya fotoğrafı', fShop:'Mağaza', fHelp:'Yardım', fAbout:'milaisss', fFollow:'Bizi takip et', fNew:'Yeniler', fCart:'Sepet', fFav:'Favoriler', fOrders:'Siparişlerim', fFaq:'SSS', fSupport:'Destek', fOffer:'Sözleşme', fRet:'7 gün iade', fShip:'850 000 sum üzeri ücretsiz kargo' },
+       bandH:'Sade parçalar. Cesur stil', bandP:'Yeni ürünler ve mağaza haberleri.', bandPh:'Kampanya fotoğrafı', fShop:'Mağaza', fHelp:'Yardım', fAbout:'milaisss', fFollow:'Bizi takip et', fNew:'Yeniler', fCart:'Sepet', fFav:'Favoriler', fOrders:'Siparişlerim', fFaq:'SSS', fSupport:'Destek', fOffer:'Sözleşme', fRet:'7 gün iade', fShip:'850 000 sum üzeri ücretsiz kargo' },
   az:{ nav1:'Kataloq', nav2:'Yeniliklər', nav3:'Obrazlar', nav4:'Suallar', nav5:'Rəylər', drag:'Sürüşdür →', size:'Ölçü', guide:'Ölçü cədvəli', more:'Satın al', catsE:'Kateqoriyalar', catsH:'Fitdən başla', all:'Hamısı', styles:'model',
        lookE:'Lukbuk', lookH:'Obrazı topla.', lookS:'Başdan ayağa hazır obrazlar. Geyimə toxun — kartı açılacaq.', inLook:'Bu obrazda', pcs:'ədəd', lookCta:'Obrazın geyimlərinə bax', lsTotal:'Cəmi', lsCheckout:'Sifarişi rəsmiləşdir', lsPick:'Ölçü seçin', lsNone:'Mövcud deyil', lsSel:'Seçildi', lsLook:'Obraz', lookNote:'Model şəkillərini admin paneldən əlavə edəcəyik — hələlik obrazlar məhsullardan yığılıb.',
        gridE:'Kataloq', gridH:'Hər fitə bir geyim', streetE:'Küçə', streetH:'Cəsarətlə geyinirlər', streetS:'Geyimlərimiz küçədə necə görünür. @milaisss qeyd et — şəklin burada ola bilər.', streetPh:'Burada alıcıların şəkilləri olacaq', shopIt:'Geyimlərə bax',
        c1:'Axşam dayanacağı', c2:'Pilləkən, günorta', fabE:'Keyfiyyət', fabH:'Vicdanla tikilib', fabS:'Hər geyim — əldə hiss olunan sıx parça və yüzlərlə yuyulmaya dözən tikişlər.', fabPh:'Parçanın yaxın planı',
        f1:'Sıx futer', f1p:'İçi yumşaq, çölü sıx toxuma, manjetlər yuyulmadan sonra formasını saxlayır.', f2:'İkiqat kapüşon', f2p:'İki qat parça və yastı bağlar — kapüşon formasını itirmir.', f3:'Sıx pambıq', f3p:'Sərbəst biçim, düşük çiyin, ikiqat tikişli yaxa.',
-       bandH:'Sadə geyimlər. Cəsur üslub', bandP:'Yeni droplar, qapalı endirimlər və mağaza xəbərləri ilk sənə.', bandPh:'Kampaniya şəkli', fShop:'Mağaza', fHelp:'Kömək', fAbout:'milaisss', fFollow:'Sosial şəbəkələr', fNew:'Yeniliklər', fCart:'Səbət', fFav:'Seçilmişlər', fOrders:'Sifarişlərim', fFaq:'Suallar', fSupport:'Dəstək', fOffer:'Oferta', fRet:'7 gün qaytarma', fShip:'850 000 sumdan pulsuz çatdırılma' },
+       bandH:'Sadə geyimlər. Cəsur üslub', bandP:'Yeni məhsullar və mağaza xəbərləri.', bandPh:'Kampaniya şəkli', fShop:'Mağaza', fHelp:'Kömək', fAbout:'milaisss', fFollow:'Sosial şəbəkələr', fNew:'Yeniliklər', fCart:'Səbət', fFav:'Seçilmişlər', fOrders:'Sifarişlərim', fFaq:'Suallar', fSupport:'Dəstək', fOffer:'Oferta', fRet:'7 gün qaytarma', fShip:'850 000 sumdan pulsuz çatdırılma' },
   en:{ nav1:'Shop', nav2:'New in', nav3:'Lookbook', nav4:'FAQ', nav5:'Reviews', drag:'Swipe →', size:'Size', guide:'Size guide', more:'Shop now', catsE:'Shop by category', catsH:'Start with the fit', all:'View all', styles:'styles',
        lookE:'The lookbook', lookH:'Shop the look.', lookS:'Looks styled head to toe. Tap a piece to open it.', inLook:'In this look', pcs:'pieces', lookCta:'Shop the pieces', lsTotal:'Total', lsCheckout:'Checkout', lsPick:'Choose a size', lsNone:'Out of stock', lsSel:'Selected', lsLook:'Look', lookNote:'Model photos will come from the admin panel — for now looks are built from products.',
        gridE:'The catalog', gridH:'A piece for every fit', streetE:'Street file', streetH:'Worn loud', streetS:'How our pieces look on the street. Tag @milaisss to be featured.', streetPh:'Customer photos will appear here', shopIt:'Shop the pieces',
        c1:'Night garage', c2:'Stairwell, noon', fabE:'Made to last', fabH:'Built heavy', fabS:'Every piece starts with fabric you can feel, finished to survive a hundred washes.', fabPh:'Fabric close-up',
        f1:'Heavy brushed fleece', f1p:'Brushed inside, dense loop outside, cuffs that keep their shape after washing.', f2:'Double-lined hood', f2p:'Two layers and flat drawcords — the hood keeps its shape.', f3:'Heavy cotton jersey', f3p:'Boxy fit, dropped shoulder, rib collar with twin-needle stitching.',
-       bandH:'Simple pieces. Loud style', bandP:'New drops, private sales and shop news — first.', bandPh:'Campaign photo', fShop:'Shop', fHelp:'Help', fAbout:'milaisss', fFollow:'Follow', fNew:'New in', fCart:'Bag', fFav:'Favorites', fOrders:'My orders', fFaq:'FAQ', fSupport:'Support', fOffer:'Terms', fRet:'7-day returns', fShip:'Free delivery from 850 000 sum' }
+       bandH:'Simple pieces. Loud style', bandP:'New arrivals and shop news.', bandPh:'Campaign photo', fShop:'Shop', fHelp:'Help', fAbout:'milaisss', fFollow:'Follow', fNew:'New in', fCart:'Bag', fFav:'Favorites', fOrders:'My orders', fFaq:'FAQ', fSupport:'Support', fOffer:'Terms', fRet:'7-day returns', fShip:'Free delivery from 850 000 sum' }
 };
 const T = k => (NX[lang] && NX[lang][k]) || NX.ru[k] || k;
 const NX_PL = { ru:{ pcs:['вещь','вещи','вещей'], styles:['модель','модели','моделей'] }, en:{ pcs:['piece','pieces','pieces'], styles:['style','styles','styles'] } };
