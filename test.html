@@ -4512,6 +4512,7 @@ db.collection('test_products').onSnapshot(snap => { // ТЕСТ: свои тов
   if (!snap.metadata.fromCache) openDeepLinkProduct._net = true;
   else if (!openDeepLinkProduct._wait) openDeepLinkProduct._wait = setTimeout(() => { openDeepLinkProduct._net = true; openDeepLinkProduct(); }, 8000);
   openDeepLinkProduct();
+  try{ refreshOpenProduct(); }catch(e){}
   // открытый товар удалили или скрыли — уходим на главную с понятным сообщением
   try{ if (!snap.metadata.fromCache && currentProduct && document.getElementById('detail').classList.contains('active') && !products.some(p => p.id === currentProduct.id)){ showScreen('home'); showToast(t('linkGone')); } }catch(e){}
   openDeepLinkReview();
@@ -5788,6 +5789,17 @@ function openReviews(){
   showScreen('reviewsScreen');
 }
 
+// открытая карточка показана из памяти браузера, а база прислала новое (цена, остатки, размеры) — обновляем на месте:
+// выбранный цвет, размер, фото и прокрутка остаются
+function refreshOpenProduct(){
+  if (!currentProduct || !document.getElementById('detail').classList.contains('active')) return;
+  const p = products.find(x => x.id === currentProduct.id); if (!p || p === currentProduct) return;
+  const sig = x => JSON.stringify(['name','nameTranslations','desc','descTranslations','price','discount','sub','type','image','sizes','colors','stock','emoji'].map(k => x[k] === undefined ? null : x[k])) + discOf(x);
+  if (sig(p) === sig(currentProduct)){ currentProduct = p; return; }
+  const c = currentColors[selectedColorIdx], car = document.getElementById('detailCarousel');
+  const img = currentDetailImages[car.clientWidth ? Math.round(car.scrollLeft / car.clientWidth) : 0];
+  openProduct(p.id, c && c.name, selectedSize || undefined, img, { refresh: true });
+}
 function openProduct(id, preferredColor, preferredSize, preferredImage, opts){
   currentProduct = products.find(p => p.id === id);
   if (!currentProduct) return;
@@ -6030,12 +6042,18 @@ function openProduct(id, preferredColor, preferredSize, preferredImage, opts){
     refreshStockUI(selectedColorIdx);
   }
 
-  showScreen('detail');
+  if (!(opts && opts.refresh)) showScreen('detail');
 
   // открыли из «Избранного» — сразу листаем галерею к сохранённой фотографии (иначе — к фото выбранного цвета)
   const _favIdx = preferredImage ? currentDetailImages.indexOf(preferredImage) : -1;
   const _startIdx = _favIdx > -1 ? _favIdx : galPending;
   galPending = -1;
+  if (opts && opts.refresh){ // карточка уже на экране — фото возвращаем сразу, без прыжка
+    clearTimeout(carousel._t); clearTimeout(carousel._gt); galTarget = -1;
+    const at = _favIdx > -1 && colorOfPhoto[_favIdx] === selectedColorIdx ? _favIdx : (colorStarts[selectedColorIdx] || 0);
+    carousel.scrollTo({ left: at * carousel.clientWidth, behavior: 'instant' }); updateActivePhoto(at);
+    return;
+  }
   if (_startIdx > 0) requestAnimationFrame(() => {
     galTarget = _startIdx;
     carousel.scrollLeft = _startIdx * carousel.clientWidth;
