@@ -152,23 +152,23 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .grid .card:nth-child(-n+6){ animation:cardFadeIn .28s cubic-bezier(.22,1,.36,1) both; } .grid .card:nth-child(2){ animation-delay:.03s; } .grid .card:nth-child(3){ animation-delay:.06s; } .grid .card:nth-child(4){ animation-delay:.09s; } .grid .card:nth-child(5){ animation-delay:.12s; } .grid .card:nth-child(6){ animation-delay:.15s; }
   body.revisit .grid .card, body.revisit .cat-pills-row .cat-pill{ animation:none !important; }
 
-  .cat-pills-row{ display:flex; align-items:center; gap:10px; padding:0 20px 20px; overflow-x:auto; scrollbar-width:none; }
+  .cat-pills-row{ display:flex; align-items:flex-start; gap:6px; padding:4px 10px 18px; overflow-x:auto; scrollbar-width:none; }
   .cat-pills-row::-webkit-scrollbar{ display:none; }
-  .cat-pill{ flex:0 0 auto; height:46px; min-width:46px; border-radius:100px; display:flex; align-items:center; padding:0; justify-content:center; background:var(--stone); border:1px solid var(--line); color:var(--on-stone, var(--ink)); font-weight:700; font-size:13px; cursor:pointer; white-space:nowrap; overflow:hidden; animation: cardFadeIn .4s ease both; transition:background .45s ease, border-color .45s ease, padding .55s cubic-bezier(.22,1,.36,1); }
+  /* категория: круг со значком и подпись под ним */
+  .cat-pill{ flex:0 0 76px; width:76px; display:flex; flex-direction:column; align-items:center; gap:7px; padding:0; border:0; background:none; font:inherit; color:var(--ink); cursor:pointer; -webkit-tap-highlight-color:transparent; animation:cardFadeIn .4s ease both; }
   .cat-pill .icon, .cat-pill-mini .icon{ color:var(--icon-cat) !important; }
   .cat-pill .icon svg, .cat-pill-mini .icon svg, .cat-pill .icon svg *, .cat-pill-mini .icon svg *{ stroke:currentColor !important; }
   .cat-pill .icon svg [fill]:not([fill="none"]), .cat-pill-mini .icon svg [fill]:not([fill="none"]){ fill:currentColor !important; }
   .cat-pill .icon svg[fill]:not([fill="none"]), .cat-pill-mini .icon svg[fill]:not([fill="none"]){ fill:currentColor !important; }
   .cat-pill.active .icon, .cat-pill-mini.active .icon{ color:var(--on-ink) !important; }
-  .cat-pill .icon{ font-size:19px; line-height:1; flex-shrink:0; display:inline-flex; align-items:center; justify-content:center; height:100%; position:relative; top:1px; }
-  .cat-pill .icon svg, .cat-pill .icon img{ width:22px !important; height:22px !important; max-width:22px; max-height:22px; flex-shrink:0; }
+  .cat-pill .icon{ position:relative; width:56px; height:56px; box-sizing:border-box; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:22px; line-height:1; background:var(--stone); border:1px solid var(--line); transition:background .3s ease, border-color .3s ease, color .3s ease, transform .3s cubic-bezier(.2,.7,.2,1); }
+  .cat-pill:active .icon{ transform:scale(.94); } @media (hover:hover){ .cat-pill:not(.active):hover .icon{ border-color:var(--ink); transform:translateY(-2px); } }
+  .cat-pill:focus-visible{ outline:none; } .cat-pill:focus-visible .icon{ outline:2px solid var(--ink); outline-offset:2px; }
+  .cat-pill .icon svg, .cat-pill .icon img{ width:24px !important; height:24px !important; max-width:24px; max-height:24px; flex-shrink:0; }
   .cat-pill-mini .icon svg, .cat-pill-mini .icon img{ width:16px !important; height:16px !important; max-width:16px; max-height:16px; flex-shrink:0; } /* своя иконка из админки не вылезает за кнопку */
-  .cat-pill .label{ display:inline-block; max-width:0; opacity:0; overflow:hidden; white-space:nowrap; margin-left:0; font-family:var(--catfont, inherit); transition:max-width .55s cubic-bezier(.22,1,.36,1), opacity .5s ease, margin-left .55s cubic-bezier(.22,1,.36,1); }
-  .cat-pill.active{ background:var(--ink); color:var(--on-ink); border-color:var(--ink); padding:0 18px 0 14px; }
-  .cat-pill.active .label{ max-width:140px; opacity:1; margin-left:8px; transition-delay:.15s; }
+  .cat-pill .label{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; width:82px; margin:0 -3px; font-family:var(--catfont, inherit); font-size:12px; font-weight:600; line-height:1.25; text-align:center; overflow-wrap:break-word; text-wrap:balance; }
+  .cat-pill.active .icon{ background:var(--ink); border-color:var(--ink); } .cat-pill.active .label{ font-weight:800; }
   /* кнопка без иконки (например «All») — надпись видна всегда, как иконка у остальных */
-  .cat-pill.text-only{ padding:0 18px; }
-  .cat-pill.text-only .label, .cat-pill.text-only.active .label{ max-width:none; opacity:1; margin-left:0; transition-delay:0s; }
   .cat-pills-row .cat-pill:nth-child(1){ animation-delay:0s; }
   .cat-pills-row .cat-pill:nth-child(2){ animation-delay:.05s; }
   .cat-pills-row .cat-pill:nth-child(3){ animation-delay:.1s; }
@@ -179,19 +179,20 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .cat-pill-mini .icon{ font-size:14px; line-height:1; display:inline-flex; align-items:center; justify-content:center; position:relative; top:1px; }
   .cat-pill-mini.active{ background:var(--ink); color:var(--on-ink); border-color:var(--ink); }
   /* ===== Новый год: яркая сверкающая кнопка категории ===== */
-  .cat-pill.ny, .cat-pill-mini.ny, .cat-pill.ny.active, .cat-pill-mini.ny.active{
+  .cat-pill.ny .icon, .cat-pill-mini.ny, .cat-pill.ny.active .icon, .cat-pill-mini.ny.active{
     position:relative; overflow:hidden; isolation:isolate; color:#fff; border-color:#F2C14E;
     background:linear-gradient(115deg, #7A0C1E 0%, #C8102E 28%, #E9B43C 50%, #C8102E 72%, #0E5A38 100%);
     background-size:280% 100%; 
   }
-  .cat-pill.ny .label, .cat-pill-mini.ny .label{ color:#fff; text-shadow:0 1px 2px rgba(80,0,10,.45); position:relative; z-index:2; }
-  .cat-pill.ny .icon, .cat-pill-mini.ny .icon, .cat-pill.ny.active .icon, .cat-pill-mini.ny.active .icon{ color:#FFF4D6 !important; position:relative; z-index:2; filter:drop-shadow(0 0 3px rgba(255,214,102,.8)); }
+  .cat-pill-mini.ny .label{ color:#fff; text-shadow:0 1px 2px rgba(80,0,10,.45); position:relative; z-index:2; }
+  .cat-pill.ny .icon, .cat-pill.ny.active .icon{ color:#FFF4D6 !important; } .cat-pill.ny .icon svg{ position:relative; z-index:2; } .cat-pill.ny.active .icon{ box-shadow:0 0 0 2px var(--bg), 0 0 0 4px var(--ink); }
+  .cat-pill-mini.ny .icon, .cat-pill-mini.ny.active .icon{ color:#FFF4D6 !important; position:relative; z-index:2; filter:drop-shadow(0 0 3px rgba(255,214,102,.8)); }
   .cat-pill.ny .icon svg path.ny-star, .cat-pill-mini.ny .icon svg path.ny-star{ fill:#FFD54A !important; stroke:#FFD54A !important; transform-box:fill-box; transform-origin:center;  }
   /* блик, пробегающий по кнопке */
-  .cat-pill.ny::after, .cat-pill-mini.ny::after{ content:''; position:absolute; inset:0; z-index:1; pointer-events:none;
+  .cat-pill.ny .icon::after, .cat-pill-mini.ny::after{ content:''; position:absolute; inset:0; z-index:1; pointer-events:none;
     background:linear-gradient(105deg, transparent 35%, rgba(255,255,255,.6) 50%, transparent 65%); transform:translateX(-130%);  }
   /* мерцающие искры */
-  .cat-pill.ny::before, .cat-pill-mini.ny::before{ content:''; position:absolute; inset:0; z-index:1; pointer-events:none;
+  .cat-pill.ny .icon::before, .cat-pill-mini.ny::before{ content:''; position:absolute; inset:0; z-index:1; pointer-events:none;
     background:
       radial-gradient(circle at 18% 28%, #fff 0 1px, transparent 1.6px),
       radial-gradient(circle at 78% 22%, #FFE9A8 0 1.2px, transparent 1.8px),
@@ -204,7 +205,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   @keyframes nyShine{ 0%,55%{ transform:translateX(-130%); } 85%,100%{ transform:translateX(130%); } }
   @keyframes nyTwinkle{ from{ opacity:.25; } to{ opacity:1; } }
   @keyframes nyStar{ 0%,100%{ transform:scale(1) rotate(0deg); } 50%{ transform:scale(1.25) rotate(18deg); } }
-  @media (prefers-reduced-motion: reduce){ .cat-pill.ny, .cat-pill-mini.ny, .cat-pill.ny::before, .cat-pill.ny::after, .cat-pill-mini.ny::before, .cat-pill-mini.ny::after, .cat-pill.ny .icon svg path.ny-star, .cat-pill-mini.ny .icon svg path.ny-star{ animation:none !important; } }
+  @media (prefers-reduced-motion: reduce){ .cat-pill.ny .icon, .cat-pill-mini.ny, .cat-pill.ny .icon::before, .cat-pill.ny .icon::after, .cat-pill-mini.ny::before, .cat-pill-mini.ny::after, .cat-pill.ny .icon svg path.ny-star, .cat-pill-mini.ny .icon svg path.ny-star{ animation:none !important; } }
 
   .bottomnav{ position:fixed; left:50%; transform:translateX(-50%); bottom:16px; max-width:440px; width:calc(100% - 40px); background:var(--navbg); border-radius:100px; display:flex; justify-content:space-around; padding:12px 10px; z-index:50; }
   .navitem.has-new::after{ content:''; position:absolute; top:3px; left:calc(50% + 6px); width:9px; height:9px; border-radius:50%; background:var(--accent-strong); box-shadow:0 0 0 2px var(--bg); }
@@ -967,7 +968,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
     #cart, #checkoutFlow, #profile, #support, #settings{ max-width:none; }
     #checkoutFlow.screen.active{ max-width:640px; margin-left:auto; margin-right:auto; }
     .topbar{ padding-left:40px; padding-right:40px; }
-    .cat-pills-row{ padding-left:40px; padding-right:40px; }
+    .cat-pills-row{ gap:14px; }
   }
   @media (min-width:1900px){
     .app{ max-width:1760px; }
@@ -2296,7 +2297,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
 <script>
 /* ---------- auto cache-buster: reloads instantly if a newer version exists ---------- */
 (function(){
-  const CURRENT_VERSION = "20270101-5";
+  const CURRENT_VERSION = "20270101-6";
   const openedWith = new URLSearchParams(window.location.search); // с чем пришёл покупатель: ссылку на товар страница успевает убрать из адреса раньше, чем придёт ответ о версии
   try {
     fetch('./version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -3775,7 +3776,10 @@ const NY_TR = { ru:'Новый год', en:'New Year', uz:'Yangi yil', tr:'Yeni 
 const GLASSES_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12.5c0-1 .8-1.5 2-1.5h4.5c1.2 0 2 .6 2 1.6v.4c0 2-1.4 3.5-3.4 3.5H6c-2.3 0-4-1.6-4-4z"/><path d="M22 12.5c0-1-.8-1.5-2-1.5h-4.5c-1.2 0-2 .6-2 1.6v.4c0 2 1.4 3.5 3.4 3.5H18c2.3 0 4-1.6 4-4z"/><path d="M10.5 12.3c1-.6 2-.6 3 0"/><path d="M2.3 11.4L4 7.5M21.7 11.4L20 7.5"/></svg>';
 const PREORDER_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3.5"/><path d="M8 3v4M16 3v4M4 10h16"/><circle cx="17.5" cy="17.5" r="4"/><path d="M17.5 15.6v2l1.3 1"/></svg>';
 const SALE_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>';
-function allCats(){ return (products.some(p => discOf(p) > 0) && !CATEGORIES.includes(SALE_CAT)) ? [...CATEGORIES, SALE_CAT] : CATEGORIES; }
+// порядок категорий: сначала вещи, в конце «Популярные», предзаказ и праздничные
+function catRank(c){ c = String(c).toLowerCase(); const i = [/верх|outer/, /ниж|низ|bottom/, /обув|shoe/, /двойк|комплект/, /аксессуар|accessor/].findIndex(r => r.test(c)); return i >= 0 ? i : isNewYearCat(c) ? 9 : /популяр|popular/.test(c) ? 7 : 6; }
+function allCats(){ const a = (products.some(p => discOf(p) > 0) && !CATEGORIES.includes(SALE_CAT)) ? [...CATEGORIES, SALE_CAT] : [...CATEGORIES]; return a.sort((x, y) => catRank(x) - catRank(y)); }
+function catRow(){ return ['Все', ...(products.some(productInStock) ? [INSTOCK_CAT] : []), ...allCats().filter(c => c !== INSTOCK_CAT && c !== PREORDER_CAT && !isNewYearCat(c)), ...(products.some(p => !productInStock(p)) ? [PREORDER_CAT] : []), ...allCats().filter(isNewYearCat)]; }
 let CATEGORIES = ["Тренды","Oversize","Минимализм","Лимитки"];
 let activeCategory = "Все";
 let btsBranches = [];
@@ -3826,21 +3830,21 @@ function catIconColorFor(key){
 }
 
 /* ---------- category pill buttons (home screen) ---------- */
+const ALL_CAT_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/></svg>';
 function renderCatPills(){
   const wrap = document.getElementById('catPillsRow');
   if (!wrap) return;
-  const items = [{ key: 'Все' }, ...(products.some(productInStock) ? [{ key: INSTOCK_CAT }] : []), ...(products.some(p => !productInStock(p)) ? [{ key: PREORDER_CAT }] : []), ...allCats().filter(c => c !== INSTOCK_CAT && c !== PREORDER_CAT).map(c => ({ key: c }))];
+  const items = catRow().map(key => ({ key }));
   _pillKeys = items.map(it => it.key);
   wrap.innerHTML = items.map((it, i) => {
     const iconColor = catIconColorFor(it.key);
-    const borderStyle = '';
     const glyphStyle = iconColor ? `color:${iconColor};` : '';
-    const icon = catIconFor(it.key, i);
+    const icon = catIconFor(it.key, i) || (it.key === 'Все' ? ALL_CAT_ICON : '');
     return `
-    <div class="cat-pill ${icon ? '' : 'text-only'} ${activeCategory===it.key?'active':''}${isNewYearCat(it.key) ? ' ny' : ''}" style="${borderStyle}" onclick="selectMainCategory('${it.key.replace(/'/g,"\\'")}')">
-      ${icon ? `<span class="icon" style="${glyphStyle}">${icon}</span>` : ''}
+    <button type="button" class="cat-pill ${activeCategory===it.key?'active':''}${isNewYearCat(it.key) ? ' ny' : ''}" aria-pressed="${activeCategory===it.key}" onclick="selectMainCategory('${it.key.replace(/'/g,"\\'")}')">
+      <span class="icon" style="${glyphStyle}">${icon}</span>
       <span class="label">${translateCategory(it.key)}</span>
-    </div>
+    </button>
   `;
   }).join('');
 }
@@ -3851,7 +3855,7 @@ function selectMainCategory(cat){
   if (searchQuery) { searchQuery = ''; const si = document.getElementById('searchInput'); if (si) si.value = ''; const sc = document.getElementById('searchClear'); if (sc) sc.classList.remove('show'); }
   const pills = document.querySelectorAll('#catPillsRow .cat-pill');
   if (pills.length && pills.length === _pillKeys.length){
-    pills.forEach((el, i) => el.classList.toggle('active', _pillKeys[i] === cat));
+    pills.forEach((el, i) => { const on = _pillKeys[i] === cat; el.classList.toggle('active', on); el.setAttribute('aria-pressed', on); });
     centerActivePill(document.getElementById('catPillsRow'), true); // только по горизонтали — страница вверх-вниз не дёргается
   } else renderCatPills();
   renderMainGrid();
@@ -4188,7 +4192,7 @@ function centerActivePill(wrap, smooth){
 function renderShopAllCats(smooth){
   const wrap = document.getElementById('shopAllCats');
   const keepLeft = wrap ? wrap.scrollLeft : 0;
-  const items = ['Все', ...(products.some(productInStock) ? [INSTOCK_CAT] : []), ...(products.some(p => !productInStock(p)) ? [PREORDER_CAT] : []), ...allCats().filter(c => c !== INSTOCK_CAT && c !== PREORDER_CAT)];
+  const items = catRow();
   wrap.innerHTML = items.map((cat, i) => {
     const iconColor = catIconColorFor(cat);
     const borderStyle = '';
@@ -4294,7 +4298,14 @@ function toggleDrawerInfo(id){
   el.classList.toggle('open', open);
   el.style.maxHeight = open ? (el.scrollHeight + 20) + 'px' : '0px';
 }
-function translateCategory(cat){
+// короткие названия вместо длинных и исправления старых автопереводов; новое название, вписанное в админке, показывается как есть
+const CAT_SHOW = {
+  ru:{ 'верхняя одежда':'Верх', 'нижняя одежда':'Низ', 'двойка':'Комплекты' },
+  uz:{ 'kki qismli to‘plam':'Komplektlar', 'pastki kiyimlar':'Pastki kiyim', 'mashhur':'Ommabop', 'mashur':'Ommabop' },
+  tr:{ 'diş giyim':'Dış giyim' }
+};
+function translateCategory(cat){ const v = String(translateCategoryRaw(cat) || '').trim().replace(/\.$/, ''); const n = (CAT_SHOW[lang] || {})[v.toLowerCase()] || v; return n.charAt(0).toLocaleUpperCase(lang) + n.slice(1); }
+function translateCategoryRaw(cat){
   if (cat === 'Все') return t('allCat');
   if (cat === SALE_CAT && !(categoryTranslations[cat] && categoryTranslations[cat][lang])) return t('catSale');
   if (cat === INSTOCK_CAT && !(categoryTranslations[cat] && categoryTranslations[cat][lang])) return t('inStockWord');
