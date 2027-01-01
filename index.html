@@ -2223,6 +2223,18 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   </div>
 </div>
 
+<!-- Click открывается только из Узбекистана: с VPN вместо оплаты была бы пустая страница «403 Forbidden» -->
+<div class="modal-overlay" id="clickGeoModal" style="z-index:700;">
+  <div class="modal-box" style="position:relative;" role="dialog" aria-modal="true" aria-labelledby="clickGeoTitle">
+    <p id="clickGeoTitle" style="font-weight:700; margin-bottom:6px; padding-right:20px;" data-i18n="geoTitle">Выключите VPN, чтобы оплатить</p>
+    <p style="font-size:13px;" data-i18n="geoText">Click открывается только из Узбекистана. Выключите VPN и нажмите «Продолжить оплату».</p>
+    <p id="clickGeoStill" role="status" style="font-size:13px; font-weight:700;" data-i18n="geoStill" hidden>VPN ещё включён</p>
+    <span onclick="closeClickGeo()" style="position:absolute; top:10px; right:14px; font-size:20px; opacity:.8; cursor:pointer;" aria-label="close">×</span>
+    <button type="button" id="clickGeoBtn" onclick="retryClickGeo()" data-i18n="geoRetry">Продолжить оплату</button>
+    <button type="button" class="modal-sec" onclick="openClickAnyway()" data-i18n="geoAnyway">Всё равно открыть Click</button>
+  </div>
+</div>
+
 <!-- доплата 70% по ссылке из Telegram: работает на любом устройстве, даже где клиент не входил -->
 <div class="modal-overlay" id="balPayModal">
   <div class="modal-box" style="position:relative;">
@@ -2297,7 +2309,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
 <script>
 /* ---------- auto cache-buster: reloads instantly if a newer version exists ---------- */
 (function(){
-  const CURRENT_VERSION = "20270101-7";
+  const CURRENT_VERSION = "20270101-8";
   const openedWith = new URLSearchParams(window.location.search); // с чем пришёл покупатель: ссылку на товар страница успевает убрать из адреса раньше, чем придёт ответ о версии
   try {
     fetch('./version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -3396,11 +3408,11 @@ const STR_UZUM = {
 };
 Object.keys(STR_UZUM).forEach(l => Object.assign(STR[l], STR_UZUM[l]));
 const STR_BAL = {
-  ru:{ balTitle:"Доплата за предзаказ", balText:"Ваш товар приехал 📦 Осталось доплатить {sum} сум. Оплатить до {till}.", balUzum:"Доплатить в Uzum Bank", balClick:"Доплатить через Click" },
-  uz:{ balTitle:"Oldindan buyurtma uchun qolgan to‘lov", balText:"Mahsulotingiz keldi 📦 Yana {sum} so‘m to‘lash qoldi. To‘lash muddati: {till}.", balUzum:"Uzum Bank orqali to‘lash", balClick:"Click orqali to‘lash" },
-  tr:{ balTitle:"Ön sipariş kalan ödemesi", balText:"Ürününüz geldi 📦 Kalan ödeme: {sum} sum. Son ödeme: {till}.", balUzum:"Uzum Bank ile öde", balClick:"Click ile öde" },
-  az:{ balTitle:"Ön sifariş üçün qalan ödəniş", balText:"Məhsulunuz gəldi 📦 Qalan ödəniş: {sum} sum. Son ödəniş: {till}.", balUzum:"Uzum Bank ilə ödə", balClick:"Click ilə ödə" },
-  en:{ balTitle:"Pre-order: remaining payment", balText:"Your item has arrived 📦 Remaining to pay: {sum} sum. Pay by {till}.", balUzum:"Pay in Uzum Bank", balClick:"Pay with Click" }
+  ru:{ geoTitle:"Выключите VPN, чтобы оплатить", geoText:"Click открывается только из Узбекистана. Выключите VPN и нажмите «Продолжить оплату».", geoRetry:"Продолжить оплату", geoAnyway:"Всё равно открыть Click", geoStill:"VPN ещё включён", balTitle:"Доплата за предзаказ", balText:"Ваш товар приехал 📦 Осталось доплатить {sum} сум. Оплатить до {till}.", balUzum:"Доплатить в Uzum Bank", balClick:"Доплатить через Click" },
+  uz:{ geoTitle:"To‘lash uchun VPN’ni o‘chiring", geoText:"Click faqat O‘zbekistondan ochiladi. VPN’ni o‘chirib, «To‘lovni davom ettirish» tugmasini bosing.", geoRetry:"To‘lovni davom ettirish", geoAnyway:"Baribir Click’ni ochish", geoStill:"VPN hali yoqilgan", balTitle:"Oldindan buyurtma uchun qolgan to‘lov", balText:"Mahsulotingiz keldi 📦 Yana {sum} so‘m to‘lash qoldi. To‘lash muddati: {till}.", balUzum:"Uzum Bank orqali to‘lash", balClick:"Click orqali to‘lash" },
+  tr:{ geoTitle:"Ödemek için VPN’i kapatın", geoText:"Click yalnızca Özbekistan’dan açılır. VPN’i kapatıp «Ödemeye devam et» düğmesine basın.", geoRetry:"Ödemeye devam et", geoAnyway:"Yine de Click’i aç", geoStill:"VPN hâlâ açık", balTitle:"Ön sipariş kalan ödemesi", balText:"Ürününüz geldi 📦 Kalan ödeme: {sum} sum. Son ödeme: {till}.", balUzum:"Uzum Bank ile öde", balClick:"Click ile öde" },
+  az:{ geoTitle:"Ödəmək üçün VPN-i söndürün", geoText:"Click yalnız Özbəkistandan açılır. VPN-i söndürüb «Ödənişə davam et» düyməsini basın.", geoRetry:"Ödənişə davam et", geoAnyway:"Yenə də Click-i aç", geoStill:"VPN hələ açıqdır", balTitle:"Ön sifariş üçün qalan ödəniş", balText:"Məhsulunuz gəldi 📦 Qalan ödəniş: {sum} sum. Son ödəniş: {till}.", balUzum:"Uzum Bank ilə ödə", balClick:"Click ilə ödə" },
+  en:{ geoTitle:"Turn off your VPN to pay", geoText:"Click only opens from Uzbekistan. Turn off your VPN and tap “Continue to payment”.", geoRetry:"Continue to payment", geoAnyway:"Open Click anyway", geoStill:"Your VPN is still on", balTitle:"Pre-order: remaining payment", balText:"Your item has arrived 📦 Remaining to pay: {sum} sum. Pay by {till}.", balUzum:"Pay in Uzum Bank", balClick:"Pay with Click" }
 };
 Object.keys(STR_BAL).forEach(l => Object.assign(STR[l], STR_BAL[l]));
 const STR_CARTOOS = {
@@ -6799,7 +6811,30 @@ function clickPayUrl(orderId, total){
 }
 function goToClickPay(orderId, total){
   showToast(t('toPayment'));
-  setTimeout(() => { location.href = clickPayUrl(orderId, total); }, 1200);
+  const url = clickPayUrl(orderId, total);
+  Promise.all([visitorAbroad(), new Promise(r => setTimeout(r, 1200))]).then(([abroad]) => {
+    if (!abroad){ location.href = url; return; }
+    _clickUrl = url; document.getElementById('clickGeoStill').hidden = true; document.getElementById('clickGeoModal').classList.add('open');
+  });
+}
+// Click отвечает «403 Forbidden» всем, кто не из Узбекистана (обычно это включённый VPN).
+// true — только когда страна точно известна и это не Узбекистан; нет ответа за 2,5 с — оплату не задерживаем
+let _clickUrl = '';
+function visitorAbroad(){
+  const ask = fetch('https://www.cloudflare.com/cdn-cgi/trace?' + Date.now(), { cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer' })
+    .then(r => r.text()).then(x => { const m = /^loc=([A-Z]{2})$/m.exec(x); return !!m && m[1] !== 'UZ' && m[1] !== 'XX'; }).catch(() => false);
+  return Promise.race([ask, new Promise(r => setTimeout(() => r(false), 2500))]);
+}
+// закрыл окно — показываем «Мои заказы»: там заказ ждёт с кнопкой оплаты
+function closeClickGeo(){ document.getElementById('clickGeoModal').classList.remove('open'); if (!cart.length) closeUzumModal(); }
+function openClickAnyway(){ if (_clickUrl) location.href = _clickUrl; }
+async function retryClickGeo(){
+  const b = document.getElementById('clickGeoBtn'); if (b.disabled) return;
+  b.disabled = true;
+  const abroad = await visitorAbroad();
+  b.disabled = false;
+  document.getElementById('clickGeoStill').hidden = !abroad;
+  if (!abroad) openClickAnyway();
 }
 function payOrderAgain(orderId){
   const o = (_lastOrders || []).find(x => x.id === orderId);
