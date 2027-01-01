@@ -1279,9 +1279,10 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .mo-dk{ position:absolute; left:-2px; right:-2px; top:-2px; height:250%; background:linear-gradient(var(--sc0) 42%, var(--glow) 49%, var(--sc9) 60%); pointer-events:none; }
   .mo-dk{ transform:none; } .mo.lit.first .mo-dk{ animation:moLit 1.6s cubic-bezier(.45,.05,.3,1) both; } html:not([data-theme="dark"]) .mo.lit.first .mo-dk{ animation-duration:1s; animation-timing-function:var(--e-out); }
   @keyframes moLit{ from{ transform:translateY(-60%); } to{ transform:none; } }
-  .mo.off .mo-fr img, .mo.off .mo-fr video, .mo.off .mo-nm, .mo.off .mo-its{ opacity:0; transition:opacity .18s var(--e-in); }
-  .mo.lit .mo-nm > *, .mo.lit .mo-it{ animation:moUp .24s var(--e-out) both; animation-delay:calc(.2s + var(--k,0) * .04s); }
-  @keyframes moUp{ from{ opacity:0; transform:translateY(8px); } }
+  .mo.off .mo-fr img, .mo.off .mo-fr video{ opacity:0; transition:opacity .18s var(--e-in); }
+  .mo.off .mo-nm, .mo.off .mo-its{ opacity:0; filter:blur(8px); transition:opacity .24s ease-in, filter .24s ease-in; } /* вещи образа уходят в размытие */
+  .mo.lit .mo-nm > *, .mo.lit .mo-it{ animation:moUp .85s cubic-bezier(.3,.5,.25,1) both; animation-delay:calc(.08s + var(--k,0) * .08s); } /* и по очереди проступают из размытия */
+  @keyframes moUp{ from{ opacity:0; filter:blur(14px); transform:translateY(10px); } }
   .mo-tag{ position:absolute; right:16px; top:13px; z-index:3; color:var(--tag); font-size:13px; font-weight:500; line-height:1.4; font-variant-numeric:tabular-nums; pointer-events:none; }
   .mo-ar{ position:absolute; top:50%; z-index:3; width:40px; height:40px; margin-top:-20px; border:1px solid var(--ar-l); border-radius:50%; background:var(--ar); color:var(--ink); display:grid; place-items:center; cursor:pointer; transition:background-color .2s, scale .18s var(--e-out); }
   .mo-ar::after{ content:''; position:absolute; inset:-4px; }
@@ -1318,7 +1319,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
     .mo-nm b{ font-size:22px; } .mo-nm span{ font-size:20px; } .mo-go{ margin:12px 0 0; }
   }
   @media (hover:hover){ .mo-ar:hover{ background:var(--ar-h); } .mo-ar.r:hover svg{ translate:4px 0; } .mo-ar.l:hover svg{ translate:-4px 0; } .mo-ths button:hover{ opacity:1; } .mo-it:hover{ border-color:var(--hov); } }
-  @media (prefers-reduced-motion: reduce){ .mo .mo-fr img, .mo .mo-dk, .mo .mo-nm > *, .mo .mo-it{ animation:none !important; } }
+  @media (prefers-reduced-motion: reduce){ .mo.off .mo-nm, .mo.off .mo-its{ filter:none; } .mo .mo-fr img, .mo .mo-dk, .mo .mo-nm > *, .mo .mo-it{ animation:none !important; } }
   .nx-ls-sz button.pre{ position:relative; border-color:color-mix(in srgb, var(--accent-strong, #E07A2E) 55%, transparent); }
   .nx-ls-sz button.pre::after{ content:''; position:absolute; top:3px; right:5px; width:6px; height:6px; border-radius:50%; background:var(--accent-strong, #E07A2E); }
   .nx-ls-leg{ font-size:12px; color:var(--muted); margin:10px 0 2px; } .nx-ls-leg i{ display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--accent-strong, #E07A2E); margin-right:5px; vertical-align:1px; }
@@ -2309,7 +2310,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
 <script>
 /* ---------- auto cache-buster: reloads instantly if a newer version exists ---------- */
 (function(){
-  const CURRENT_VERSION = "20270101-8";
+  const CURRENT_VERSION = "20270102-1";
   const openedWith = new URLSearchParams(window.location.search); // с чем пришёл покупатель: ссылку на товар страница успевает убрать из адреса раньше, чем придёт ответ о версии
   try {
     fetch('./version.txt?t=' + Date.now(), { cache: 'no-store' })
@@ -8130,20 +8131,22 @@ const moPic = x => okUrl([x.c.image].concat(x.c.images || []).find(u => String(u
 const moStill = () => matchMedia('(prefers-reduced-motion: reduce)').matches, moWait = ms => new Promise(r => setTimeout(r, ms));
 const MO_SZ = '(min-width:900px) 540px, 75vh', moSet = f => [600, 900, 1300].map(w => `${moUrl(f, w)} ${w}w`).join(', ');
 function moLoad(l){ if (!l) return Promise.resolve(); const im = new Image(); im.sizes = MO_SZ; im.srcset = moSet(l.f); im.src = moUrl(l.f, 900); return im.decode().catch(() => {}); }
+// фото вещей готовим заранее, чтобы они проступали вместе с карточкой, а не выскакивали позже
+function moPics(l){ return Promise.all(((l && l.pieces) || []).map(x => { const im = new Image(); im.src = moPic(x); return im.decode().catch(() => {}); })); }
 function moImgSet(l){ const im = $('moImg'); im.sizes = MO_SZ; im.srcset = moSet(l.f); im.src = moUrl(l.f, 900); im.alt = moName(l); }
 // смена образа: свет гаснет (180 мс) → темнота → загорается следующий; быстрые нажатия — показываем только последний
 async function moShow(i, first, auto){
   const n = moL.length; if (!n) return; i = (i + n) % n; const m = $('mo'), l = moL[i], tok = ++moTok, v = $('moVid'); moI = i; clearTimeout(moTm);
   moMark(first);
   m.classList.add('off'); v.pause();
-  await Promise.all([moWait(first ? 0 : 240), Promise.race([moLoad(l), moWait(2500)])]);
+  await Promise.all([moWait(first ? 0 : 240), Promise.race([moLoad(l), moWait(2500)]), Promise.race([moPics(l), moWait(first ? 0 : 700)])]);
   if (tok !== moTok) return;
   v.classList.remove('on'); v.removeAttribute('src'); v.load();
   moImgSet(l);
   $('moNm').innerHTML = `<b>${escN(moName(l))}</b><span style="--k:1">${fmt(l.pieces.reduce((s, x) => s + effPrice(x.p), 0))}</span>`;
-  $('moIts').innerHTML = l.pieces.map((x, k) => `<button type="button" class="mo-it" style="--k:${k + 2}" data-id="${escN(x.p.id)}"><i><img src="${escN(moPic(x))}" alt="" loading="lazy" decoding="async"></i><span>${escN(nameOf(x.p))}</span><b>${fmt(effPrice(x.p))}</b></button>`).join('');
+  $('moIts').innerHTML = l.pieces.map((x, k) => `<button type="button" class="mo-it" style="--k:${k + 2}" data-id="${escN(x.p.id)}"><i><img src="${escN(moPic(x))}" alt=""></i><span>${escN(nameOf(x.p))}</span><b>${fmt(effPrice(x.p))}</b></button>`).join('');
   m.classList.remove('lit', 'first'); void m.offsetWidth; m.classList.add('lit'); if (first) m.classList.add('first'); m.classList.remove('off');
-  moPlay(l, tok); setTimeout(() => { if (tok === moTok) moLoad(moL[(i + 1) % n]); }, 1200); moAuto(first || auto ? 4760 : 8000);
+  moPlay(l, tok); setTimeout(() => { if (tok === moTok){ moLoad(moL[(i + 1) % n]); moPics(moL[(i + 1) % n]); } }, 1200); moAuto(first || auto ? 4760 : 8000);
 }
 // ролик: сначала фото, поверх плавно проступает видео, играет один раз и замирает на последнем кадре
 function moPlay(l, tok){
