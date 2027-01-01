@@ -1335,20 +1335,8 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .sh-theme canvas{ width:40px; height:40px; display:block; flex:none; }
 
   /* ===== 2. КАТЕГОРИИ ===== */
-  .nx-cats{ display:grid; grid-template-columns:repeat(2, 1fr); gap:12px; }
-  @media (min-width:900px){ .nx-cats{ grid-template-columns:repeat(var(--n, 4), minmax(0, 1fr)); gap:16px; } .nx-cats.few{ max-width:820px; } }
-  .nx-cat{ position:relative; aspect-ratio:1/1.12; border-radius:6px; background:var(--stone); overflow:hidden; cursor:pointer; border:0; padding:0; text-align:left; font:inherit; color:var(--ink); }
-  .nx-cat > img{ position:absolute; left:12%; right:12%; top:8%; width:76%; height:66%; object-fit:contain; transition:transform .6s cubic-bezier(.2,.7,.2,1); }
-  html:not([data-theme="dark"]) .nx-cat > img.blend{ mix-blend-mode:multiply; }
-  @media (hover:hover){ .nx-cat:hover > img{ transform:translateY(-6px) scale(1.04); } } /* только мышь: на телефоне «наведение» залипает после касания */
-  .nx-cat .nx-ph{ inset:16% 22% 34%; }
-  .nx-cat-b{ position:absolute; left:14px; right:14px; bottom:14px; display:flex; align-items:flex-end; justify-content:space-between; gap:8px; }
-  .nx-cat-b b{ display:block; font-size:15px; font-weight:800; }
-  .nx-cat-b small{ display:block; font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-top:3px; }
   .nx-arrow{ width:34px; height:34px; flex:none; border-radius:50%; border:1px solid var(--line); display:grid; place-items:center; transition:background .25s, color .25s, border-color .25s; }
   .nx-arrow svg{ width:15px; height:15px; }
-  @media (hover:hover){ .nx-cat:hover .nx-arrow{ background:var(--ink); color:var(--bg); border-color:var(--ink); } }
-  .nx-cat:active .nx-arrow{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
 
   /* ===== 3. ОБРАЗЫ ===== */
   /* без «граней»: лукбук и орбита уходят до краёв экрана, а не обрезаются рамкой блока */
@@ -1469,12 +1457,6 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   @keyframes nxIn{ from{ transform:translateY(12px); } }
   @media (prefers-reduced-motion:reduce){ #detail.screen.active, #detail.screen.active .carousel-wrap, #detail.screen.active .detail-body > *{ animation:none !important; } }
   /* 3. в плитках категорий фото плавно сменяются */
-  .nx-cat .nx-fade{ position:absolute; left:12%; right:12%; top:8%; height:66%; }
-  .nx-cat .nx-fade > *{ position:absolute; inset:0; opacity:0; transition:opacity 1.2s ease; }
-  .nx-cat .nx-fade > img{ width:100%; height:100%; object-fit:contain; left:0; top:0; }
-  .nx-cat .nx-fade > .on{ opacity:1; }
-  @media (hover:hover){ .nx-cat:hover .nx-fade{ transform:translateY(-6px) scale(1.04); transition:transform .6s cubic-bezier(.2,.7,.2,1); } }
-  html:not([data-theme="dark"]) .nx-cat .nx-fade img.blend{ mix-blend-mode:multiply; }
 
   /* ===== правки 20.11 (2) ===== */
   /* 1. «В этом образе» едет вместе с прокруткой — виден и когда смотрим обувь модели */
@@ -1491,8 +1473,6 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .nx-pic > img.blend{ mix-blend-mode:normal !important; }
   html[data-theme="dark"] .nx-pic > canvas{ display:none; } /* ночью продление белого фона не нужно — оно и давало светлый ореол */
   html[data-theme="dark"] .nx-pic > img.blend:not(.nx-cut){ border-radius:14px; } /* смешиваем один раз — всю группу (фото + продолжение фона) */
-  html:not([data-theme="dark"]) .nx-cat .nx-fade > .nx-pic:not(.nx-ready){ mix-blend-mode:multiply; }
-  .nx-cat .nx-fade{ left:13%; right:13%; top:9%; height:64%; }
 
   /* ===== правки 20.11 (3) ===== */
   /* 1. карточка товара на ПК: фото едет вместе с прокруткой и занимает высоту экрана — нет пустоты под фото */
@@ -1501,7 +1481,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
     .detail-layout.top-layout .carousel{ aspect-ratio:auto; height:min(calc(100vh - 120px), 860px); height:min(calc(100svh - 120px), 860px); }
   }
   /* 3. переход по меню: заголовок блока встаёт под шапкой, а не прячется за ней */
-  #nxHero, #nxCatsSec, #productsAnchor, #faqSection, #nxStreetSec, #nxFabSec{ scroll-margin-top:calc(96px + env(safe-area-inset-top)); }
+  #nxHero, #productsAnchor, #faqSection, #nxStreetSec, #nxFabSec{ scroll-margin-top:calc(96px + env(safe-area-inset-top)); }
   #ratingSummary{ scroll-margin-top:calc(60px + env(safe-area-inset-top)); } /* у этих блоков свой отступ сверху — встаём ровно под шапку */
   /* 5. «Таблица размеров» — в карточке товара; в орбите убрана */
   #nxGuide{ display:none !important; }
@@ -1589,7 +1569,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   /* телефон: шапка стала выше (строка меню) — сдвигаем контент и точки прокрутки */
   @media (max-width:899px){
     .nx-hero{ padding-top:calc(118px + env(safe-area-inset-top)); }
-    #nxHero, #nxCatsSec, #productsAnchor, #faqSection, #nxStreetSec, #nxFabSec{ scroll-margin-top:calc(136px + env(safe-area-inset-top)); }
+    #nxHero, #productsAnchor, #faqSection, #nxStreetSec, #nxFabSec{ scroll-margin-top:calc(136px + env(safe-area-inset-top)); }
     #ratingSummary{ scroll-margin-top:calc(100px + env(safe-area-inset-top)); }
   }
 
@@ -1855,12 +1835,6 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
       <div class="nx-drag"><div class="nx-track" id="nxTrack"><span class="nx-knob" id="nxKnob"></span></div><div class="nx-drag-lbl"><span>01</span><span data-nx="drag">Листай →</span><span id="nxDragTo">07</span></div></div>
       <div class="nx-sizes" id="nxSizes"><div class="nx-sizes-h"><span data-nx="size">Размер</span><button id="nxGuide" data-nx="guide">Таблица размеров</button></div><div class="nx-sz" id="nxSz"></div></div>
     </section>
-
-    <section class="nx-sec" id="nxCatsSec">
-      <div class="nx-head nx-reveal"><div><div class="nx-eyebrow" data-nx="catsE">Категории</div><h2 class="nx-h2" data-nx="catsH">Начни с фита</h2></div><button class="nx-link" data-nxgo="#productsAnchor" data-nx="all">Смотреть все</button></div>
-      <div class="nx-cats" id="nxCats"></div>
-    </section>
-
 
 
     <div class="section-head" id="productsAnchor" style="margin-top:56px;">
@@ -7717,31 +7691,31 @@ authReady.then(() => { afterAuth(); logVisit(); });
 /* ================= новая главная (орбита, категории, образы, уличные фото, качество) ================= */
 (function(){
 const NX = {
-  ru:{ nav1:'Каталог', nav2:'Новинки', nav3:'Образы', nav4:'Вопросы', nav5:'Отзывы', drag:'Листай →', size:'Размер', guide:'Таблица размеров', more:'Купить', catsE:'Категории', catsH:'Начни с фита', all:'Смотреть все', styles:'моделей',
+  ru:{ nav1:'Каталог', nav2:'Новинки', nav3:'Образы', nav4:'Вопросы', nav5:'Отзывы', drag:'Листай →', size:'Размер', guide:'Таблица размеров', more:'Купить', all:'Смотреть все', styles:'моделей',
        lookE:'Лукбук', lookH:'Собери образ.', lookS:'Готовые образы с головы до ног. Нажми на вещь — откроется карточка.', inLook:'В этом образе', pcs:'вещи', lookCta:'Смотреть вещи образа', lsTotal:'Итого', lsCheckout:'Оформить заказ', lsPick:'Выберите размер', lsNone:'Нет в наличии', lsSel:'Выбрано', lsLook:'Образ', lookNote:'Фото моделей добавим из админки — пока образы собраны из товаров.',
        gridE:'Каталог', gridH:'Вещь на любой фит', streetE:'Улица', streetH:'Носят смело', streetS:'Как наши вещи выглядят на улице. Отметь @milaisss — и твоё фото может оказаться здесь.', streetPh:'Здесь будут фото покупателей', shopIt:'Смотреть вещи',
        c1:'Вечерняя парковка', c2:'Лестница, полдень', fabE:'Качество', fabH:'Сделано на совесть', fabS:'Каждая вещь — плотная ткань, которую чувствуешь в руках, и швы, которые переживут сотню стирок.', fabPh:'Крупное фото ткани',
        f1:'Плотный футер', f1p:'Мягкий начёс внутри, плотная петля снаружи, манжеты держат форму после стирок.', f2:'Двойной капюшон', f2p:'Два слоя ткани и плоские шнурки — капюшон не теряет форму.', f3:'Плотный хлопок', f3p:'Свободный крой, спущенное плечо, ворот в рубчик с двойной строчкой.',
        bandH:'Простые вещи. Смелый стиль', bandP:'Новинки и новости магазина.', bandPh:'Фото кампании', fShop:'Магазин', fHelp:'Помощь', fAbout:'milaisss', fFollow:'Мы в сети', fNew:'Новинки', fCart:'Корзина', fFav:'Избранное', fOrders:'Мои заказы', fFaq:'Вопросы', fSupport:'Поддержка', fOffer:'Оферта', fRet:'Возврат 7 дней', fShip:'Бесплатная доставка от 850 000 сум' },
-  uz:{ nav1:'Katalog', nav2:'Yangiliklar', nav3:'Obrazlar', nav4:'Savollar', nav5:'Sharhlar', drag:'Varaqlang →', size:'Oʻlcham', guide:'Oʻlchamlar jadvali', more:'Sotib olish', catsE:'Kategoriyalar', catsH:'Fitdan boshlang', all:'Hammasi', styles:'model',
+  uz:{ nav1:'Katalog', nav2:'Yangiliklar', nav3:'Obrazlar', nav4:'Savollar', nav5:'Sharhlar', drag:'Varaqlang →', size:'Oʻlcham', guide:'Oʻlchamlar jadvali', more:'Sotib olish', all:'Hammasi', styles:'model',
        lookE:'Lukbuk', lookH:'Obraz yig‘ing.', lookS:'Boshdan-oyoq tayyor obrazlar. Kiyimni bosing — kartochka ochiladi.', inLook:'Bu obrazda', pcs:'ta', lookCta:'Obraz kiyimlarini ko‘rish', lsTotal:'Jami', lsCheckout:'Buyurtma berish', lsPick:'O‘lchamni tanlang', lsNone:'Mavjud emas', lsSel:'Tanlandi', lsLook:'Obraz', lookNote:'Model fotolarini admin paneldan qo‘shamiz — hozircha obrazlar mahsulotlardan yig‘ilgan.',
        gridE:'Katalog', gridH:'Har qanday fitga kiyim', streetE:'Koʻcha', streetH:'Dadil kiyishadi', streetS:'Kiyimlarimiz ko‘chada qanday ko‘rinadi. @milaisss deb belgilang — rasmingiz shu yerda chiqishi mumkin.', streetPh:'Bu yerda xaridorlar fotolari bo‘ladi', shopIt:'Kiyimlarni ko‘rish',
        c1:'Kechki avtoturargoh', c2:'Zinapoya, tush', fabE:'Sifat', fabH:'Vijdonan tikilgan', fabS:'Har bir kiyim — qo‘lda seziladigan zich mato va yuzlab yuvishga chidaydigan choklar.', fabPh:'Matoning yirik fotosi',
        f1:'Zich futer', f1p:'Ichi yumshoq, tashqi tomoni zich, manjetlar yuvishdan keyin ham shaklini saqlaydi.', f2:'Ikki qavatli kapyushon', f2p:'Ikki qavat mato va yassi bog‘ichlar — kapyushon shaklini yo‘qotmaydi.', f3:'Zich paxta', f3p:'Erkin bichim, tushirilgan yelka, qo‘sh chokli yoqa.',
        bandH:'Oddiy kiyim. Dadil uslub', bandP:'Yangi mahsulotlar va do‘kon yangiliklari.', bandPh:'Kampaniya fotosi', fShop:'Do‘kon', fHelp:'Yordam', fAbout:'milaisss', fFollow:'Tarmoqlarda', fNew:'Yangiliklar', fCart:'Savat', fFav:'Sevimlilar', fOrders:'Buyurtmalarim', fFaq:'Savollar', fSupport:'Qo‘llab-quvvatlash', fOffer:'Oferta', fRet:'Qaytarish 7 kun', fShip:'850 000 so‘mdan bepul yetkazish' },
-  tr:{ nav1:'Katalog', nav2:'Yeniler', nav3:'Kombinler', nav4:'SSS', nav5:'Yorumlar', drag:'Kaydır →', size:'Beden', guide:'Beden tablosu', more:'Satın al', catsE:'Kategoriler', catsH:'Kalıpla başla', all:'Tümü', styles:'model',
+  tr:{ nav1:'Katalog', nav2:'Yeniler', nav3:'Kombinler', nav4:'SSS', nav5:'Yorumlar', drag:'Kaydır →', size:'Beden', guide:'Beden tablosu', more:'Satın al', all:'Tümü', styles:'model',
        lookE:'Lookbook', lookH:'Kombini tamamla.', lookS:'Baştan aşağı hazır kombinler. Bir parçaya dokun — kartı açılır.', inLook:'Bu kombinde', pcs:'parça', lookCta:'Kombindeki parçalar', lsTotal:'Toplam', lsCheckout:'Siparişi tamamla', lsPick:'Beden seçin', lsNone:'Stokta yok', lsSel:'Seçildi', lsLook:'Kombin', lookNote:'Model fotoğraflarını panelden ekleyeceğiz — şimdilik kombinler ürünlerden oluşuyor.',
        gridE:'Katalog', gridH:'Her tarza bir parça', streetE:'Sokak', streetH:'Cesurca giyiliyor', streetS:'Ürünlerimiz sokakta nasıl duruyor. @milaisss etiketle — fotoğrafın burada olabilir.', streetPh:'Burada müşteri fotoğrafları olacak', shopIt:'Parçaları gör',
        c1:'Gece otoparkı', c2:'Merdiven, öğlen', fabE:'Kalite', fabH:'Özenle yapıldı', fabS:'Her parça elinde hissettiğin kalın bir kumaş ve yüzlerce yıkamaya dayanan dikişler.', fabPh:'Kumaşın yakın çekimi',
        f1:'Kalın sweat kumaş', f1p:'İçi yumuşak şardonlu, dışı sık örgü; manşetler yıkamadan sonra formunu korur.', f2:'Çift kat kapüşon', f2p:'İki kat kumaş ve yassı ipler — kapüşon formunu kaybetmez.', f3:'Kalın pamuk', f3p:'Rahat kesim, düşük omuz, çift dikişli ribana yaka.',
        bandH:'Sade parçalar. Cesur stil', bandP:'Yeni ürünler ve mağaza haberleri.', bandPh:'Kampanya fotoğrafı', fShop:'Mağaza', fHelp:'Yardım', fAbout:'milaisss', fFollow:'Bizi takip et', fNew:'Yeniler', fCart:'Sepet', fFav:'Favoriler', fOrders:'Siparişlerim', fFaq:'SSS', fSupport:'Destek', fOffer:'Sözleşme', fRet:'7 gün iade', fShip:'850 000 sum üzeri ücretsiz kargo' },
-  az:{ nav1:'Kataloq', nav2:'Yeniliklər', nav3:'Obrazlar', nav4:'Suallar', nav5:'Rəylər', drag:'Sürüşdür →', size:'Ölçü', guide:'Ölçü cədvəli', more:'Satın al', catsE:'Kateqoriyalar', catsH:'Fitdən başla', all:'Hamısı', styles:'model',
+  az:{ nav1:'Kataloq', nav2:'Yeniliklər', nav3:'Obrazlar', nav4:'Suallar', nav5:'Rəylər', drag:'Sürüşdür →', size:'Ölçü', guide:'Ölçü cədvəli', more:'Satın al', all:'Hamısı', styles:'model',
        lookE:'Lukbuk', lookH:'Obrazı topla.', lookS:'Başdan ayağa hazır obrazlar. Geyimə toxun — kartı açılacaq.', inLook:'Bu obrazda', pcs:'ədəd', lookCta:'Obrazın geyimlərinə bax', lsTotal:'Cəmi', lsCheckout:'Sifarişi rəsmiləşdir', lsPick:'Ölçü seçin', lsNone:'Mövcud deyil', lsSel:'Seçildi', lsLook:'Obraz', lookNote:'Model şəkillərini admin paneldən əlavə edəcəyik — hələlik obrazlar məhsullardan yığılıb.',
        gridE:'Kataloq', gridH:'Hər fitə bir geyim', streetE:'Küçə', streetH:'Cəsarətlə geyinirlər', streetS:'Geyimlərimiz küçədə necə görünür. @milaisss qeyd et — şəklin burada ola bilər.', streetPh:'Burada alıcıların şəkilləri olacaq', shopIt:'Geyimlərə bax',
        c1:'Axşam dayanacağı', c2:'Pilləkən, günorta', fabE:'Keyfiyyət', fabH:'Vicdanla tikilib', fabS:'Hər geyim — əldə hiss olunan sıx parça və yüzlərlə yuyulmaya dözən tikişlər.', fabPh:'Parçanın yaxın planı',
        f1:'Sıx futer', f1p:'İçi yumşaq, çölü sıx toxuma, manjetlər yuyulmadan sonra formasını saxlayır.', f2:'İkiqat kapüşon', f2p:'İki qat parça və yastı bağlar — kapüşon formasını itirmir.', f3:'Sıx pambıq', f3p:'Sərbəst biçim, düşük çiyin, ikiqat tikişli yaxa.',
        bandH:'Sadə geyimlər. Cəsur üslub', bandP:'Yeni məhsullar və mağaza xəbərləri.', bandPh:'Kampaniya şəkli', fShop:'Mağaza', fHelp:'Kömək', fAbout:'milaisss', fFollow:'Sosial şəbəkələr', fNew:'Yeniliklər', fCart:'Səbət', fFav:'Seçilmişlər', fOrders:'Sifarişlərim', fFaq:'Suallar', fSupport:'Dəstək', fOffer:'Oferta', fRet:'7 gün qaytarma', fShip:'850 000 sumdan pulsuz çatdırılma' },
-  en:{ nav1:'Shop', nav2:'New in', nav3:'Lookbook', nav4:'FAQ', nav5:'Reviews', drag:'Swipe →', size:'Size', guide:'Size guide', more:'Shop now', catsE:'Shop by category', catsH:'Start with the fit', all:'View all', styles:'styles',
+  en:{ nav1:'Shop', nav2:'New in', nav3:'Lookbook', nav4:'FAQ', nav5:'Reviews', drag:'Swipe →', size:'Size', guide:'Size guide', more:'Shop now', all:'View all', styles:'styles',
        lookE:'The lookbook', lookH:'Shop the look.', lookS:'Looks styled head to toe. Tap a piece to open it.', inLook:'In this look', pcs:'pieces', lookCta:'Shop the pieces', lsTotal:'Total', lsCheckout:'Checkout', lsPick:'Choose a size', lsNone:'Out of stock', lsSel:'Selected', lsLook:'Look', lookNote:'Model photos will come from the admin panel — for now looks are built from products.',
        gridE:'The catalog', gridH:'A piece for every fit', streetE:'Street file', streetH:'Worn loud', streetS:'How our pieces look on the street. Tag @milaisss to be featured.', streetPh:'Customer photos will appear here', shopIt:'Shop the pieces',
        c1:'Night garage', c2:'Stairwell, noon', fabE:'Made to last', fabH:'Built heavy', fabS:'Every piece starts with fabric you can feel, finished to survive a hundred washes.', fabPh:'Fabric close-up',
@@ -8182,24 +8156,6 @@ function wireModels(){
   }).observe(document.documentElement, { attributes:true, attributeFilter:['data-theme'] });
 }
 
-/* ---------- 2. категории ---------- */
-function buildCats(){
-  const box = $('nxCats'); if (!box) return;
-  if (!products.length){ box.innerHTML = ''; return; } // товары ещё не пришли — не показываем «0 моделей»
-  const cats = (Array.isArray(CATEGORIES) ? CATEGORIES : []).filter(c => products.some(p => (p.category || '').trim().toLowerCase() === String(c).trim().toLowerCase()));
-  const list = cats.slice(0, 4); // только категории, в которых есть товары
-  box.style.setProperty('--n', Math.max(1, list.length));
-  box.classList.toggle('few', list.length <= 2);
-  box.innerHTML = list.map(c => {
-    const items = products.filter(p => (p.category || '').trim().toLowerCase() === String(c).trim().toLowerCase());
-    const pics = items.filter(p => okUrl(p.showcaseImage) || imgOf(p)).map(picHTML);
-    const tile = pics.length ? `<div class="nx-fade">${pics[0]}</div>` : (items[0] ? picHTML(items[0]) : '<div class="nx-ph">👕</div>');
-    return `<button class="nx-cat nx-reveal" data-c="${escN(c)}">${tile}<div class="nx-cat-b"><div><b>${escN(typeof translateCategory === 'function' ? translateCategory(c) : c)}</b><small>${items.length} ${TP(items.length, 'styles')}</small></div><span class="nx-arrow">${ARROW}</span></div></button>`;
-  }).join('');
-  box.querySelectorAll('.nx-fade').forEach(f => { const first = f.firstElementChild; if (first) first.classList.add('on'); });
-  box.querySelectorAll('.nx-cat').forEach(b => b.onclick = () => { selectMainCategory(b.dataset.c); nxScrollTo($('productsAnchor')); });
-}
-
 /* ---------- вещь образа — в корзину ---------- */
 function nxPutInCart(p, c, size){ // тот же формат позиции, что у кнопки «Добавить в корзину» в карточке
   if (getSizeStock(p, c, size) <= 0) return false;
@@ -8367,7 +8323,7 @@ window.nxRender = function(force){ // перестраиваем только к
   try{
     const sig = JSON.stringify(window.NXHOME || {}) + lang + '|' + (Array.isArray(CATEGORIES) ? CATEGORIES.join(',') : '') + '|' + products.map(p => p.id + ':' + colorsOfN(p).map(c => c.sizeStocks ? Object.keys(c.sizeStocks).filter(k => Number(c.sizeStocks[k]) > 0).join(',') : (Number(c.stock) > 0 ? 1 : 0)).join(';') + ':' + (p.price || 0) + ':' + (p.image || '') + ':' + (p.showcaseImage || '') + ':' + (p.name || '')).join('|');
     if (!force && sig === lastSig) return; lastSig = sig;
-    texts(); buildOrbit(); try{ buildModels(); }catch(e){ moOn = false; $('nxHero').classList.remove('mod'); console.warn('models', e); } buildCats(); buildPhotos(); rescan(); setTimeout(nxExtendAll, 50);
+    texts(); buildOrbit(); try{ buildModels(); }catch(e){ moOn = false; $('nxHero').classList.remove('mod'); console.warn('models', e); } buildPhotos(); rescan(); setTimeout(nxExtendAll, 50);
   }catch(e){ console.warn('nx', e); }
 };
 window.nxInit = function(){
