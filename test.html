@@ -8217,6 +8217,7 @@ function wireModels(){
   let th = moTh(); new MutationObserver(() => {
     if (th === moTh()) return; th = moTh(); const l = moL[moI]; if (!l) return; const tok = ++moTok;
     clearTimeout(moTm); moSort(moL); moI = moL.indexOf(l); moThumbs(); moMark(true);
+    if ($('mo').classList.contains('off')) return void moShow(moI, false, true); // образ как раз менялся — меняем целиком, вместе с названием и вещами
     v.pause(); v.classList.remove('on'); v.removeAttribute('src'); v.load();
     const im = $('moImg'); im.style.transition = 'none'; im.style.opacity = 0; // старое фото прячем сразу, новое проявляется
     moLoad(l).then(() => { if (tok !== moTok) return; moImgSet(l); void im.offsetWidth; im.style.transition = im.style.opacity = ''; $('mo').classList.remove('off'); moPlay(l, tok); moAuto(5000); });
