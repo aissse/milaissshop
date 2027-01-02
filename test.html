@@ -324,6 +324,7 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .air-sel label svg{ width:20px; height:20px; margin-left:auto; align-self:center; flex-shrink:0; color:var(--accent-strong, var(--orange)); }
   .air-sel label > span{ font-weight:700; } .air-sel label small{ font-weight:500; margin-top:1px; }
   .air-sel label:has(input:focus-visible){ outline:2px solid var(--accent-strong, var(--orange)); outline-offset:2px; }
+  .pre-ship small.two{ margin-top:3px; color:var(--ink); }
   .air-pick{ margin-top:6px; font-weight:700; }
   .air-note{ font-size:12px; line-height:1.45; color:var(--muted); }
   .air-rows{ margin-top:14px; display:grid; gap:5px; font-size:13px; } .air-rows > div{ display:flex; justify-content:space-between; gap:12px; } .air-rows .t{ font-weight:800; } .air-rows small{ color:var(--muted); font-size:11.5px; }
@@ -2030,6 +2031,13 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
       </div>
     </div>
 
+    <div class="pay-field" id="dlvBlock" style="margin-bottom:16px;"></div>
+    <div class="pay-field" id="yaBlock" style="margin-bottom:16px; display:none;">
+      <label class="block-label" for="yaAddr" data-i18n="yaAddr" style="margin-top:0;">Адрес в Ташкенте</label>
+      <input type="text" id="yaAddr" maxlength="160" autocomplete="street-address" data-i18n-ph="yaAddrPh" placeholder="Район, улица, дом, квартира" oninput="this.classList.remove('field-bad')">
+      <div class="pay-note" data-i18n="yaNote"></div>
+    </div>
+
     <div class="pay-field" id="abroadBlock" style="margin-bottom:16px; display:none;">
       <label class="block-label" data-i18n="abroadCountry" style="margin-top:0;">Страна</label>
       <div id="abroadCountries" class="ship-countries"></div>
@@ -3158,13 +3166,13 @@ const STR_PRE2 = {
 };
 Object.keys(STR_PRE2).forEach(l => Object.assign(STR[l], STR_PRE2[l]));
 /* AIR DELIVERY — быстрый привоз предзаказа */
-const AIR_FEE = 50000, AIR_MAX_DAYS = 15;
+const AIR_FEE = 50000; // одна доплата: 1 пара обуви, костюм или куртка — либо до 2 других вещей
 const STR_AIR = {
-  ru:{"airQ": "Как быстро привезти?", "airStd": "Обычный", "airStdSub": "20–25 дней · без доплаты", "airName": "AIR DELIVERY", "airSub": "Быстрее: 10–15 дней · +{fee}", "airNote": "{fee} — одна доплата на весь заказ. Доставка до пункта БТС считается отдельно.", "airRow": "AIR DELIVERY · 10–15 дней", "airMixNow": "Доплата за AIR DELIVERY оплачивается сейчас целиком.", "airPick": "Нужно быстрее? Выберите AIR DELIVERY при оформлении: 10–15 дней, +{fee}", "faqQAir": "Что такое AIR DELIVERY?", "faqAAir": "Это быстрый привоз для предзаказа: товар приезжает к нам за <b>10–15 дней</b> вместо 20–25. Стоит <b>{fee}</b>, одна доплата на весь заказ, сколько бы вещей в нём ни было. Выбрать можно при оформлении. Доставка до пункта БТС считается отдельно, как обычно. Если товар не приедет за <b>15 дней</b>, вы можете отменить предзаказ, и мы вернём всю внесённую за него сумму вместе с доплатой."},
-  uz:{"airQ": "Qanchalik tez olib kelaylik?", "airStd": "Oddiy", "airStdSub": "20–25 kun · qo‘shimcha to‘lovsiz", "airName": "AIR DELIVERY", "airSub": "Tezroq: 10–15 kun · +{fee}", "airNote": "{fee} — butun buyurtma uchun bir martalik qo‘shimcha to‘lov. BTS punktigacha yetkazish alohida hisoblanadi.", "airRow": "AIR DELIVERY · 10–15 kun", "airMixNow": "AIR DELIVERY uchun qo‘shimcha to‘lov hozir to‘liq to‘lanadi.", "airPick": "Tezroq kerakmi? Rasmiylashtirishda AIR DELIVERY’ni tanlang: 10–15 kun, +{fee}", "faqQAir": "AIR DELIVERY nima?", "faqAAir": "Bu oldindan buyurtmani tezroq olib kelish xizmati: mahsulot bizga 20–25 kun o‘rniga <b>10–15 kunda</b> keladi. Narxi — <b>{fee}</b>, nechta mahsulot bo‘lishidan qat’i nazar, butun buyurtma uchun bir marta to‘lanadi. Uni buyurtmani rasmiylashtirishda tanlaysiz. BTS punktigacha yetkazish odatdagidek alohida hisoblanadi. Mahsulot <b>15 kun</b> ichida kelmasa, oldindan buyurtmani bekor qilishingiz mumkin — u uchun to‘lagan pulingizni qo‘shimcha to‘lov bilan birga to‘liq qaytaramiz."},
-  tr:{"airQ": "Ne kadar hızlı getirelim?", "airStd": "Standart", "airStdSub": "20–25 gün · ek ücret yok", "airName": "AIR DELIVERY", "airSub": "Daha hızlı: 10–15 gün · +{fee}", "airNote": "{fee} — tüm sipariş için tek seferlik ek ücret. BTS noktasına teslimat ayrıca hesaplanır.", "airRow": "AIR DELIVERY · 10–15 gün", "airMixNow": "AIR DELIVERY ek ücretinin tamamı şimdi ödenir.", "airPick": "Daha hızlı mı lazım? Siparişi tamamlarken AIR DELIVERY’yi seçin: 10–15 gün, +{fee}", "faqQAir": "AIR DELIVERY nedir?", "faqAAir": "Ön siparişi daha hızlı getirme seçeneğidir: ürün bize 20–25 gün yerine <b>10–15 günde</b> gelir. Ücreti <b>{fee}</b>; kaç ürün olursa olsun tüm sipariş için bir kez ödenir. Siparişi tamamlarken seçebilirsiniz. BTS noktasına teslimat her zamanki gibi ayrıca hesaplanır. Ürün <b>15 gün</b> içinde gelmezse ön siparişi iptal edebilirsiniz; ön sipariş için ödediğiniz tutarın tamamını ek ücretle birlikte iade ederiz."},
-  az:{"airQ": "Nə qədər tez gətirək?", "airStd": "Adi", "airStdSub": "20–25 gün · əlavə ödənişsiz", "airName": "AIR DELIVERY", "airSub": "Daha tez: 10–15 gün · +{fee}", "airNote": "{fee} — bütün sifariş üçün birdəfəlik əlavə ödəniş. BTS məntəqəsinə çatdırılma ayrıca hesablanır.", "airRow": "AIR DELIVERY · 10–15 gün", "airMixNow": "AIR DELIVERY üçün əlavə ödəniş indi tam ödənilir.", "airPick": "Daha tez lazımdır? Sifarişi rəsmiləşdirərkən AIR DELIVERY seçin: 10–15 gün, +{fee}", "faqQAir": "AIR DELIVERY nədir?", "faqAAir": "Bu, öncədən sifarişi daha tez gətirmək xidmətidir: məhsul bizə 20–25 gün əvəzinə <b>10–15 günə</b> gəlir. Qiyməti <b>{fee}</b>; neçə məhsul olmasından asılı olmayaraq, bütün sifariş üçün bir dəfə ödənilir. Onu sifarişi rəsmiləşdirərkən seçə bilərsiniz. BTS məntəqəsinə çatdırılma həmişəki kimi ayrıca hesablanır. Məhsul <b>15 gün</b> ərzində gəlməsə, öncədən sifarişi ləğv edə bilərsiniz — onun üçün ödədiyiniz məbləği əlavə ödənişlə birlikdə tam qaytarırıq."},
-  en:{"airQ": "How fast do you need it?", "airStd": "Standard", "airStdSub": "20–25 days · no extra charge", "airName": "AIR DELIVERY", "airSub": "Faster: 10–15 days · +{fee}", "airNote": "{fee} is a one-time charge for the whole order. Delivery to the BTS pickup point is charged separately.", "airRow": "AIR DELIVERY · 10–15 days", "airMixNow": "The AIR DELIVERY charge is paid in full now.", "airPick": "Need it faster? Choose AIR DELIVERY at checkout: 10–15 days, +{fee}", "faqQAir": "What is AIR DELIVERY?", "faqAAir": "It’s a faster option for pre-orders: the item reaches us in <b>10–15 days</b> instead of 20–25. It costs <b>{fee}</b>, charged once per order no matter how many items you have. You can choose it at checkout. Delivery to the BTS pickup point is charged separately, as usual. If the item doesn’t arrive within <b>15 days</b>, you can cancel the pre-order and we’ll refund everything you paid for it, including the extra charge."}
+  ru:{"airQ": "Как быстро привезти?", "airStd": "Обычный", "airStdSub": "20–25 дней · без доплаты", "airName": "AIR DELIVERY", "airSub": "Быстрее: 10–15 дней · +{fee}", "airNote": "Доплата {fee} — сразу целиком. Каждые 50 000 сум — это 1 пара обуви, комплект или куртка либо до 2 других вещей. Доставка до БТС отдельно.", "airRow": "AIR DELIVERY · 10–15 дней", "airPick": "Нужно быстрее? Выберите AIR DELIVERY при оформлении: 10–15 дней, от 50 000 сум", "faqQAir": "Что такое AIR DELIVERY?", "faqAAir": "Это быстрый привоз для предзаказа: товар приезжает к нам за <b>10–15 дней</b> вместо 20–25. Выбрать можно при оформлении.<br><b>Сколько стоит:</b> 50 000 сум за 1 пару обуви, комплект или куртку либо до 2 других вещей. Если вещей больше, добавляется ещё по 50 000 сум. Точная сумма видна при оформлении, она оплачивается сразу целиком. Доставка до пункта БТС считается отдельно.<br><b>Если опоздаем:</b> не приехало за 15 дней — вернём доплату AIR DELIVERY, а предзаказ останется в силе. Не приехало за 25 дней — можете отменить предзаказ, и мы вернём всё, что вы за него внесли.", "dlvQ": "Как хотите получить?", "dlvBts": "Пункт БТС", "dlvBtsSub": "2–5 дней · по Ташкенту около 37 000–40 000 сум, в области по тарифу БТС", "dlvBtsFree": "2–5 дней · бесплатно", "dlvYa": "Яндекс до двери", "dlvYaSub": "Только Ташкент · быстрее · примерно 60 000–70 000 сум, зависит от района", "dlvPay": "Доставку оплачиваете отдельно, в сумму заказа она не входит.", "dlvRow": "оплачивается отдельно", "yaAddr": "Адрес в Ташкенте", "yaAddrPh": "Район, улица, дом, квартира", "yaErr": "Укажите адрес: район, улицу и дом", "yaNote": "Перед отправкой напишем вам точную цену.", "two": "Это две посылки: доставка каждой оплачивается отдельно.", "twoFree": "Это две посылки: одна бесплатно, вторую оплачиваете отдельно.", "airTermFee": "Доплата AIR DELIVERY — <b>{fee}</b>, оплачивается сразу целиком.", "airTermLate": "Если товар не приедет за <b>15 дней</b>, вернём доплату AIR DELIVERY, а предзаказ останется в силе."},
+  uz:{"airQ": "Qanchalik tez olib kelaylik?", "airStd": "Oddiy", "airStdSub": "20–25 kun · qo‘shimcha to‘lovsiz", "airName": "AIR DELIVERY", "airSub": "Tezroq: 10–15 kun · +{fee}", "airNote": "Qo‘shimcha to‘lov {fee} — hozir to‘liq to‘lanadi. Har 50 000 so‘m — 1 juft poyabzal, komplekt yoki kurtka yoxud 2 tagacha boshqa mahsulot uchun. BTSgacha yetkazish alohida.", "airRow": "AIR DELIVERY · 10–15 kun", "airPick": "Tezroq kerakmi? Rasmiylashtirishda AIR DELIVERY’ni tanlang: 10–15 kun, 50 000 so‘mdan", "faqQAir": "AIR DELIVERY nima?", "faqAAir": "Bu oldindan buyurtmani tezroq olib kelish xizmati: mahsulot bizga 20–25 kun o‘rniga <b>10–15 kunda</b> keladi. Uni buyurtmani rasmiylashtirishda tanlaysiz.<br><b>Narxi:</b> 1 juft poyabzal, komplekt yoki kurtka yoxud 2 tagacha boshqa mahsulot uchun 50 000 so‘m. Mahsulot ko‘proq bo‘lsa, yana 50 000 so‘mdan qo‘shiladi. Aniq summa rasmiylashtirishda ko‘rinadi va darhol to‘liq to‘lanadi. BTS punktigacha yetkazish alohida hisoblanadi.<br><b>Kechiksak:</b> 15 kun ichida kelmasa — AIR DELIVERY uchun to‘lovni qaytaramiz, oldindan buyurtma esa o‘z kuchida qoladi. 25 kun ichida kelmasa — oldindan buyurtmani bekor qilishingiz mumkin, u uchun to‘lagan pulingizni to‘liq qaytaramiz.", "dlvQ": "Buyurtmani qanday olasiz?", "dlvBts": "BTS punkti", "dlvBtsSub": "2–5 kun · Toshkent bo‘ylab taxminan 37 000–40 000 so‘m, viloyatlarga BTS tarifi bo‘yicha", "dlvBtsFree": "2–5 kun · bepul", "dlvYa": "Yandex — eshikkacha", "dlvYaSub": "Faqat Toshkent · tezroq · taxminan 60 000–70 000 so‘m, tumanga bog‘liq", "dlvPay": "Yetkazib berish uchun alohida to‘laysiz, u buyurtma summasiga kirmaydi.", "dlvRow": "alohida to‘lanadi", "yaAddr": "Toshkentdagi manzil", "yaAddrPh": "Tuman, ko‘cha, uy, xonadon", "yaErr": "Manzilni kiriting: tuman, ko‘cha va uy", "yaNote": "Jo‘natishdan oldin aniq narxini yozamiz.", "two": "Bu ikkita posilka: har birining yetkazilishi alohida to‘lanadi.", "twoFree": "Bu ikkita posilka: biri bepul, ikkinchisi uchun alohida to‘laysiz.", "airTermFee": "AIR DELIVERY uchun qo‘shimcha to‘lov — <b>{fee}</b>, hozir to‘liq to‘lanadi.", "airTermLate": "Mahsulot <b>15 kun</b> ichida kelmasa, AIR DELIVERY uchun to‘lovni qaytaramiz, oldindan buyurtma esa o‘z kuchida qoladi."},
+  tr:{"airQ": "Ne kadar hızlı getirelim?", "airStd": "Standart", "airStdSub": "20–25 gün · ek ücret yok", "airName": "AIR DELIVERY", "airSub": "Daha hızlı: 10–15 gün · +{fee}", "airNote": "Ek ücret {fee}, tamamı şimdi ödenir. Her 50 000 sum; 1 çift ayakkabı, takım veya mont ya da en fazla 2 başka ürün içindir. BTS’ye teslimat ayrıdır.", "airRow": "AIR DELIVERY · 10–15 gün", "airPick": "Daha hızlı mı lazım? Siparişi tamamlarken AIR DELIVERY’yi seçin: 10–15 gün, 50 000 sumdan başlar", "faqQAir": "AIR DELIVERY nedir?", "faqAAir": "Ön siparişi daha hızlı getirme seçeneğidir: ürün bize 20–25 gün yerine <b>10–15 günde</b> gelir. Siparişi tamamlarken seçebilirsiniz.<br><b>Ücreti:</b> 1 çift ayakkabı, takım veya mont ya da en fazla 2 başka ürün için 50 000 sum. Daha fazla ürün varsa her biri 50 000 sum olan ek ücretler eklenir. Kesin tutar sipariş sırasında görünür ve tamamı hemen ödenir. BTS noktasına teslimat ayrıca hesaplanır.<br><b>Gecikirsek:</b> 15 gün içinde gelmezse AIR DELIVERY ek ücretini iade ederiz, ön siparişiniz geçerli kalır. 25 gün içinde gelmezse ön siparişi iptal edebilirsiniz; ön sipariş için ödediğiniz tutarın tamamını iade ederiz.", "dlvQ": "Nasıl teslim almak istersiniz?", "dlvBts": "BTS noktası", "dlvBtsSub": "2–5 gün · Taşkent içi yaklaşık 37 000–40 000 sum, diğer bölgelere BTS tarifesiyle", "dlvBtsFree": "2–5 gün · ücretsiz", "dlvYa": "Yandex ile kapıya", "dlvYaSub": "Yalnızca Taşkent · daha hızlı · yaklaşık 60 000–70 000 sum, semte göre değişir", "dlvPay": "Teslimatı ayrıca ödersiniz, sipariş tutarına dahil değildir.", "dlvRow": "ayrıca ödenir", "yaAddr": "Taşkent’teki adres", "yaAddrPh": "Semt, sokak, bina, daire", "yaErr": "Adresi yazın: semt, sokak ve bina", "yaNote": "Göndermeden önce kesin fiyatı size yazarız.", "two": "Bunlar iki ayrı paket: her birinin teslimatı ayrıca ödenir.", "twoFree": "Bunlar iki ayrı paket: biri ücretsiz, ikincisini ayrıca ödersiniz.", "airTermFee": "AIR DELIVERY ek ücreti <b>{fee}</b>, tamamı şimdi ödenir.", "airTermLate": "Ürün <b>15 gün</b> içinde gelmezse AIR DELIVERY ek ücretini iade ederiz, ön siparişiniz geçerli kalır."},
+  az:{"airQ": "Nə qədər tez gətirək?", "airStd": "Adi", "airStdSub": "20–25 gün · əlavə ödənişsiz", "airName": "AIR DELIVERY", "airSub": "Daha tez: 10–15 gün · +{fee}", "airNote": "Əlavə ödəniş {fee} — indi tam ödənilir. Hər 50 000 sum 1 cüt ayaqqabı, komplekt və ya gödəkçə, yaxud 2-yə qədər başqa məhsul üçündür. BTS-ə çatdırılma ayrıca.", "airRow": "AIR DELIVERY · 10–15 gün", "airPick": "Daha tez lazımdır? Sifarişi rəsmiləşdirərkən AIR DELIVERY seçin: 10–15 gün, 50 000 sumdan", "faqQAir": "AIR DELIVERY nədir?", "faqAAir": "Bu, öncədən sifarişi daha tez gətirmək xidmətidir: məhsul bizə 20–25 gün əvəzinə <b>10–15 günə</b> gəlir. Onu sifarişi rəsmiləşdirərkən seçə bilərsiniz.<br><b>Qiyməti:</b> 1 cüt ayaqqabı, komplekt və ya gödəkçə, yaxud 2-yə qədər başqa məhsul üçün 50 000 sum. Məhsul daha çoxdursa, üzərinə yenə 50 000 sum olmaqla əlavə olunur. Dəqiq məbləğ rəsmiləşdirmə zamanı görünür və dərhal tam ödənilir. BTS məntəqəsinə çatdırılma ayrıca hesablanır.<br><b>Geciksək:</b> 15 gün ərzində gəlməsə, AIR DELIVERY üçün əlavə ödənişi qaytarırıq, öncədən sifariş isə qüvvədə qalır. 25 gün ərzində gəlməsə, öncədən sifarişi ləğv edə bilərsiniz — onun üçün ödədiyiniz məbləği tam qaytarırıq.", "dlvQ": "Sifarişi necə almaq istəyirsiniz?", "dlvBts": "BTS məntəqəsi", "dlvBtsSub": "2–5 gün · Daşkənd üzrə təxminən 37 000–40 000 sum, vilayətlərə BTS tarifi ilə", "dlvBtsFree": "2–5 gün · pulsuz", "dlvYa": "Yandex ilə qapıya qədər", "dlvYaSub": "Yalnız Daşkənd · daha tez · təxminən 60 000–70 000 sum, rayondan asılıdır", "dlvPay": "Çatdırılmanı ayrıca ödəyirsiniz, sifarişin məbləğinə daxil deyil.", "dlvRow": "ayrıca ödənilir", "yaAddr": "Daşkənddəki ünvan", "yaAddrPh": "Rayon, küçə, ev, mənzil", "yaErr": "Ünvanı yazın: rayon, küçə və ev", "yaNote": "Göndərməzdən əvvəl dəqiq qiyməti sizə yazacağıq.", "two": "Bunlar iki ayrı bağlamadır: hər birinin çatdırılması ayrıca ödənilir.", "twoFree": "Bunlar iki ayrı bağlamadır: biri pulsuzdur, ikincisini ayrıca ödəyirsiniz.", "airTermFee": "AIR DELIVERY üçün əlavə ödəniş — <b>{fee}</b>, indi tam ödənilir.", "airTermLate": "Məhsul <b>15 gün</b> ərzində gəlməsə, AIR DELIVERY üçün əlavə ödənişi qaytarırıq, öncədən sifariş isə qüvvədə qalır."},
+  en:{"airQ": "How fast do you need it?", "airStd": "Standard", "airStdSub": "20–25 days · no extra charge", "airName": "AIR DELIVERY", "airSub": "Faster: 10–15 days · +{fee}", "airNote": "The {fee} charge is paid in full now. Each 50,000 UZS covers 1 pair of shoes, a set or a jacket, or up to 2 other items. Delivery to BTS is separate.", "airRow": "AIR DELIVERY · 10–15 days", "airPick": "Need it faster? Choose AIR DELIVERY at checkout: 10–15 days, from 50,000 UZS", "faqQAir": "What is AIR DELIVERY?", "faqAAir": "It’s a faster option for pre-orders: the item reaches us in <b>10–15 days</b> instead of 20–25. You can choose it at checkout.<br><b>Price:</b> 50,000 UZS for 1 pair of shoes, a set or a jacket, or up to 2 other items. If you have more items, further charges of 50,000 UZS are added. You’ll see the exact amount at checkout, and it’s paid in full right away. Delivery to the BTS pickup point is charged separately.<br><b>If we’re late:</b> not here within 15 days — we’ll refund the AIR DELIVERY charge and your pre-order stays active. Not here within 25 days — you can cancel the pre-order and we’ll refund everything you paid for it.", "dlvQ": "How would you like to get it?", "dlvBts": "BTS pickup point", "dlvBtsSub": "2–5 days · about 37,000–40,000 UZS within Tashkent, BTS rates for other regions", "dlvBtsFree": "2–5 days · free", "dlvYa": "Yandex to your door", "dlvYaSub": "Tashkent only · faster · roughly 60,000–70,000 UZS, depends on the district", "dlvPay": "You pay for delivery separately, it’s not included in the order total.", "dlvRow": "paid separately", "yaAddr": "Address in Tashkent", "yaAddrPh": "District, street, building, apartment", "yaErr": "Enter the address: district, street and building", "yaNote": "We’ll message you the exact price before sending.", "two": "These are two parcels: delivery is paid separately for each.", "twoFree": "These are two parcels: one is free, you pay for the second separately.", "airTermFee": "The AIR DELIVERY charge is <b>{fee}</b>, paid in full now.", "airTermLate": "If the item doesn’t arrive within <b>15 days</b>, we’ll refund the AIR DELIVERY charge and your pre-order stays active."}
 };
 Object.keys(STR_AIR).forEach(l => Object.assign(STR[l], STR_AIR[l]));
 const STR_SMM3 = {
@@ -4118,7 +4126,7 @@ function renderFaq(){
   let list = hasTrack ? faqItems : faqItems.concat([{ q: t('faqQTrack'), a: t('faqATrack') }]);
   // вопросы о предзаказе — всегда (если в админке своих вопросов о предзаказе нет)
   const hasPre = faqItems.some(f => /предзаказ|oldindan|ön sipariş|öncədən|pre-?order/i.test(String(f && f.q || '')));
-  if (!hasPre) list = list.concat([1, 2, 3, 4].map(n => ({ q: t('faqQPre' + n), a: t('faqAPre' + n) })), [{ q: t('faqQAir'), a: t('faqAAir').replace('{fee}', fmt(AIR_FEE)) }]);
+  if (!hasPre) list = list.concat([1, 2, 3, 4].map(n => ({ q: t('faqQPre' + n), a: t('faqAPre' + n) })), [{ q: t('faqQAir'), a: t('faqAAir').replace(/\{fee\}/g, fmt(AIR_FEE)) }]);
   wrap.innerHTML = list.map((f, i) => `
     <div class="faq-item" id="faq-${i}">
       <div class="faq-q" onclick="toggleFaq(${i})"><span>${safeRich(f.q)}</span><span class="chev">⌄</span></div>
@@ -6447,7 +6455,7 @@ function renderCart(){
     <div class="cart-summary">
       <div class="sum-row"><span>${t('goodsLabel')}</span><span>${fmt(totalOld)}</span></div>
       ${totalOld > total ? `<div class="sum-row"><span>${t('discountWord')}${(allDisc && discSet.size === 1) ? ' −' + [...discSet][0] + '%' : ''}</span><span>−${fmt(totalOld - total)}</span></div>` : ''}
-      <div class="sum-row"><span>${t('deliveryLabel')}</span><span>${_ct.total >= FREE_SHIP_FROM ? t('deliveryFree') : t('deliveryAgreed')}</span></div>
+      <div class="sum-row"><span>${t('deliveryLabel')}</span><span>${_ct.total >= FREE_SHIP_FROM ? t('deliveryFree') : t('dlvRow')}</span></div>
       <div class="sum-row total"><span>${t('totalLabel')}</span><span>${fmt(total)}</span></div>
       ${_ct.preSum > 0 ? `<div class="sum-row pre-now"><span>${escH(t(_ct.mixed ? 'preNowMix' : 'preNow'))}</span><span>${fmt(_ct.now)}</span></div>
       <div class="sum-row"><span>${escH(t(_ct.mixed ? 'preLaterMix' : 'preLater'))}</span><span>${fmt(_ct.later)}</span></div>` : ''}
@@ -6478,7 +6486,7 @@ function prepCheckoutForm(){
   document.getElementById('btsResults').innerHTML = '';
   const _nt = document.getElementById('orderNoteInput'); if (_nt) _nt.value = '';
   clearPromo(true);
-  abroadCountry = ''; setShipType('uz'); renderAbroad();
+  abroadCountry = ''; dlvMode = 'bts'; setShipType('uz'); renderAbroad();
 
   const phoneBlock = document.getElementById('phoneFieldBlock');
   if (customerProfile && customerProfile.phone){
@@ -6512,6 +6520,27 @@ function renderAbroad(){
   if (wrap) wrap.innerHTML = on.map(c => `<button type="button" class="ship-country${c === abroadCountry ? ' selected' : ''}" onclick="selectAbroadCountry('${c}')">${escH(t('c' + c))}<small>${t('abroadShip')}: ${Number(abroadShipping[c].price) > 0 ? fmt(Math.round(Number(abroadShipping[c].price))) : '0'}</small></button>`).join('');
   renderAbroadSummary();
 }
+/* По Узбекистану: пункт БТС или Яндекс до двери (только Ташкент и только товары в наличии).
+   Доставку покупатель оплачивает отдельно — в сумму заказа она не входит. */
+let dlvMode = 'bts'; // 'bts' | 'ya'
+const yaAddress = () => ((document.getElementById('yaAddr') || {}).value || '').trim();
+function setDlv(m){ dlvMode = m === 'ya' ? 'ya' : 'bts'; renderDlv(); const i = document.querySelector(`#dlvBlock input[value="${dlvMode}"]`); if (i) i.focus({ preventScroll: true }); }
+function renderDlv(){
+  const box = document.getElementById('dlvBlock'); if (!box) return;
+  const uz = shipType !== 'abroad', pre = cartHasPre();
+  if (pre || !uz) dlvMode = 'bts';
+  const ya = dlvMode === 'ya', free = cartTotals().total >= FREE_SHIP_FROM;
+  box.style.display = uz ? '' : 'none';
+  document.getElementById('yaBlock').style.display = ya ? '' : 'none';
+  document.getElementById('btsBlock').style.display = uz && !ya ? '' : 'none';
+  const sub = t(free ? 'dlvBtsFree' : 'dlvBtsSub');
+  // предзаказ: выбора нет, только цена БТС (срок «2–5 дней» здесь путал бы с временем привоза)
+  box.innerHTML = pre ? `<div class="pay-note"><b>${escH(t('dlvBts'))}:</b> ${escH(sub.split(' · ').slice(1).join(' · '))}${free ? '' : '. ' + escH(t('dlvPay'))}</div>`
+    : `<div class="pre-ship air-sel" role="radiogroup" aria-label="${escH(t('dlvQ'))}"><b class="block-label" style="margin:0;">${escH(t('dlvQ'))}</b>
+      <label><input type="radio" name="dlvSel" value="bts" ${ya ? '' : 'checked'} onchange="setDlv('bts')"><span>${escH(t('dlvBts'))}<small>${escH(sub)}</small></span></label>
+      <label><input type="radio" name="dlvSel" value="ya" ${ya ? 'checked' : ''} onchange="setDlv('ya')"><span>${escH(t('dlvYa'))}<small>${escH(t('dlvYaSub'))}</small></span></label>
+      ${free && !ya ? '' : `<div class="air-note">${escH(t('dlvPay'))}</div>`}</div>`;
+}
 function setShipType(tp){
   if (tp === 'abroad' && !abroadEnabled().length){ showToast(t('shipSoonToast')); tp = 'uz'; }
   shipType = tp === 'abroad' ? 'abroad' : 'uz';
@@ -6522,6 +6551,7 @@ function setShipType(tp){
   show('btsBlock', !ab);
   // номер для курьера по Узбекистану не нужен — за рубежом спрашиваем телефон получателя
   show('phoneFieldBlock', !ab && !(customerProfile && customerProfile.phone));
+  renderDlv();
   renderAbroadSummary();
   try{ if (appliedPromo) renderPromoStatus(appliedPromo); }catch(e){}
 }
@@ -6602,19 +6632,21 @@ function confirmPayment(){
   }
   if (shipType === 'abroad' && !cartHasPre()) return confirmAbroad();
   const phone = document.getElementById('phoneInput').value.trim();
-  const branch = selectedBtsBranch;
+  const ya = dlvMode === 'ya' && !cartHasPre();
+  const branch = ya ? '🚕 Яндекс → Ташкент, ' + yaAddress() : selectedBtsBranch;
 
   const phEl = document.getElementById('phoneInput');
   if (phEl) phEl.classList.toggle('field-bad', !phone);
   const phoneBad = !uzPhoneOk(phone) && !(customerProfile && customerProfile.phone && phone === customerProfile.phone);
   if (phEl) phEl.classList.toggle('field-bad', phoneBad);
   if (phoneBad){ showToast(t('phoneErrLen')); if (phEl) phEl.focus(); return; }
+  if (ya && yaAddress().length < 8){ const el = document.getElementById('yaAddr'); el.classList.add('field-bad'); el.focus(); showToast(t('yaErr')); return; }
   if (!branch){ showToast(t('errBts')); return; }
   if (!selectedPayMethod){ showToast(t('choosePay')); return; }
 
   window._payTapAt = Date.now(); // момент нажатия «Перейти к оплате» — нужен, чтобы сразу открыть приложение Uzum
   if (cartProblems().length){ showToast(t('cartFixItems')); showScreen('cart'); return; }
-  try{ rememberDelivery({ phone: (customerProfile && customerProfile.phone) ? '' : phone, bts: branch }); }catch(e){}
+  try{ rememberDelivery({ phone: (customerProfile && customerProfile.phone) ? '' : phone, bts: ya ? '' : branch }); }catch(e){}
   finalizeOrder(phone, branch);
 }
 
@@ -6651,16 +6683,20 @@ const PRE_WAIT = 'Предзаказ: ждём поступления', PRE_ARRI
 const BALANCE_WINDOW_MS = 3 * 24 * 60 * 60 * 1000;
 const depositOf = total => Math.round((Number(total) || 0) * PREORDER_PERCENT / 100);
 const PRE_MAX_QTY = 5;
-/* AIR DELIVERY — быстрый привоз предзаказа: 10–15 дней вместо 20–25, одна доплата на весь заказ.
-   Пишется в заказ полями deliveryType: 'air', shippingFee, subtotal и входит в total — 30/70 считаются от общей суммы. */
+/* AIR DELIVERY — быстрый привоз предзаказа: 10–15 дней вместо 20–25, доплата берётся сразу целиком.
+   Пишется в заказ полями deliveryType: 'air', shippingFee, subtotal и входит в total; 30/70 считаются только от товаров. */
 let airMode = false;
-const airFee = () => airMode && cartHasPre() ? AIR_FEE : 0;
+// та же формула — в платёжном воркере (airUnits)
+const airHeavy = p => !!p && (p.type === 'shoes' || p.category === 'двойка' || /куртк|бомбер|пуховик|пальто/i.test(p.name || ''));
+const airUnits = () => Math.ceil(cart.filter(c => c.pre === true).reduce((a, c) => a + (airHeavy(products.find(p => p.id === c.productId) || c) ? 1 : .5) * (Number(c.qty) || 0), 0));
+const airPrice = () => Math.max(1, airUnits()) * AIR_FEE;
+const airFee = () => airMode && cartHasPre() ? airPrice() : 0;
+const orderAirFee = o => o && o.preorder === true && o.deliveryType === 'air' ? Number(o.shippingFee) || 0 : 0;
 function setAir(on){
   airMode = !!on; renderPreBox();
   const i = document.querySelector(`#preBox input[name="airSel"][value="${airMode ? 'air' : 'std'}"]`); if (i) i.focus({ preventScroll: true });
 }
-// тексты с обычным сроком «20–25 / 25 дней» → срок AIR DELIVERY
-const airDays = (txt, on) => on ? String(txt).replace(/20–25/g, '10–15').replace(/(^|\D)25(?=\D)/g, '$1' + AIR_MAX_DAYS) : txt;
+const airDays = (txt, on) => on ? String(txt).replace(/20–25/g, '10–15') : txt;
 let preShipMode = 'now'; // смешанный заказ: 'now' — товары в наличии сразу, 'together' — всё вместе, когда приедет предзаказ   // одной позиции предзаказа — не больше 5 шт
 /* Корзина может содержать и товары в наличии, и предзаказ (позиции с pre: true).
    Сейчас платится: товары в наличии — полностью, предзаказ — 30%. Доплата — 70% от предзаказа.
@@ -6679,7 +6715,7 @@ function orderIsMixed(o){
 const preLineSum = it => Math.round(Number(it.price) || 0) * (Number(it.qty) || 0);
 function orderDeposit(o){
   const total = Number(o && o.total) || 0;
-  if (!orderIsMixed(o)) return depositOf(total);
+  if (!orderIsMixed(o)){ const f = orderAirFee(o); return f + depositOf(total - f); }
   const pre = orderPreItems(o).reduce((a, it) => a + preLineSum(it), 0);
   if (!(pre > 0) || pre >= total) return depositOf(total); // некорректные данные — как обычный предзаказ
   return total - (pre - depositOf(pre));
@@ -6689,7 +6725,7 @@ function cartHasPre(){ return cart.some(c => c.pre === true); }
 function cartTotals(fee = 0){
   const goods = cart.reduce((a, c) => a + preLineSum(c), 0), total = goods + fee;
   const preSum = cart.filter(c => c.pre === true).reduce((a, c) => a + preLineSum(c), 0);
-  const o = { preorder: preSum > 0, total, items: cart.map(c => ({ price: c.price, qty: c.qty, pre: c.pre === true })) };
+  const o = { preorder: preSum > 0, total, ...(fee ? { deliveryType: 'air', shippingFee: fee } : {}), items: cart.map(c => ({ price: c.price, qty: c.qty, pre: c.pre === true })) };
   const now = preSum > 0 ? orderDeposit(o) : total;
   return { total, goods, preSum, now, later: total - now, mixed: preSum > 0 && preSum < goods };
 }
@@ -6732,25 +6768,25 @@ function renderPreBox(){
     const img = it.image ? `background-image:url('${String(it.image).replace(/'/g, '%27')}')` : '';
     return `<div class="pre-item"><div class="pi-img" style="${img}"></div><div><span class="pre-badge">${escH(t('preBadge'))}</span><b>${escH(nm)}</b><small>${escH(String(it.size == null ? '' : it.size))}${it.colorName ? ' · ' + escH(cartColorLabel(it)) : ''} · ${it.qty} ${escH(t('pcsWord'))} · ${fmt(preLineSum(it))}</small></div></div>`;
   }).join('');
-  const preDep = ct.mixed ? depositOf(ct.preSum) : ct.now; // без товаров в наличии 30% берутся и от доплаты AIR
+  const preDep = depositOf(ct.preSum), af = airPrice();
   box.innerHTML = `
     <div class="pre-list">${rows}</div>
     <div class="pre-ship air-sel" role="radiogroup" aria-label="${escH(t('airQ'))}"><b>${escH(t('airQ'))}</b>
       <label><input type="radio" name="airSel" value="std" ${airMode ? '' : 'checked'} onchange="setAir(false)"><span>${escH(t('airStd'))}<small>${escH(t('airStdSub'))}</small></span></label>
-      <label><input type="radio" name="airSel" value="air" ${airMode ? 'checked' : ''} onchange="setAir(true)"><span>${escH(t('airName'))}<small>${escH(t('airSub').replace('{fee}', fmt(AIR_FEE)))}</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></label>
-      ${airMode ? `<div class="air-note">${escH(t('airNote').replace('{fee}', fmt(AIR_FEE)))}</div>` : ''}
+      <label><input type="radio" name="airSel" value="air" ${airMode ? 'checked' : ''} onchange="setAir(true)"><span>${escH(t('airName'))}<small>${escH(t('airSub').replace('{fee}', fmt(af)))}</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></label>
+      ${airMode ? `<div class="air-note">${escH(t('airNote').replace('{fee}', fmt(af)))}</div>` : ''}
     </div>
     ${ct.mixed ? `<div class="pre-mix">${escH(t('preMixPaid')).replace('{sum}', fmt(ct.goods - ct.preSum))}</div>
     <div class="pre-ship" role="radiogroup"><b>${escH(t('preShipQ'))}</b>
-      <label><input type="radio" name="preShip" value="now" ${preShipMode === 'now' ? 'checked' : ''} onchange="preShipMode='now'"><span>${escH(t('preShipNow'))}<small>${escH(t('preShipNowSub'))}</small></span></label>
+      <label><input type="radio" name="preShip" value="now" ${preShipMode === 'now' ? 'checked' : ''} onchange="preShipMode='now'"><span>${escH(t('preShipNow'))}<small>${escH(t('preShipNowSub'))}</small><small class="two">${escH(t(ct.goods >= FREE_SHIP_FROM ? 'twoFree' : 'two'))}</small></span></label>
       <label><input type="radio" name="preShip" value="together" ${preShipMode === 'together' ? 'checked' : ''} onchange="preShipMode='together'"><span>${escH(t('preShipTogether'))}<small>${escH(airDays(t('preShipTogetherSub'), airMode))}</small></span></label>
     </div>` : ''}
-    ${airMode ? `<div class="air-rows"><div><span>${escH(t('goodsLabel'))}</span><span>${fmt(ct.goods)}</span></div><div><span>${escH(t('airRow'))}</span><span>+${fmt(AIR_FEE)}</span></div><div class="t"><span>${escH(t('totalLabel'))}</span><span>${fmt(ct.total)}</span></div>${ct.mixed ? `<small>${escH(t('airMixNow'))}</small>` : ''}</div>` : ''}
-    <div class="pre-sum"><div class="now"><small>${escH(t(ct.mixed ? 'preNowMix' : 'preNow'))}</small><b>${fmt(ct.now)}</b></div><div><small>${escH(t(ct.mixed ? 'preLaterMix' : 'preLater'))}</small><b>${fmt(ct.later)}</b></div></div>
-    <div class="pre-terms"><b>${escH(t('preTitle'))}</b><ul>${airDays(t('preTerms'), airMode).replace('{dep}', fmt(preDep))}</ul></div>
+    ${airMode ? `<div class="air-rows"><div><span>${escH(t('goodsLabel'))}</span><span>${fmt(ct.goods)}</span></div><div><span>${escH(t('airRow'))}</span><span>+${fmt(af)}</span></div><div class="t"><span>${escH(t('totalLabel'))}</span><span>${fmt(ct.total)}</span></div></div>` : ''}
+    <div class="pre-sum"><div class="now"><small>${escH(t(ct.mixed || airMode ? 'preNowMix' : 'preNow'))}</small><b>${fmt(ct.now)}</b></div><div><small>${escH(t(ct.mixed ? 'preLaterMix' : 'preLater'))}</small><b>${fmt(ct.later)}</b></div></div>
+    <div class="pre-terms"><b>${escH(t('preTitle'))}</b><ul>${airDays(t('preTerms'), airMode).replace('{dep}', fmt(preDep)).replace(/<\/li>/, airMode ? `</li><li>${t('airTermFee').replace('{fee}', fmt(af))}</li><li>${t('airTermLate')}</li>` : '</li>')}</ul></div>
     <label class="pre-agree" id="preAgreeRow"><input type="checkbox" id="preAgree" onchange="document.getElementById('preAgreeRow').classList.remove('bad')"><span>${escH(t('preAgree'))}</span></label>`;
   const btn = document.getElementById('confirmPaymentBtn');
-  if (btn) btn.textContent = `${t(ct.mixed ? 'prePayMixBtn' : 'prePayBtn')} · ${fmt(ct.now)}`;
+  if (btn) btn.textContent = `${t(ct.mixed || airMode ? 'prePayMixBtn' : 'prePayBtn')} · ${fmt(ct.now)}`;
 }
 function setPreMode(on){
   const scr = document.getElementById('checkoutFlow'); if (scr) scr.classList.toggle('pre-mode', !!on);
@@ -7212,12 +7248,16 @@ function finalizeOrder(phone, branch){
   }
   // AIR DELIVERY: быстрый привоз предзаказа, одна доплата на заказ
   const air = pre && airMode;
-  if (air){ total += AIR_FEE; abroadFields = { deliveryType: 'air', shippingFee: AIR_FEE, subtotal }; }
+  const airSumNow = air ? airPrice() : 0;
+  if (air){ total += airSumNow; abroadFields = { deliveryType: 'air', shippingFee: airSumNow, subtotal }; }
+  // Яндекс по Ташкенту: покупатель платит курьеру отдельно, в сумму заказа не входит
+  const ya = !pre && !ab && dlvMode === 'ya';
+  if (ya) abroadFields = { deliveryType: 'yandex', city: 'Ташкент', address: yaAddress() };
   text += `\nИтого: ${fmtRu(total)}`;
-  if (air) text += `\n⚡ AIR DELIVERY: привезти за 10–15 дней, доплата ${fmtRu(AIR_FEE)} (уже в сумме)`;
+  if (air) text += `\n⚡ AIR DELIVERY: привезти за 10–15 дней, доплата ${fmtRu(airSumNow)} (уже в сумме)`;
   if (promoFields.promoCode) text += ` (товары ${fmtRu(subtotal)}, промокод ${promoFields.promoCode}: −${fmtRu(promoFields.promoDiscount)})`;
   if (ab) text += `\n🌍 Доставка за рубеж: ${STR.ru['c' + ab.country] || ab.country} — ${fmtRu(ab.shippingFee)}`;
-  text += `\n📍 Пункт БТС: ${branch}\n📞 Телефон: ${phone}\n💰 Способ оплаты: ${methodLabel}`;
+  text += `\n${ya ? branch + ' (доставку платит покупатель)' : '📍 Пункт БТС: ' + branch}\n📞 Телефон: ${phone}\n💰 Способ оплаты: ${methodLabel}`;
   if (orderNote) text += `\n📝 Примечание: ${orderNote}`;
 
   const customerId = getCustomerId();
@@ -7229,13 +7269,13 @@ function finalizeOrder(phone, branch){
   if (confirmBtn){ confirmBtn.disabled = true; confirmBtn.textContent = t('confirmingText'); }
 
   const notifyChatId = '';
-  const deposit = pre ? orderDeposit({ preorder: true, items: orderItems, total }) : 0;
+  const deposit = pre ? orderDeposit({ ...abroadFields, preorder: true, items: orderItems, total }) : 0;
   const mixed = pre && orderIsMixed({ preorder: true, items: orderItems });
   const shipMode = mixed ? (preShipMode === 'together' ? 'together' : 'now') : '';
   if (shipMode) text += shipMode === 'together' ? '\n📦 Отправка: всё вместе, когда приедет предзаказ' : '\n📦 Отправка: товары в наличии — сразу';
   if (pre) text += mixed
     ? `\n🕓 Оплата сейчас: ${fmtRu(deposit)} (товары в наличии полностью + ${PREORDER_PERCENT}% за предзаказ), доплата ${fmtRu(total - deposit)} при поступлении`
-    : `\n🕓 Предзаказ: предоплата ${PREORDER_PERCENT}% — ${fmtRu(deposit)}, остаток ${fmtRu(total - deposit)} при поступлении`;
+    : `\n🕓 Предзаказ: предоплата ${PREORDER_PERCENT}%${air ? ' + AIR DELIVERY' : ''} — ${fmtRu(deposit)}, остаток ${fmtRu(total - deposit)} при поступлении`;
   const payAmount = pre ? deposit : total; // сколько платим сейчас
   const orderData = {
     customerId, customerName, items: orderItems, total,
@@ -7519,7 +7559,7 @@ function preorderInfoHTML(o){
   let h = `<div class="trk-pre"><span class="pre-badge">${escH(t('preBadge'))}</span>
     ${o.deliveryType === 'air' ? `<div class="pr-row"><span>${escH(t('airRow'))}</span><span>+${fmt(Number(o.shippingFee) || 0)}</span></div>` : ''}
     ${mix ? `<div class="pr-mix">${o.inStockShippedAt ? '✓ ' + escH(t('preMixShipped')) : escH(t('preMixShip'))}</div>` : ''}
-    <div class="pr-row"><span>${escH(t(mix ? 'preNowMix' : 'preDep'))} · ${fmt(dep)}</span><span class="${depOk ? 'ok' : 'no'}">${depOk ? '✓ ' + escH(t('prePaid')) : escH(t('preNotPaid'))}</span></div>
+    <div class="pr-row"><span>${escH(t(mix || o.deliveryType === 'air' ? 'preNowMix' : 'preDep'))} · ${fmt(dep)}</span><span class="${depOk ? 'ok' : 'no'}">${depOk ? '✓ ' + escH(t('prePaid')) : escH(t('preNotPaid'))}</span></div>
     <div class="pr-row"><span>${escH(t(mix ? 'preLaterMix' : 'preBal'))} · ${fmt(bal)}</span><span class="${balOk ? 'ok' : 'no'}">${balOk ? '✓ ' + escH(t('prePaid')) : escH(t('preNotPaid'))}</span></div>`;
   const aph = (Array.isArray(o.arrivalPhotos) ? o.arrivalPhotos : []).filter(u => safeUrl(u)).slice(0, 3);
   if (aph.length) h += `<div class="trk-aph"><small>${escH(t('preArrPhoto'))}</small><div>${aph.map((u, k) => `<img src="${safeUrl(u)}" alt="" loading="lazy" onclick="openLightbox(Array.from(this.parentNode.querySelectorAll('img')).map(i => i.getAttribute('src')), ${k})">`).join('')}</div></div>`;
@@ -8474,7 +8514,7 @@ window.nxInit = function(){
 /* правки по советам SMM: сводка и сумма на оформлении, сортировка каталога, нижняя панель покупки на телефоне */
 (function(){
   const wrap = (name, after) => { const orig = window[name]; if (typeof orig !== 'function') return; window[name] = function(){ const r = orig.apply(this, arguments); try{ after.apply(this, arguments); }catch(e){ console.warn(name, e); } return r; }; };
-  const payUi = () => { syncCartWithProducts(); renderCoSummary(); updatePayBtn(); };
+  const payUi = () => { syncCartWithProducts(); renderDlv(); renderCoSummary(); updatePayBtn(); };
   wrap('setPreMode', payUi);
   // сумма на кнопке пересчитывается при любом изменении промокода, доставки за рубеж и при каждом входе на экран оформления
   wrap('renderAbroadSummary', updatePayBtn);

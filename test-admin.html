@@ -1894,13 +1894,14 @@ function orderIsMixed(o){
 }
 function orderDeposit(o){
   const total = Number(o && o.total) || 0;
-  if (!orderIsMixed(o)) return preDeposit(total);
+  if (!orderIsMixed(o)){ const f = airSum(o); return f + preDeposit(total - f); } // доплата AIR DELIVERY — сразу целиком
   const pre = orderPreItems(o).reduce((a, it) => a + Math.round(Number(it.price) || 0) * (Number(it.qty) || 0), 0);
   if (!(pre > 0) || pre >= total) return preDeposit(total); // некорректные данные — как обычный предзаказ
   return total - (pre - preDeposit(pre));
 }
 const isAir = o => !!o && o.deliveryType === 'air';           // AIR DELIVERY: 10–15 дней, доплата в shippingFee
-const preDays = o => isAir(o) ? 15 : 25;                        // крайний срок поступления
+const preDays = () => 25;                                       // после этого срока покупатель может отменить предзаказ
+const AIR_LATE = 15;                                            // AIR DELIVERY опоздал — возвращаем доплату
 const airSum = o => isAir(o) ? Number(o.shippingFee) || 0 : 0;
 // доплата обязана входить в сумму заказа: заказ создаёт браузер покупателя, поэтому сверяем
 const airUnpaid = o => isAir(o) && (airSum(o) < 50000 || Number(o.total) < (o.items || []).reduce((a, it) => a + Math.round(Number(it.price) || 0) * (Number(it.qty) || 0), 0) + airSum(o) - 1);
@@ -2350,6 +2351,7 @@ function orderAlerts(o){
   if (o.preorder === true && o.status !== 'Отменён' && !rev){
     if (o.status === PRE_WAIT && o.depositPaid === true && o.paid !== true && o.depositPaidAt){
       const days = Math.floor((Date.now() - (o.depositPaidAt.toDate ? o.depositPaidAt.toDate() : new Date(o.depositPaidAt)).getTime()) / 86400000);
+      if (isAir(o) && days > AIR_LATE) add(`AIR DELIVERY опоздал (${days} дн. из ${AIR_LATE}). Верните покупателю доплату ${airSum(o).toLocaleString('ru-RU')} сум, если ещё не вернули.`);
       if (days > preDays(o)) add(`Ждём товар уже ${days} дн. из ${preDays(o)}. Покупатель может отменить и вернуть предоплату.`); else add(`Предоплата внесена. Ждём товар: ${days} дн. из ${preDays(o)}`, 1);
     }
     if (o.status === PRE_ARRIVED && o.paid !== true && o.depositPaid === true){
@@ -2386,7 +2388,7 @@ function preorderAdminHTML(o){
     <div class="oline">🕓 <b>Предзаказ</b> (ждём поступления): ${(o.items || []).filter(it => pre.has(it)).map(line).join('; ')}</div>`;
   }
   h += `
-    <div class="oline">${depOk ? '✅' : '⏳'} ${mix ? 'Оплата сейчас (в наличии 100% + предзаказ ' + PRE_PERCENT + '%)' : 'Предоплата ' + PRE_PERCENT + '%'}: <b>${dep.toLocaleString('ru-RU')} сум</b>${depOk && o.depositPaidAt ? ' · ' + fmtWhen(o.depositPaidAt) : ''}${o.depositMethod ? ' · ' + escH(o.depositMethod) : ''}${o.depositClickTransId ? ' · Click ' + escH(o.depositClickTransId) : ''}${o.depositUzumTransId ? ' · Uzum ' + escH(o.depositUzumTransId) : ''}</div>
+    <div class="oline">${depOk ? '✅' : '⏳'} ${mix ? 'Оплата сейчас (в наличии 100% + предзаказ ' + PRE_PERCENT + '%)' : 'Предоплата ' + PRE_PERCENT + '%' + (isAir(o) ? ' + AIR DELIVERY' : '')}: <b>${dep.toLocaleString('ru-RU')} сум</b>${depOk && o.depositPaidAt ? ' · ' + fmtWhen(o.depositPaidAt) : ''}${o.depositMethod ? ' · ' + escH(o.depositMethod) : ''}${o.depositClickTransId ? ' · Click ' + escH(o.depositClickTransId) : ''}${o.depositUzumTransId ? ' · Uzum ' + escH(o.depositUzumTransId) : ''}</div>
     <div class="oline">${balOk ? '✅' : '⏳'} Доплата ${100 - PRE_PERCENT}%${mix ? ' за предзаказ' : ''}: <b>${bal.toLocaleString('ru-RU')} сум</b>${balOk && o.balancePaidAt ? ' · ' + fmtWhen(o.balancePaidAt) : ''}${o.balanceMethod ? ' · ' + escH(o.balanceMethod) : ''}</div>`;
   if (o.depositStatus === 'REVERSED') h += `<div class="oline" style="color:var(--bad); font-weight:700;">↩️ Предоплату вернули (отмена в банке)</div>`;
   if (Array.isArray(o.arrivalPhotos) && o.arrivalPhotos.length)
@@ -2403,7 +2405,7 @@ function preorderAdminHTML(o){
       <div style="display:flex; gap:6px; margin-top:6px;"><button type="button" class="btn secondary pre-dep-btn" data-m="Click" style="margin-top:0;">Отметить предоплату: Click</button><button type="button" class="btn secondary pre-dep-btn" data-m="Uzum Bank" style="margin-top:0;">Отметить: Uzum</button></div>`;
   if (o.status === PRE_WAIT && o.depositPaid === true && o.paid !== true){
     const days = o.depositPaidAt ? Math.floor((Date.now() - (o.depositPaidAt.toDate ? o.depositPaidAt.toDate() : new Date(o.depositPaidAt)).getTime()) / 86400000) : null;
-    if (days !== null) h += `<div class="oline" style="${days > preDays(o) ? 'color:var(--bad); font-weight:700;' : ''}">Ждём товар: ${days} дн. из ${preDays(o)}${days > preDays(o) ? ' — срок прошёл, покупатель может отменить и вернуть ' + (mix ? 'предоплату за предзаказ ' + (preDeposit(orderPreSum(o)) + airSum(o)).toLocaleString('ru-RU') + ' сум' : '30%') : ''}</div>`;
+    if (days !== null) h += `<div class="oline" style="${days > preDays(o) ? 'color:var(--bad); font-weight:700;' : ''}">Ждём товар: ${days} дн. из ${preDays(o)}${days > preDays(o) ? ' — срок прошёл, покупатель может отменить и вернуть ' + (mix ? 'предоплату за предзаказ ' + (preDeposit(orderPreSum(o)) + airSum(o)).toLocaleString('ru-RU') + ' сум' : 'всё внесённое, ' + dep.toLocaleString('ru-RU') + ' сум') : ''}</div>`;
     h += `<div class="oline" style="margin-top:8px; font-weight:700;">Фото поступившего товара (обязательно) — уйдёт покупателю в Telegram:</div>
       <input type="file" accept="image/*" class="pre-photo-input" style="margin-top:4px; width:100%;">
       <div class="pre-photo-prev" style="display:flex; gap:6px; margin-top:6px; flex-wrap:wrap;"></div>
@@ -2510,6 +2512,7 @@ function renderAdminOrderCard(o, wrap){
       <div class="ometa">
         ${o.phone ? `<a href="tel:${escH(tel)}">${escH(o.phone)}</a>` : ''}
         ${isAir(o) ? `<div><b>AIR DELIVERY</b> · привезти за 10–15 дней · ${airSum(o).toLocaleString('ru-RU')} сум</div>` : ''}
+        ${o.deliveryType === 'yandex' ? `<div><b>Яндекс до двери</b> · доставку платит покупатель, напишите ему точную цену</div>` : ''}
         ${o.deliveryType === 'abroad' ? `<div>За рубеж · доставка ${Number(o.shippingFee || 0).toLocaleString('ru-RU')} сум</div>` : ''}
         ${o.btsBranch ? `<div>${escH(o.btsBranch)}</div>` : ''}
       </div>
