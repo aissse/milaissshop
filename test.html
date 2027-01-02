@@ -321,6 +321,12 @@ try{ if (window.top !== window.self){ var _po = (location.ancestorOrigins && loc
   .pre-ship label:has(input:checked){ border-color:var(--accent-strong, var(--orange)); }
   .pre-ship input{ margin:2px 0 0; accent-color:var(--accent-strong, var(--orange)); flex-shrink:0; }
   .pre-ship small{ display:block; color:var(--muted); font-size:11.5px; }
+  .air-sel label svg{ width:20px; height:20px; margin-left:auto; align-self:center; flex-shrink:0; color:var(--accent-strong, var(--orange)); }
+  .air-sel label > span{ font-weight:700; } .air-sel label small{ font-weight:500; margin-top:1px; }
+  .air-sel label:has(input:focus-visible){ outline:2px solid var(--accent-strong, var(--orange)); outline-offset:2px; }
+  .air-pick{ margin-top:6px; font-weight:700; }
+  .air-note{ font-size:12px; line-height:1.45; color:var(--muted); }
+  .air-rows{ margin-top:14px; display:grid; gap:5px; font-size:13px; } .air-rows > div{ display:flex; justify-content:space-between; gap:12px; } .air-rows .t{ font-weight:800; } .air-rows small{ color:var(--muted); font-size:11.5px; }
   .pre-mix{ margin-top:12px; padding:9px 12px; border-radius:12px; background:var(--stone); font-size:12.5px; line-height:1.45; }
   .pre-item .pi-img{ width:58px; height:58px; border-radius:12px; background:var(--stone) center/cover no-repeat; flex-shrink:0; }
   .pre-item b{ display:block; font-size:14px; line-height:1.3; } .pre-item small{ font-size:12px; color:var(--muted); }
@@ -3151,6 +3157,16 @@ const STR_PRE2 = {
   en:{ szNow:'In stock', szNowSub:'delivery in 2–5 days', szPre:'Pre-order', szPreSub:'arrives in 20–25 days', preNoteNoSize:'Pre-order · {c}', preEta:'Arrives in 20–25 days', preLegend:'— pre-order, 20–25 days', sizePreNote:'Pre-order · {c}, {s}', preSubAmt:'30% deposit — {sum}, the rest on arrival' }
 };
 Object.keys(STR_PRE2).forEach(l => Object.assign(STR[l], STR_PRE2[l]));
+/* AIR DELIVERY — быстрый привоз предзаказа */
+const AIR_FEE = 50000, AIR_MAX_DAYS = 15;
+const STR_AIR = {
+  ru:{"airQ": "Как быстро привезти?", "airStd": "Обычный", "airStdSub": "20–25 дней · без доплаты", "airName": "AIR DELIVERY", "airSub": "Быстрее: 10–15 дней · +{fee}", "airNote": "{fee} — одна доплата на весь заказ. Доставка до пункта БТС считается отдельно.", "airRow": "AIR DELIVERY · 10–15 дней", "airMixNow": "Доплата за AIR DELIVERY оплачивается сейчас целиком.", "airPick": "Нужно быстрее? Выберите AIR DELIVERY при оформлении: 10–15 дней, +{fee}", "faqQAir": "Что такое AIR DELIVERY?", "faqAAir": "Это быстрый привоз для предзаказа: товар приезжает к нам за <b>10–15 дней</b> вместо 20–25. Стоит <b>{fee}</b>, одна доплата на весь заказ, сколько бы вещей в нём ни было. Выбрать можно при оформлении. Доставка до пункта БТС считается отдельно, как обычно. Если товар не приедет за <b>15 дней</b>, вы можете отменить предзаказ, и мы вернём всю внесённую за него сумму вместе с доплатой."},
+  uz:{"airQ": "Qanchalik tez olib kelaylik?", "airStd": "Oddiy", "airStdSub": "20–25 kun · qo‘shimcha to‘lovsiz", "airName": "AIR DELIVERY", "airSub": "Tezroq: 10–15 kun · +{fee}", "airNote": "{fee} — butun buyurtma uchun bir martalik qo‘shimcha to‘lov. BTS punktigacha yetkazish alohida hisoblanadi.", "airRow": "AIR DELIVERY · 10–15 kun", "airMixNow": "AIR DELIVERY uchun qo‘shimcha to‘lov hozir to‘liq to‘lanadi.", "airPick": "Tezroq kerakmi? Rasmiylashtirishda AIR DELIVERY’ni tanlang: 10–15 kun, +{fee}", "faqQAir": "AIR DELIVERY nima?", "faqAAir": "Bu oldindan buyurtmani tezroq olib kelish xizmati: mahsulot bizga 20–25 kun o‘rniga <b>10–15 kunda</b> keladi. Narxi — <b>{fee}</b>, nechta mahsulot bo‘lishidan qat’i nazar, butun buyurtma uchun bir marta to‘lanadi. Uni buyurtmani rasmiylashtirishda tanlaysiz. BTS punktigacha yetkazish odatdagidek alohida hisoblanadi. Mahsulot <b>15 kun</b> ichida kelmasa, oldindan buyurtmani bekor qilishingiz mumkin — u uchun to‘lagan pulingizni qo‘shimcha to‘lov bilan birga to‘liq qaytaramiz."},
+  tr:{"airQ": "Ne kadar hızlı getirelim?", "airStd": "Standart", "airStdSub": "20–25 gün · ek ücret yok", "airName": "AIR DELIVERY", "airSub": "Daha hızlı: 10–15 gün · +{fee}", "airNote": "{fee} — tüm sipariş için tek seferlik ek ücret. BTS noktasına teslimat ayrıca hesaplanır.", "airRow": "AIR DELIVERY · 10–15 gün", "airMixNow": "AIR DELIVERY ek ücretinin tamamı şimdi ödenir.", "airPick": "Daha hızlı mı lazım? Siparişi tamamlarken AIR DELIVERY’yi seçin: 10–15 gün, +{fee}", "faqQAir": "AIR DELIVERY nedir?", "faqAAir": "Ön siparişi daha hızlı getirme seçeneğidir: ürün bize 20–25 gün yerine <b>10–15 günde</b> gelir. Ücreti <b>{fee}</b>; kaç ürün olursa olsun tüm sipariş için bir kez ödenir. Siparişi tamamlarken seçebilirsiniz. BTS noktasına teslimat her zamanki gibi ayrıca hesaplanır. Ürün <b>15 gün</b> içinde gelmezse ön siparişi iptal edebilirsiniz; ön sipariş için ödediğiniz tutarın tamamını ek ücretle birlikte iade ederiz."},
+  az:{"airQ": "Nə qədər tez gətirək?", "airStd": "Adi", "airStdSub": "20–25 gün · əlavə ödənişsiz", "airName": "AIR DELIVERY", "airSub": "Daha tez: 10–15 gün · +{fee}", "airNote": "{fee} — bütün sifariş üçün birdəfəlik əlavə ödəniş. BTS məntəqəsinə çatdırılma ayrıca hesablanır.", "airRow": "AIR DELIVERY · 10–15 gün", "airMixNow": "AIR DELIVERY üçün əlavə ödəniş indi tam ödənilir.", "airPick": "Daha tez lazımdır? Sifarişi rəsmiləşdirərkən AIR DELIVERY seçin: 10–15 gün, +{fee}", "faqQAir": "AIR DELIVERY nədir?", "faqAAir": "Bu, öncədən sifarişi daha tez gətirmək xidmətidir: məhsul bizə 20–25 gün əvəzinə <b>10–15 günə</b> gəlir. Qiyməti <b>{fee}</b>; neçə məhsul olmasından asılı olmayaraq, bütün sifariş üçün bir dəfə ödənilir. Onu sifarişi rəsmiləşdirərkən seçə bilərsiniz. BTS məntəqəsinə çatdırılma həmişəki kimi ayrıca hesablanır. Məhsul <b>15 gün</b> ərzində gəlməsə, öncədən sifarişi ləğv edə bilərsiniz — onun üçün ödədiyiniz məbləği əlavə ödənişlə birlikdə tam qaytarırıq."},
+  en:{"airQ": "How fast do you need it?", "airStd": "Standard", "airStdSub": "20–25 days · no extra charge", "airName": "AIR DELIVERY", "airSub": "Faster: 10–15 days · +{fee}", "airNote": "{fee} is a one-time charge for the whole order. Delivery to the BTS pickup point is charged separately.", "airRow": "AIR DELIVERY · 10–15 days", "airMixNow": "The AIR DELIVERY charge is paid in full now.", "airPick": "Need it faster? Choose AIR DELIVERY at checkout: 10–15 days, +{fee}", "faqQAir": "What is AIR DELIVERY?", "faqAAir": "It’s a faster option for pre-orders: the item reaches us in <b>10–15 days</b> instead of 20–25. It costs <b>{fee}</b>, charged once per order no matter how many items you have. You can choose it at checkout. Delivery to the BTS pickup point is charged separately, as usual. If the item doesn’t arrive within <b>15 days</b>, you can cancel the pre-order and we’ll refund everything you paid for it, including the extra charge."}
+};
+Object.keys(STR_AIR).forEach(l => Object.assign(STR[l], STR_AIR[l]));
 const STR_SMM3 = {
   ru:{ linkGone:'Этот товар больше недоступен', needSize:'Сначала выберите размер', pickSizeNote:'Выберите размер', freeShipLeft:'Добавьте ещё {sum} — доставка бесплатно', freeShipOk:'Доставка по Узбекистану — бесплатно', deliveryFree:'Бесплатно',
        alsoBuy:'С этим берут', payBtnSum:'Оплатить', coItems:'Ваш заказ', havePromo:'Есть промокод?', emptyCta:'Смотреть новинки', shareWord:'Поделиться', linkCopied:'Ссылка скопирована',
@@ -4102,7 +4118,7 @@ function renderFaq(){
   let list = hasTrack ? faqItems : faqItems.concat([{ q: t('faqQTrack'), a: t('faqATrack') }]);
   // вопросы о предзаказе — всегда (если в админке своих вопросов о предзаказе нет)
   const hasPre = faqItems.some(f => /предзаказ|oldindan|ön sipariş|öncədən|pre-?order/i.test(String(f && f.q || '')));
-  if (!hasPre) list = list.concat([1, 2, 3, 4].map(n => ({ q: t('faqQPre' + n), a: t('faqAPre' + n) })));
+  if (!hasPre) list = list.concat([1, 2, 3, 4].map(n => ({ q: t('faqQPre' + n), a: t('faqAPre' + n) })), [{ q: t('faqQAir'), a: t('faqAAir').replace('{fee}', fmt(AIR_FEE)) }]);
   wrap.innerHTML = list.map((f, i) => `
     <div class="faq-item" id="faq-${i}">
       <div class="faq-q" onclick="toggleFaq(${i})"><span>${safeRich(f.q)}</span><span class="chev">⌄</span></div>
@@ -6436,7 +6452,7 @@ function renderCart(){
       ${_ct.preSum > 0 ? `<div class="sum-row pre-now"><span>${escH(t(_ct.mixed ? 'preNowMix' : 'preNow'))}</span><span>${fmt(_ct.now)}</span></div>
       <div class="sum-row"><span>${escH(t(_ct.mixed ? 'preLaterMix' : 'preLater'))}</span><span>${fmt(_ct.later)}</span></div>` : ''}
     </div>
-    ${_ct.preSum > 0 ? `<div class="cart-pre-note">${escH(t(_ct.mixed ? 'preCartNoteMix' : 'preCartNote'))}</div>` : ''}
+    ${_ct.preSum > 0 ? `<div class="cart-pre-note">${escH(t(_ct.mixed ? 'preCartNoteMix' : 'preCartNote'))}<div class="air-pick">${escH(t('airPick').replace('{fee}', fmt(AIR_FEE)))}</div></div>` : ''}
     ${cartBad ? `<div class="cart-oos-banner">${t('cartFixItems')}</div>` : ''}
     <button class="checkout-btn" ${cartBad ? 'disabled data-blocked="1"' : ''} onclick="goToCheckoutFlow()">${t('checkoutBtn')}</button>
     <div class="hint">${t('nextStepHint')}</div>
@@ -6635,6 +6651,16 @@ const PRE_WAIT = 'Предзаказ: ждём поступления', PRE_ARRI
 const BALANCE_WINDOW_MS = 3 * 24 * 60 * 60 * 1000;
 const depositOf = total => Math.round((Number(total) || 0) * PREORDER_PERCENT / 100);
 const PRE_MAX_QTY = 5;
+/* AIR DELIVERY — быстрый привоз предзаказа: 10–15 дней вместо 20–25, одна доплата на весь заказ.
+   Пишется в заказ полями deliveryType: 'air', shippingFee, subtotal и входит в total — 30/70 считаются от общей суммы. */
+let airMode = false;
+const airFee = () => airMode && cartHasPre() ? AIR_FEE : 0;
+function setAir(on){
+  airMode = !!on; renderPreBox();
+  const i = document.querySelector(`#preBox input[name="airSel"][value="${airMode ? 'air' : 'std'}"]`); if (i) i.focus({ preventScroll: true });
+}
+// тексты с обычным сроком «20–25 / 25 дней» → срок AIR DELIVERY
+const airDays = (txt, on) => on ? String(txt).replace(/20–25/g, '10–15').replace(/(^|\D)25(?=\D)/g, '$1' + AIR_MAX_DAYS) : txt;
 let preShipMode = 'now'; // смешанный заказ: 'now' — товары в наличии сразу, 'together' — всё вместе, когда приедет предзаказ   // одной позиции предзаказа — не больше 5 шт
 /* Корзина может содержать и товары в наличии, и предзаказ (позиции с pre: true).
    Сейчас платится: товары в наличии — полностью, предзаказ — 30%. Доплата — 70% от предзаказа.
@@ -6660,12 +6686,12 @@ function orderDeposit(o){
 }
 function cartHasPre(){ return cart.some(c => c.pre === true); }
 // итоги корзины: всего, товары предзаказа, к оплате сейчас, доплата потом
-function cartTotals(){
-  const total = cart.reduce((a, c) => a + preLineSum(c), 0);
+function cartTotals(fee = 0){
+  const goods = cart.reduce((a, c) => a + preLineSum(c), 0), total = goods + fee;
   const preSum = cart.filter(c => c.pre === true).reduce((a, c) => a + preLineSum(c), 0);
   const o = { preorder: preSum > 0, total, items: cart.map(c => ({ price: c.price, qty: c.qty, pre: c.pre === true })) };
   const now = preSum > 0 ? orderDeposit(o) : total;
-  return { total, preSum, now, later: total - now, mixed: preSum > 0 && preSum < total };
+  return { total, goods, preSum, now, later: total - now, mixed: preSum > 0 && preSum < goods };
 }
 var currentOwnSizes = [];
 // остаток размера в открытой карточке: размеры из полной сетки, которых у товара нет, — всегда 0
@@ -6699,23 +6725,29 @@ function renderPreBox(){
   syncCartWithProducts();
   const pres = cart.filter(c => c.pre === true);
   if (!pres.length){ setPreMode(false); return; } // предзаказ стал товаром в наличии — обычное оформление
-  const ct = cartTotals();
+  const ct = cartTotals(airFee());
   const rows = pres.map(it => {
     const pr = products.find(x => x.id === it.productId);
     const nm = pr ? getTranslatedProductName(pr) : it.name;
     const img = it.image ? `background-image:url('${String(it.image).replace(/'/g, '%27')}')` : '';
     return `<div class="pre-item"><div class="pi-img" style="${img}"></div><div><span class="pre-badge">${escH(t('preBadge'))}</span><b>${escH(nm)}</b><small>${escH(String(it.size == null ? '' : it.size))}${it.colorName ? ' · ' + escH(cartColorLabel(it)) : ''} · ${it.qty} ${escH(t('pcsWord'))} · ${fmt(preLineSum(it))}</small></div></div>`;
   }).join('');
-  const preDep = depositOf(ct.preSum);
+  const preDep = ct.mixed ? depositOf(ct.preSum) : ct.now; // без товаров в наличии 30% берутся и от доплаты AIR
   box.innerHTML = `
     <div class="pre-list">${rows}</div>
-    ${ct.mixed ? `<div class="pre-mix">${escH(t('preMixPaid')).replace('{sum}', fmt(ct.total - ct.preSum))}</div>
+    <div class="pre-ship air-sel" role="radiogroup" aria-label="${escH(t('airQ'))}"><b>${escH(t('airQ'))}</b>
+      <label><input type="radio" name="airSel" value="std" ${airMode ? '' : 'checked'} onchange="setAir(false)"><span>${escH(t('airStd'))}<small>${escH(t('airStdSub'))}</small></span></label>
+      <label><input type="radio" name="airSel" value="air" ${airMode ? 'checked' : ''} onchange="setAir(true)"><span>${escH(t('airName'))}<small>${escH(t('airSub').replace('{fee}', fmt(AIR_FEE)))}</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></label>
+      ${airMode ? `<div class="air-note">${escH(t('airNote').replace('{fee}', fmt(AIR_FEE)))}</div>` : ''}
+    </div>
+    ${ct.mixed ? `<div class="pre-mix">${escH(t('preMixPaid')).replace('{sum}', fmt(ct.goods - ct.preSum))}</div>
     <div class="pre-ship" role="radiogroup"><b>${escH(t('preShipQ'))}</b>
       <label><input type="radio" name="preShip" value="now" ${preShipMode === 'now' ? 'checked' : ''} onchange="preShipMode='now'"><span>${escH(t('preShipNow'))}<small>${escH(t('preShipNowSub'))}</small></span></label>
-      <label><input type="radio" name="preShip" value="together" ${preShipMode === 'together' ? 'checked' : ''} onchange="preShipMode='together'"><span>${escH(t('preShipTogether'))}<small>${escH(t('preShipTogetherSub'))}</small></span></label>
+      <label><input type="radio" name="preShip" value="together" ${preShipMode === 'together' ? 'checked' : ''} onchange="preShipMode='together'"><span>${escH(t('preShipTogether'))}<small>${escH(airDays(t('preShipTogetherSub'), airMode))}</small></span></label>
     </div>` : ''}
+    ${airMode ? `<div class="air-rows"><div><span>${escH(t('goodsLabel'))}</span><span>${fmt(ct.goods)}</span></div><div><span>${escH(t('airRow'))}</span><span>+${fmt(AIR_FEE)}</span></div><div class="t"><span>${escH(t('totalLabel'))}</span><span>${fmt(ct.total)}</span></div>${ct.mixed ? `<small>${escH(t('airMixNow'))}</small>` : ''}</div>` : ''}
     <div class="pre-sum"><div class="now"><small>${escH(t(ct.mixed ? 'preNowMix' : 'preNow'))}</small><b>${fmt(ct.now)}</b></div><div><small>${escH(t(ct.mixed ? 'preLaterMix' : 'preLater'))}</small><b>${fmt(ct.later)}</b></div></div>
-    <div class="pre-terms"><b>${escH(t('preTitle'))}</b><ul>${t('preTerms').replace('{dep}', fmt(preDep))}</ul></div>
+    <div class="pre-terms"><b>${escH(t('preTitle'))}</b><ul>${airDays(t('preTerms'), airMode).replace('{dep}', fmt(preDep))}</ul></div>
     <label class="pre-agree" id="preAgreeRow"><input type="checkbox" id="preAgree" onchange="document.getElementById('preAgreeRow').classList.remove('bad')"><span>${escH(t('preAgree'))}</span></label>`;
   const btn = document.getElementById('confirmPaymentBtn');
   if (btn) btn.textContent = `${t(ct.mixed ? 'prePayMixBtn' : 'prePayBtn')} · ${fmt(ct.now)}`;
@@ -7178,7 +7210,11 @@ function finalizeOrder(phone, branch){
     total += ab.shippingFee;
     abroadFields = Object.assign({}, ab, { subtotal });
   }
+  // AIR DELIVERY: быстрый привоз предзаказа, одна доплата на заказ
+  const air = pre && airMode;
+  if (air){ total += AIR_FEE; abroadFields = { deliveryType: 'air', shippingFee: AIR_FEE, subtotal }; }
   text += `\nИтого: ${fmtRu(total)}`;
+  if (air) text += `\n⚡ AIR DELIVERY: привезти за 10–15 дней, доплата ${fmtRu(AIR_FEE)} (уже в сумме)`;
   if (promoFields.promoCode) text += ` (товары ${fmtRu(subtotal)}, промокод ${promoFields.promoCode}: −${fmtRu(promoFields.promoDiscount)})`;
   if (ab) text += `\n🌍 Доставка за рубеж: ${STR.ru['c' + ab.country] || ab.country} — ${fmtRu(ab.shippingFee)}`;
   text += `\n📍 Пункт БТС: ${branch}\n📞 Телефон: ${phone}\n💰 Способ оплаты: ${methodLabel}`;
@@ -7207,7 +7243,9 @@ function finalizeOrder(phone, branch){
     status: 'Проверяется оплата', createdAt: Date.now(),
     lang, notifyChatId, ...promoFields, ...abroadFields,
     ...(pre ? { preorder: true, depositPercent: PREORDER_PERCENT, deposit } : {}),
-    ...(shipMode ? { shipMode, note: ((shipMode === 'together' ? '📦 Отправить всё вместе' : '📦 Товары в наличии — сразу') + (orderNote ? ' · ' + orderNote : '')).slice(0, 340) } : {})
+    ...(shipMode ? { shipMode } : {}),
+    // пометки для магазина — в примечание: его показывают и админка, и бот
+    ...(shipMode || air ? { note: [air ? '⚡ AIR DELIVERY 10–15 дней' : '', shipMode ? (shipMode === 'together' ? '📦 Отправить всё вместе' : '📦 Товары в наличии — сразу') : '', orderNote].filter(Boolean).join(' · ').slice(0, 340) } : {})
   };
   // проверка наличия, списание и запись заказа — одна транзакция по свежим данным сервера.
   // позиции предзаказа (pre: true) со склада не списываются — их нет в наличии
@@ -7217,7 +7255,7 @@ function finalizeOrder(phone, branch){
     const orderId = orderRef.id;
     const payOnline = ONLINE_PAY_METHODS.includes(selectedPayMethod) && orderId;
     const _custNote = workerNotify('order', '', { orderId }); // текст «заказ оформлен» бот собирает сам из заказа в базе
-    cart = []; updateCartBadge(); setPreMode(false); preShipMode = 'now';
+    cart = []; updateCartBadge(); setPreMode(false); preShipMode = 'now'; airMode = false;
     clearPromo(true);
     document.getElementById('phoneInput').value = '';
     const _n2 = document.getElementById('orderNoteInput'); if (_n2) _n2.value = '';
@@ -7479,6 +7517,7 @@ function preorderInfoHTML(o){
   const dep = orderDeposit(o), bal = Number(o.total) - dep, mix = orderIsMixed(o);
   const depOk = o.depositPaid === true || o.paid === true, balOk = o.paid === true;
   let h = `<div class="trk-pre"><span class="pre-badge">${escH(t('preBadge'))}</span>
+    ${o.deliveryType === 'air' ? `<div class="pr-row"><span>${escH(t('airRow'))}</span><span>+${fmt(Number(o.shippingFee) || 0)}</span></div>` : ''}
     ${mix ? `<div class="pr-mix">${o.inStockShippedAt ? '✓ ' + escH(t('preMixShipped')) : escH(t('preMixShip'))}</div>` : ''}
     <div class="pr-row"><span>${escH(t(mix ? 'preNowMix' : 'preDep'))} · ${fmt(dep)}</span><span class="${depOk ? 'ok' : 'no'}">${depOk ? '✓ ' + escH(t('prePaid')) : escH(t('preNotPaid'))}</span></div>
     <div class="pr-row"><span>${escH(t(mix ? 'preLaterMix' : 'preBal'))} · ${fmt(bal)}</span><span class="${balOk ? 'ok' : 'no'}">${balOk ? '✓ ' + escH(t('prePaid')) : escH(t('preNotPaid'))}</span></div>`;
@@ -8416,7 +8455,7 @@ window.nxInit = function(){
     try{ const kind = currentProduct ? (currentProduct.type === 'shoes' ? 'shoes' : (currentProduct.type === 'top' || currentProduct.type === 'set') ? 'top' : null) : null;
       window.__nxGuideKind = kind; const b = document.getElementById('nxDetailGuide'); if (b) b.hidden = !kind; }catch(e){}
     return r; };
-  goToCheckoutFlow = function(){ showToast('🧪 Тестовый режим: оформление заказа отключено'); };
+  finalizeOrder = function(){ showToast('🧪 Тестовый режим: заказ не создаётся, оплата отключена'); }; // экран оформления открыт, чтобы смотреть его
   // настройки главной: сначала из памяти браузера (мгновенно и без «чужих» товаров), потом свежие из базы
   const HOME_KEY = 'milaisss_home_cache_' + (location.pathname.indexOf('test') >= 0 ? 't' : 'l');
   try{ const c = JSON.parse(localStorage.getItem(HOME_KEY) || 'null'); if (c && typeof c === 'object'){ window.NXHOME = c; window.NXHOME_READY = true; } }catch(e){}
